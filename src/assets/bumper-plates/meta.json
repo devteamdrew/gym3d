@@ -1,0 +1,302 @@
+{
+  "id": "bumper-plates",
+  "name": "Bumper Plates (5-25 kg, 450 mm)",
+  "category": "plates",
+  "description": "Olympic bumper plates, kg set 5 / 10 / 15 / 20 / 25 kg, all 450 mm (IWF), 50.4 mm bore. Colour style: solid coloured virgin rubber, raised 20 mm lip band at the rim, recessed matte face, raised collar ring round a 190 mm zinc-plated steel disc with a bore tube, printed white weight numerals left and right of the hub; thicknesses 31.8 / 44.5 / 53.8 / 63.5 mm (official), 5 kg estimated. Black training style: crumb rubber with flecks, wide raised outer band, recessed field, raised 176 mm hub boss, small steel bore ring, raised moulded numerals; thicker (estimated). No brand text. Instanced with LODs (high / low / far); loads onto every Olympic sleeve and horn through src/assets/_shared/plate-loading.js (material 'bumper' / 'bumper-black').",
+  "dims_m": {
+    "width": 0.45,
+    "depth": 0.0538,
+    "height": 0.45
+  },
+  "materials": [
+    "plate rubber (coloured virgin rubber) / crumb rubber with flecks",
+    "turned zinc-plated steel disc / bore ring",
+    "white paint numerals"
+  ],
+  "options": {
+    "weight": 20,
+    "style": "color",
+    "set": "off",
+    "plateColor": "auto",
+    "detail": "high"
+  },
+  "finishSlots": {
+    "plate": {
+      "label": "Plate (rubber)",
+      "types": [
+        "plateRubber",
+        "rubber",
+        "plateUrethane",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#ffffff"
+      }
+    },
+    "numbers": {
+      "label": "Numbers",
+      "types": [
+        "plateRubber",
+        "paint",
+        "rubber",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      }
+    },
+    "insert": {
+      "label": "Steel disc / ring",
+      "types": [
+        "zinc",
+        "chrome",
+        "bareSteel",
+        "blackZinc",
+        "brass"
+      ],
+      "default": {
+        "type": "zinc",
+        "color": "#c9d0d6"
+      },
+      "presetFrom": "metal"
+    }
+  },
+  "presetPlateColor": {
+    "_note": "plate colour per house preset: 'coded' = IWF colour by weight (per-instance tint), a PLATE_COLORS name or '#hex'",
+    "Stealth Black": "#121314",
+    "Platinum / Navy": "navy",
+    "Platinum / Black": "black",
+    "Red / Black": "black",
+    "White / Grey": "grey",
+    "Raw Steel": "#2c2b29",
+    "Competition": "coded"
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#3a3c3f",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "blackZinc",
+        "color": "#2d2e31",
+        "roughness": 0.62
+      }
+    },
+    "Platinum / Navy": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "chrome",
+        "color": "#e4e6e8",
+        "roughness": 0.32
+      }
+    },
+    "Platinum / Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "zinc",
+        "color": "#c9d0d6",
+        "roughness": 0.45
+      }
+    },
+    "Red / Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#b3232a",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "blackZinc",
+        "color": "#2d2e31",
+        "roughness": 0.62
+      }
+    },
+    "White / Grey": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#f2f2ee",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "chrome",
+        "color": "#e4e6e8",
+        "roughness": 0.32
+      }
+    },
+    "Raw Steel": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#2c2b29"
+      },
+      "insert": {
+        "type": "bareSteel",
+        "color": "#a9abad",
+        "roughness": 0.5
+      }
+    },
+    "Competition": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#f4f4f0",
+        "roughness": 0.62
+      },
+      "insert": {
+        "type": "chrome",
+        "color": "#e4e6e8",
+        "roughness": 0.28
+      }
+    }
+  },
+  "controls": [
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "steps",
+      "unit": "kg",
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "default": 20
+    },
+    {
+      "key": "style",
+      "label": "Style",
+      "type": "select",
+      "values": [
+        "color",
+        "black"
+      ],
+      "labels": [
+        "Colour",
+        "Black training"
+      ],
+      "default": "color"
+    },
+    {
+      "key": "set",
+      "label": "Set",
+      "type": "select",
+      "values": [
+        "off",
+        "lineup",
+        "stack",
+        "bar",
+        "bar-max"
+      ],
+      "labels": [
+        "Single",
+        "Line-up",
+        "Stack",
+        "On a bar",
+        "Bar max load"
+      ],
+      "default": "off"
+    },
+    {
+      "key": "plateColor",
+      "label": "Plate colour",
+      "type": "select",
+      "values": [
+        "auto",
+        "coded",
+        "black",
+        "grey",
+        "navy"
+      ],
+      "labels": [
+        "Auto",
+        "Colour-coded",
+        "Black",
+        "Grey",
+        "Navy"
+      ],
+      "default": "auto",
+      "live": "setPlateColor"
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "type": "select",
+      "values": [
+        "high",
+        "low",
+        "far"
+      ],
+      "labels": [
+        "High",
+        "Low",
+        "Far (bulk)"
+      ],
+      "default": "high"
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": {
+      "dir": [
+        -0.42,
+        0.12,
+        1
+      ],
+      "margin": 1.08
+    },
+    "face-on": {
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "margin": 1.08
+    },
+    "edge": {
+      "dir": [
+        1,
+        0.08,
+        0.02
+      ],
+      "margin": 1.1
+    },
+    "macro-hub": {
+      "target": [
+        -0.06,
+        0.26,
+        0.02
+      ],
+      "dir": [
+        -0.4,
+        0.35,
+        1
+      ],
+      "distance": 0.42
+    },
+    "macro-rim": {
+      "target": [
+        -0.13,
+        0.4,
+        0.0
+      ],
+      "dir": [
+        -0.55,
+        0.5,
+        0.75
+      ],
+      "distance": 0.36
+    }
+  }
+}

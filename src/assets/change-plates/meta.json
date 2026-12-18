@@ -1,0 +1,222 @@
+{
+  "id": "change-plates",
+  "name": "Change Plates (0.5-5 kg, IWF)",
+  "category": "plates",
+  "description": "IWF colour-coded change plates, 0.5 / 1 / 1.5 / 2 / 2.5 / 5 kg (white, green, yellow, blue, red, white), rubber-coated steel, 50.4 mm bore, IWF change plate sizes: 135x12.5, 160x15, 175x18, 190x19, 210x19, 230x26 mm. Raised outer lip, recessed field, raised collar ring round a rubber-lined bore, printed weight numerals both faces (dark print on the white discs). No brand text. Drawn by the bumper-plates machinery (instanced, LODs, same finish slots and presets); loads onto every Olympic sleeve and horn through plate-loading.js with material 'change'.",
+  "dims_m": {
+    "width": 0.21,
+    "depth": 0.019,
+    "height": 0.21
+  },
+  "materials": [
+    "colour-through rubber over steel",
+    "printed numerals"
+  ],
+  "options": {
+    "weight": 2.5,
+    "set": "off",
+    "plateColor": "auto",
+    "detail": "high"
+  },
+  "finishSlots": {
+    "plate": {
+      "label": "Plate (rubber)",
+      "types": [
+        "plateRubber",
+        "rubber",
+        "plateUrethane",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#ffffff"
+      }
+    },
+    "numbers": {
+      "label": "Numbers",
+      "types": [
+        "plateRubber",
+        "paint",
+        "rubber",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      }
+    }
+  },
+  "presetPlateColor": {
+    "_note": "plate colour per house preset: 'coded' = IWF colour by weight (per-instance tint), a PLATE_COLORS name or '#hex'",
+    "Stealth Black": "#121314",
+    "Platinum / Navy": "navy",
+    "Platinum / Black": "black",
+    "Red / Black": "black",
+    "White / Grey": "grey",
+    "Raw Steel": "#2c2b29",
+    "Competition": "coded"
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#3a3c3f",
+        "roughness": 0.62
+      }
+    },
+    "Platinum / Navy": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      }
+    },
+    "Platinum / Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#e9e9e4",
+        "roughness": 0.62
+      }
+    },
+    "Red / Black": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#b3232a",
+        "roughness": 0.62
+      }
+    },
+    "White / Grey": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#f2f2ee",
+        "roughness": 0.62
+      }
+    },
+    "Raw Steel": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#2c2b29"
+      }
+    },
+    "Competition": {
+      "numbers": {
+        "type": "plateRubber",
+        "color": "#f4f4f0",
+        "roughness": 0.62
+      }
+    }
+  },
+  "controls": [
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "steps",
+      "unit": "kg",
+      "values": [
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        5
+      ],
+      "default": 2.5
+    },
+    {
+      "key": "set",
+      "label": "Set",
+      "type": "select",
+      "values": [
+        "off",
+        "lineup",
+        "pairs",
+        "bar"
+      ],
+      "labels": [
+        "Single",
+        "Line-up",
+        "Pairs",
+        "On a bar"
+      ],
+      "default": "off"
+    },
+    {
+      "key": "plateColor",
+      "label": "Plate colour",
+      "type": "select",
+      "values": [
+        "auto",
+        "coded",
+        "black",
+        "grey",
+        "navy"
+      ],
+      "labels": [
+        "Auto",
+        "Colour-coded",
+        "Black",
+        "Grey",
+        "Navy"
+      ],
+      "default": "auto",
+      "live": "setPlateColor"
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "type": "select",
+      "values": [
+        "high",
+        "low",
+        "far"
+      ],
+      "labels": [
+        "High",
+        "Low",
+        "Far (bulk)"
+      ],
+      "default": "high"
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": {
+      "dir": [
+        -0.45,
+        0.12,
+        1
+      ],
+      "margin": 1.1
+    },
+    "face-on": {
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "margin": 1.1
+    },
+    "edge": {
+      "dir": [
+        1,
+        0.08,
+        0.02
+      ],
+      "margin": 1.15
+    },
+    "macro-bore": {
+      "target": [
+        -0.03,
+        0.105,
+        0.01
+      ],
+      "dir": [
+        -0.4,
+        0.35,
+        1
+      ],
+      "distance": 0.24
+    }
+  }
+}

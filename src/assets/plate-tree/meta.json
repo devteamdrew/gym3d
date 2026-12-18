@@ -1,0 +1,171 @@
+{
+  "id": "plate-tree",
+  "name": "Plate Tree",
+  "category": "storage",
+  "description": "Commercial Olympic plate tree in the style of a commercial deluxe weight tree: asymmetric A-frame of platinum powder-coated 3\"x3\" tube (vertical tall upright with a black top cap; a short upright bent into a sloped bridge welded into the tall upright), H base of 3\"x2\" feet and crossmember with black end caps and 1/4\" bolt-down tabs (two lugs per foot end, zinc anchor bolts), 8 chrome 1.9\" horns (4 per face, tilted up 10 deg) with black rubber bumper collars and domed end caps, weld beads. No bar holders, no logos. Anchors: userData.anchors.plateHorns (horn-1..8, kind 'storage', leg-press-45 convention). Options: finish, wear, welds, anchorBolts, hornTilt, load ('catalogue' | 'heavy' | 8-entry list of plates per horn: the real iron-plates via _shared/plate-loading.js, own finish slots, follow the house preset), plateDetail, plateMaterial, seed.",
+  "dims_m": {
+    "width": 0.5842,
+    "depth": 0.7366,
+    "height": 0.9906
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "rubber",
+    "zinc"
+  ],
+  "options": {
+    "finish": "(preset name or per-slot patch)",
+    "wear": 0.1,
+    "welds": true,
+    "anchorBolts": true,
+    "hornTilt": 10,
+    "load": null,
+    "plateDetail": "high",
+    "plateMaterial": "rubber",
+    "seed": 0
+  },
+  "controls": [
+    {
+      "key": "load",
+      "label": "Plates",
+      "type": "select",
+      "values": [
+        "none",
+        "catalogue",
+        "heavy"
+      ],
+      "labels": [
+        "Empty",
+        "Catalogue",
+        "Heavy"
+      ],
+      "default": "none"
+    },
+    {
+      "key": "hornTilt",
+      "label": "Horn tilt",
+      "type": "steps",
+      "unit": "deg",
+      "values": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "default": 10
+    },
+    {
+      "key": "anchorBolts",
+      "label": "Anchor bolts",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "finishSlots": {
+    "rubber": {
+      "label": "Horn bumpers",
+      "presetFrom": "accent"
+    },
+    "plastic": {
+      "label": "End caps",
+      "types": [
+        "rubber",
+        "uhmw"
+      ]
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "metal": {
+      "type": "chrome",
+      "color": "#e4e6e8"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#1a1b1c"
+    },
+    "plastic": {
+      "type": "rubber",
+      "color": "#0f1011"
+    }
+  },
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.5,
+        0
+      ],
+      "dir": [
+        -0.62,
+        0.32,
+        0.72
+      ]
+    },
+    "side": {
+      "target": [
+        0,
+        0.5,
+        0
+      ],
+      "dir": [
+        -1,
+        0.03,
+        0.0
+      ]
+    },
+    "loaded": {
+      "target": [
+        0,
+        0.5,
+        0.04
+      ],
+      "dir": [
+        -0.6,
+        0.3,
+        0.74
+      ],
+      "distance": 2.6
+    },
+    "horn-detail": {
+      "target": [
+        -0.16,
+        0.24,
+        0.2
+      ],
+      "dir": [
+        0.6,
+        0.22,
+        0.78
+      ],
+      "distance": 1.25
+    },
+    "catalogue": {
+      "target": [
+        0,
+        0.48,
+        0
+      ],
+      "dir": [
+        0.52,
+        0.5,
+        0.72
+      ]
+    }
+  },
+  "presetFinish": {
+    "Raw Steel": {
+      "rubber": null
+    }
+  }
+}

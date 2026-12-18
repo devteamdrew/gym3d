@@ -1,0 +1,249 @@
+{
+  "id": "power-rack",
+  "name": "Commercial Power Rack",
+  "category": "racks",
+  "description": "Commercial power rack in the style of a commercial heavy-duty power rack: 3\"x3\" 11 ga uprights, each one continuous tube with 17 corner-cut J-hook slots (1 top to 17 bottom, 2.4 in pitch) and bold cut-in numbers, bolted anvil plates at the top joints, straight knurled pull-up welded to gusseted end plates, base rails with welded/bolted gussets on rubber foot slippers, bent-channel J-cups with UHMW pads, hook-in safety catches with inset UHMW wear strips, rear plate horns, band pegs, weld beads. Options: jcupHole, safetyHole, finish, frameColor, horns, bandPegs, pullUp; accessories {landmine, trays, multiGripPullUp, storageBay} reserved.",
+  "dims_m": {
+    "width": 1.6701,
+    "depth": 1.4097,
+    "height": 2.4384
+  },
+  "materials": [
+    "powder-coat",
+    "zinc",
+    "black-zinc",
+    "rubber",
+    "chrome",
+    "uhmw",
+    "knurl",
+    "paint"
+  ],
+  "options": {
+    "jcupHole": 6,
+    "safetyHole": 14,
+    "horns": true,
+    "bandPegs": true,
+    "pullUp": true
+  },
+  "controls": [
+    { "key": "jcupHole", "label": "J-cup slot (1 = top)", "type": "int", "min": 1, "max": 17, "step": 1, "default": 6 },
+    { "key": "safetyHole", "label": "Safety slot (1 = top)", "type": "int", "min": 1, "max": 17, "step": 1, "default": 14 }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        1.16,
+        0
+      ],
+      "dir": [
+        -0.66,
+        0.26,
+        0.92
+      ],
+      "distance": 6.3
+    },
+    "front": {
+      "target": [
+        0,
+        1.2,
+        0
+      ],
+      "dir": [
+        0,
+        0.06,
+        1
+      ],
+      "distance": 6
+    },
+    "side": {
+      "target": [
+        0,
+        1.2,
+        0
+      ],
+      "dir": [
+        1,
+        0.06,
+        0
+      ],
+      "distance": 6
+    },
+    "rear-3q": {
+      "target": [
+        0,
+        1.16,
+        0
+      ],
+      "dir": [
+        0.62,
+        0.26,
+        -0.92
+      ],
+      "distance": 6.3
+    },
+    "closeup-jcup": {
+      "target": [
+        -0.55,
+        1.49,
+        0.45
+      ],
+      "dir": [
+        0.5,
+        0.28,
+        0.85
+      ],
+      "distance": 0.66
+    },
+    "closeup-numbers": {
+      "target": [
+        -0.6,
+        1.36,
+        0.57
+      ],
+      "dir": [
+        0.3,
+        0.06,
+        1
+      ],
+      "distance": 0.5
+    },
+    "closeup-foot": {
+      "target": [
+        -0.6,
+        0.13,
+        0.58
+      ],
+      "dir": [
+        -0.75,
+        0.42,
+        1
+      ],
+      "distance": 0.95
+    },
+    "closeup-top": {
+      "target": [
+        -0.57,
+        2.28,
+        0.53
+      ],
+      "dir": [
+        -0.75,
+        0.22,
+        1
+      ],
+      "distance": 0.95
+    },
+    "closeup-pullup": {
+      "target": [
+        -0.42,
+        2.17,
+        0.64
+      ],
+      "dir": [
+        0.3,
+        0.1,
+        1
+      ],
+      "distance": 0.62
+    },
+    "closeup-safety": {
+      "target": [
+        -0.53,
+        1,
+        0.36
+      ],
+      "dir": [
+        0.7,
+        0.45,
+        0.35
+      ],
+      "distance": 0.7
+    }
+  },
+  "finishSlots": {
+    "frame": {
+      "label": "Frame (powder coat, welds)"
+    },
+    "cavity": {
+      "label": "Tube interior / cut-outs",
+      "types": [
+        "rubber"
+      ],
+      "default": {
+        "type": "rubber",
+        "color": "#060607"
+      }
+    },
+    "hardware": {
+      "label": "Bolts, nuts, washers"
+    },
+    "screws": {
+      "label": "Pad screws",
+      "types": [
+        "blackZinc",
+        "zinc",
+        "chrome",
+        "bareSteel"
+      ],
+      "default": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      }
+    },
+    "rubber": {
+      "label": "Foot slippers, grommets"
+    },
+    "plastic": {
+      "label": "UHMW pads, end caps"
+    },
+    "metal": {
+      "label": "Plate horns, band pegs"
+    },
+    "pullup": {
+      "label": "Pull-up bar",
+      "types": [
+        "ceramicCoat",
+        "chrome",
+        "blackZinc",
+        "bareSteel",
+        "zinc"
+      ],
+      "default": {
+        "type": "ceramicCoat",
+        "color": "#1b1c1e"
+      }
+    },
+    "accent": {
+      "label": "Logo panels"
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#1b1c1e",
+      "wear": 0.02
+    },
+    "accent": {
+      "type": "paint",
+      "color": "#1a1b1d"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "chrome",
+      "color": "#e4e6e8"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#141414"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#161718"
+    }
+  }
+}

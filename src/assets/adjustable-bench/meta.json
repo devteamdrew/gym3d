@@ -1,0 +1,35 @@
+{
+  "id": "adjustable-bench",
+  "name": "Multi-Adjustable Bench",
+  "category": "benches",
+  "description": "Commercial multi-adjustable bench in the style of a commercial heavy-duty multi-adjustable bench: platinum powder-coated 3\"x3\" spine with a swan neck up to a raked front post, S-shaped lower rail, rear post with rubber stop cap and side pockets, front cross foot with wheel brackets, rear cross foot with wheel arms and rubber feet, front carry handle. Back pad (0/15/30/45/60/75 deg) pivots on a clevis; a single zinc-plated notched ladder plate hangs from the support arm under the back pad and its notches drop onto a fixed catch pin on the spine. Saddle-shaped seat pad (0/15/30 deg) pivots at its rear with a spring pop-pin and three-hole sector plate. Colours and finishes switch through the finish system (slots: frame, upholstery, metal = ladder + pins, hardware, rubber, plastic). Options: backAngle, seatAngle, padWidth ('standard' | 'xl'), finish, wear. userData.setAdjust({ backAngle, seatAngle }) re-poses the pads live.",
+  "dims_m": { "width": 0.6287, "depth": 1.303, "height": 0.4572 },
+  "materials": [ "powder-coat", "upholstery", "zinc", "rubber" ],
+  "options": { "backAngle": 45, "seatAngle": 0, "padWidth": "standard", "finish": "(preset name or per-slot patch)", "wear": 0.1 },
+  "controls": [
+    { "key": "backAngle", "label": "Back angle", "unit": "deg", "type": "steps", "values": [ 0, 15, 30, 45, 60, 75 ], "default": 45, "live": { "setter": "setAdjust", "arg": "object" }, "animate": "cycle" },
+    { "key": "seatAngle", "label": "Seat angle", "unit": "deg", "type": "steps", "values": [ 0, 15, 30 ], "default": 0, "live": { "setter": "setAdjust", "arg": "object" } },
+    { "key": "padWidth", "label": "Pad width", "type": "select", "values": [ "standard", "xl" ], "labels": [ "Standard 11.5 in", "XL 13.5 in" ], "default": "standard", "live": false }
+  ],
+  "finishSlots": {
+    "metal": { "label": "Ladder + pins (zinc)", "default": { "type": "zinc", "color": "#c9d0d6" } },
+    "rubber": { "label": "Rubber (feet, tyres, caps, pad boards)" },
+    "plastic": { "label": "End caps + wheel hubs", "types": [ "rubber", "uhmw" ] }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#1a1b1d" },
+    "metal": { "type": "zinc", "color": "#c9d0d6" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#121314" },
+    "plastic": { "type": "rubber", "color": "#0f1011" }
+  },
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 0.42, -0.02 ], "dir": [ 0.62, 0.62, 0.78 ], "margin": 0.86 },
+    "side": { "target": [ 0, 0.5, 0 ], "dir": [ 1, 0.03, 0 ], "distance": 2.45 },
+    "mechanism": { "target": [ 0.05, 0.34, -0.02 ], "dir": [ 0.8, 0.42, 0.62 ], "distance": 1.05 },
+    "rear-3q": { "target": [ 0, 0.38, -0.05 ], "dir": [ -0.6, 0.5, -0.8 ], "margin": 1.0 },
+    "closeup-seat": { "target": [ 0.05, 0.36, 0.38 ], "dir": [ 0.85, 0.35, 0.5 ], "distance": 0.8 }
+  }
+}

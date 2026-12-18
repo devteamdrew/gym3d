@@ -1,0 +1,50 @@
+{
+  "id": "iso-front-pulldown",
+  "name": "Iso-Lateral Front Pulldown",
+  "category": "plate-loaded",
+  "description": "Plate-loaded iso-lateral front lat pulldown in the style of a commercial plate-loaded iso-lateral front lat pulldown: platinum bolt-together base on rubber feet, a tall rear A-frame per side (bent front leg, 45 deg rear brace into a near-vertical rear leg, splayed 10 deg out, ties), a V-bent top crossbeam with an outer and an inner post per side carrying a 1.5 in pivot shaft in flange bearings. Two independent straight black lever arms (shared lever-arm system, src/assets/_shared/lever-arm.js) pivot BEHIND and above the user at 1.58 m: the long end runs forward over the seat to a handle that sweeps forward and inward to a foam grip, the short end carries an Olympic loading horn; pulling the handle down swings the horn and plates up above the frame. 80 deg stroke per arm, rubber start and stop bumpers on wedges on the crossbeam. Seat end: an inverted-U hoop with a torso pad, a saddle seat on a carriage with a pop-pin (8 holes), and a drop-down thigh hold (swing arm, 2 pads, 6 pop-pin positions). 6 storage horns. Live controls: armsBoth, armLeft, armRight, seatHeight, thighPad; build options load (45 lb plates per arm, max 5) and storage. Plate anchors: userData.anchors.plateHorns (arm horns kind 'arm', live; storage horns kind 'storage').",
+  "dims_m": { "width": 1.2446, "depth": 1.651, "height": 2.0066 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "seatHeight": 3, "thighPad": 1, "load": 0, "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "seatHeight", "label": "Seat height (pop-pin hole)", "type": "int", "min": 0, "max": 7, "step": 1, "default": 3, "live": "setSeatHeight" },
+    { "key": "thighPad", "label": "Thigh pad (0 = highest)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 1, "live": "setThighPad" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 0 },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 1.0, 0 ], "dir": [ 0.62, 0.3, 0.73 ], "margin": 1.0 },
+    "side": { "target": [ 0, 1.0, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 1.0, 0 ], "dir": [ 0, 0.08, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 1.0, 0 ], "dir": [ -0.7, 0.32, 0.64 ], "margin": 1.0 },
+    "loaded": { "target": [ 0, 1.05, 0 ], "dir": [ 0.6, 0.28, 0.75 ], "margin": 1.0 },
+    "side-midpull": { "target": [ 0, 1.1, 0 ], "dir": [ 1, 0.03, 0 ], "distance": 5.6 },
+    "one-arm": { "target": [ 0, 1.1, 0 ], "dir": [ 0.62, 0.32, 0.72 ], "margin": 1.0 },
+    "rear-3q": { "target": [ 0, 1.0, 0 ], "dir": [ -0.62, 0.36, -0.7 ], "margin": 1.0 },
+    "pivot": { "target": [ 0.3, 1.52, -0.17 ], "dir": [ 0.55, 0.45, 0.7 ], "distance": 1.25 },
+    "seat": { "target": [ 0, 0.8, 0.42 ], "dir": [ 0.75, 0.45, 0.5 ], "distance": 1.45 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arms + black parts", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (horns, pivot shafts)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pop-pins)" },
+    "rubber": { "label": "Rubber (feet, bumpers, collars, grips, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, knobs)" }
+  },
+  "presetFinish": {
+    "Red / Black": { "arm": { "type": "powderCoat", "color": "#a8141b" } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

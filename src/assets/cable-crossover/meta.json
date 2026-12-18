@@ -1,0 +1,114 @@
+{
+	"id": "cable-crossover",
+	"name": "Adjustable Cable Crossover",
+	"category": "cable machines",
+	"description": "Adjustable cable crossover in the style of a commercial adjustable cable crossover: two towers in gloss black 4.5 x 2.5 in oval tube (front inverted-U, outboard rear leg, base frame and curved pulley brackets, domed head caps) joined by a 2.75 x 1.625 in oval cross-member with two multi-grip pull-up assemblies. Each tower: 197.5 lb pin-loaded stack (10 lb head plate + 15 x 12.5 lb plates, lb or kg stencil numbers) on chrome guide rods, magnetic selector pin from the inboard side, floating pulley on the selector stem; brushed stainless rail with 24 holes (3 in pitch, 7 to 76 in) and a carriage with a spring pop-pin and a swivel housing turning 165 deg about the cable's own axis; one D-handle on a carabiner. One cable per side in a dual-adjustable loop (CP swivel, T rail-top, two head discs, floating pulley, two base pulleys, anchored under the carriage): carriage height is length-neutral, 2:1 handle:stack. Shared cable system: src/assets/_shared/cable-system.js (createRouteRig).",
+	"dims_m": {
+		"width": 3.81,
+		"depth": 0.724,
+		"height": 2.388
+	},
+	"materials": [
+		"powder-coat",
+		"chrome",
+		"stainless",
+		"zinc",
+		"rubber",
+		"uhmw",
+		"cable",
+		"paint"
+	],
+	"options": {
+		"carriageHeightL": 13,
+		"carriageHeightR": 13,
+		"pullL": 0,
+		"pullR": 0,
+		"pullBoth": 0,
+		"pullDirectionL": 55,
+		"pullDirectionR": 55,
+		"pullPitchL": 0,
+		"pullPitchR": 0,
+		"selectedPlateL": 6,
+		"selectedPlateR": 6,
+		"units": "lb",
+		"cutaway": false,
+		"shrouds": "left",
+		"wear": 0.08,
+		"finish": "(preset name or per-slot patch)"
+	},
+	"controls": [
+		{ "key": "pullBoth", "label": "Crossover fly (both handles)", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPullBoth", "animate": "rep", "sets": [ "pullL", "pullR" ] },
+		{ "key": "pullL", "label": "Left pull", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPullL", "animate": "rep" },
+		{ "key": "pullR", "label": "Right pull", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPullR", "animate": "rep" },
+		{ "key": "carriageHeightL", "label": "Left carriage hole (1 = 7 in, 24 = 76 in)", "type": "int", "min": 1, "max": 24, "step": 1, "default": 13, "live": "setCarriageHeightL", "animate": "rep" },
+		{ "key": "carriageHeightR", "label": "Right carriage hole (1 = 7 in, 24 = 76 in)", "type": "int", "min": 1, "max": 24, "step": 1, "default": 13, "live": "setCarriageHeightR", "animate": "rep" },
+		{ "key": "pullDirectionL", "label": "Left line of pull (swivel)", "type": "range", "unit": "deg", "min": -82.5, "max": 82.5, "step": 0.5, "default": 55, "live": "setPullDirectionL" },
+		{ "key": "pullDirectionR", "label": "Right line of pull (swivel)", "type": "range", "unit": "deg", "min": -82.5, "max": 82.5, "step": 0.5, "default": 55, "live": "setPullDirectionR" },
+		{ "key": "pullPitchL", "label": "Left pull pitch", "type": "range", "unit": "deg", "min": -40, "max": 50, "step": 1, "default": 0, "live": "setPullPitchL" },
+		{ "key": "pullPitchR", "label": "Right pull pitch", "type": "range", "unit": "deg", "min": -40, "max": 50, "step": 1, "default": 0, "live": "setPullPitchR" },
+		{ "key": "selectedPlateL", "label": "Left pin (plates lifted)", "type": "int", "min": 1, "max": 15, "step": 1, "default": 6, "live": "setSelectedPlateL" },
+		{ "key": "selectedPlateR", "label": "Right pin (plates lifted)", "type": "int", "min": 1, "max": 15, "step": 1, "default": 6, "live": "setSelectedPlateR" },
+		{ "key": "units", "label": "Plate numbers", "type": "select", "values": [ "lb", "kg" ], "labels": [ "lb", "kg" ], "default": "lb" },
+		{ "key": "shrouds", "label": "Stack shrouds", "type": "select", "values": [ "left", "both", "none" ], "labels": [ "Left (as render)", "Both", "None" ], "default": "left" },
+		{ "key": "cutaway", "label": "Cutaway (route)", "type": "bool", "default": false }
+	],
+	"licence": "MIT",
+	"views": {
+		"hero": { "target": [ 0, 1.16, 0.12 ], "dir": [ -0.42, 0.13, 0.9 ], "margin": 1.0 },
+		"side-route": { "target": [ -1.3, 1.15, 0.13 ], "dir": [ -0.5, 0.12, 0.86 ], "distance": 3.7 },
+		"carriage": { "target": [ -1.08, 1.09, 0.16 ], "dir": [ -0.5, 0.1, 0.86 ], "distance": 0.7 },
+		"stack": { "target": [ 1.42, 0.55, 0.16 ], "dir": [ -0.6, 0.22, 0.77 ], "distance": 1.65 },
+		"top-pulleys": { "target": [ -1.3, 2.12, 0.14 ], "dir": [ -0.45, 0.06, 0.89 ], "distance": 1.25 },
+		"pullup": { "target": [ 0.85, 1.95, 0.13 ], "dir": [ -0.55, -0.38, 0.74 ], "distance": 2.0 },
+		"handle-stack": { "target": [ 1.3, 0.82, 0.14 ], "dir": [ -0.18, 0.08, 0.98 ], "distance": 1.25 },
+		"cutaway-route": { "target": [ -1.33, 1.14, 0.13 ], "dir": [ 0, 0.02, 1 ], "distance": 3.85 }
+	},
+	"finishSlots": {
+		"metal": { "label": "Metal (guide rods, stems, pins, carabiners)" },
+		"accent": { "label": "Accent (pin knobs, grommets)" },
+		"plastic": { "label": "Plastic (dome caps, liners, end caps)" },
+		"stainless": {
+			"label": "Stainless (rails, head plates)",
+			"types": [ "chrome", "zinc", "bareSteel", "powderCoat", "paint" ],
+			"default": { "type": "chrome", "color": "#c3c7ca", "roughness": 0.34 }
+		},
+		"shroud": {
+			"label": "Shrouds",
+			"types": [ "paint", "powderCoat", "uhmw" ],
+			"default": { "type": "uhmw", "color": "#1d2024", "roughness": 0.16 }
+		},
+		"sheaves": {
+			"label": "Pulley sheaves",
+			"types": [ "uhmw", "paint", "powderCoat" ],
+			"default": { "type": "uhmw", "color": "#74787d" }
+		},
+		"stack": {
+			"label": "Weight stack",
+			"types": [ "powderCoat", "paint", "ceramicCoat" ],
+			"default": { "type": "powderCoat", "color": "#161719" }
+		},
+		"labels": {
+			"label": "Plate numbers",
+			"types": [ "paint", "powderCoat" ],
+			"default": { "type": "paint", "color": "#e9e9e4" }
+		},
+		"cable": {
+			"label": "Cable",
+			"types": [ "cable" ],
+			"default": { "type": "cable", "color": "#1a1b1d" }
+		},
+		"grips": {
+			"label": "Grips",
+			"types": [ "rubber", "gripTape", "vinyl" ],
+			"default": { "type": "rubber", "color": "#2a2c2f" }
+		}
+	},
+	"defaultFinish": {
+		"frame": { "type": "powderCoat", "color": "#0c0d0f", "roughness": 0.16 },
+		"hardware": { "type": "zinc", "color": "#c9d0d6" },
+		"metal": { "type": "chrome", "color": "#e4e6e8" },
+		"rubber": { "type": "rubber", "color": "#151617" },
+		"plastic": { "type": "uhmw", "color": "#141517" },
+		"accent": { "type": "paint", "color": "#e6c214" }
+	}
+}

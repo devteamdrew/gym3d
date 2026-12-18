@@ -1,0 +1,319 @@
+{
+  "id": "multi-grip-bar",
+  "name": "Multi-grip bar",
+  "category": "barbells",
+  "description": "Swiss / football bar: ladder frame with four neutral and two angled 1.25 in knurled handles, Olympic sleeves.",
+  "dims_m": [
+    2.083,
+    0.089,
+    0.267
+  ],
+  "materials": [
+    "powder-coat",
+    "knurled-ceramicCoat",
+    "welded-steel"
+  ],
+  "options": {
+    "tilt": "'' auto | deg",
+    "load": "plates per side",
+    "stage": "rack",
+    "detail": "high | low"
+  },
+  "licence": "MIT",
+  "views": {
+    "front": {
+      "target": [
+        0,
+        0.13,
+        0
+      ],
+      "dir": [
+        0,
+        0.05,
+        1
+      ],
+      "distance": 2.4
+    },
+    "top": {
+      "target": [
+        0,
+        0.03,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0.0001
+      ],
+      "distance": 2.4
+    },
+    "hero": {
+      "target": [
+        0,
+        0.04,
+        0
+      ],
+      "dir": [
+        -0.55,
+        0.45,
+        1
+      ],
+      "distance": 2.5
+    },
+    "closeup": {
+      "target": [
+        -0.42,
+        0.04,
+        0.0
+      ],
+      "dir": [
+        -0.35,
+        0.7,
+        1
+      ],
+      "distance": 0.55
+    },
+    "frame-end": {
+      "target": [
+        0.52,
+        0.04,
+        0.0
+      ],
+      "dir": [
+        0.45,
+        0.35,
+        1
+      ],
+      "distance": 0.45
+    },
+    "handle-macro": {
+      "target": [
+        0.13,
+        0.04,
+        0.0
+      ],
+      "dir": [
+        0.2,
+        0.6,
+        1
+      ],
+      "distance": 0.32
+    },
+    "angled": {
+      "target": [
+        0,
+        0.04,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0.15
+      ],
+      "distance": 0.8
+    },
+    "stage-hero": {
+      "target": [
+        0,
+        1.3,
+        0.1
+      ],
+      "dir": [
+        -0.45,
+        0.12,
+        1
+      ],
+      "distance": 3.0
+    },
+    "stage-contact": {
+      "target": [
+        0.6,
+        1.52,
+        0.0
+      ],
+      "dir": [
+        -0.55,
+        0.3,
+        1
+      ],
+      "distance": 0.6
+    }
+  },
+  "controls": [
+    {
+      "key": "tilt",
+      "label": "Frame",
+      "type": "select",
+      "values": [
+        "",
+        "0",
+        "45",
+        "90"
+      ],
+      "labels": [
+        "auto (flat, upright when staged)",
+        "flat",
+        "45 deg",
+        "upright"
+      ],
+      "default": ""
+    },
+    {
+      "key": "load",
+      "label": "Plates per side",
+      "type": "select",
+      "values": [
+        "",
+        "kg:20",
+        "kg:20,10",
+        "lb:45",
+        "lb:45,45"
+      ],
+      "labels": [
+        "none",
+        "20 kg",
+        "20 + 10 kg",
+        "45 lb",
+        "2 x 45 lb"
+      ],
+      "default": ""
+    },
+    {
+      "key": "stage",
+      "label": "Showcase",
+      "type": "select",
+      "values": [
+        "",
+        "rack"
+      ],
+      "labels": [
+        "none",
+        "Power rack J-cups"
+      ],
+      "default": ""
+    }
+  ],
+  "finishSlots": {
+    "frame": {
+      "label": "Frame",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "bareSteel",
+        "chrome"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e",
+        "roughness": 0.7,
+        "wear": 0
+      }
+    },
+    "handles": {
+      "label": "Handles",
+      "types": [
+        "ceramicCoat",
+        "blackZinc",
+        "bareSteel",
+        "chrome"
+      ],
+      "default": {
+        "type": "ceramicCoat",
+        "color": "#1d1e20",
+        "roughness": 0.5
+      }
+    },
+    "sleeves": {
+      "label": "Sleeves",
+      "types": [
+        "powderCoat",
+        "ceramicCoat",
+        "chrome",
+        "zinc",
+        "blackZinc"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e",
+        "roughness": 0.62,
+        "wear": 0.01
+      }
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "handles": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      }
+    },
+    "Platinum / Navy": {
+      "handles": {
+        "type": "ceramicCoat",
+        "color": "#1f3866"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Platinum / Black": {
+      "handles": {
+        "type": "ceramicCoat",
+        "color": "#121314"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Red / Black": {
+      "handles": {
+        "type": "ceramicCoat",
+        "color": "#121314"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "White / Grey": {
+      "handles": {
+        "type": "ceramicCoat",
+        "color": "#6a6e73"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Raw Steel": {
+      "handles": {
+        "type": "bareSteel",
+        "color": "#a9abad"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Competition": {
+      "handles": {
+        "type": "chrome",
+        "color": "#d6d8da",
+        "roughness": 0.18
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#dfe1e3"
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "id": "iron-plates",
+  "name": "Olympic Grip Plates (2.5-100 lb / 1.25-25 kg)",
+  "category": "plates",
+  "description": "Parametric Olympic grip plate in the style of commercial round rubber / urethane Olympic plates: black overmolded rubber or urethane over a cast core, a rounded handle ring split into 8 segments by parting grooves, 4 trapezoid grip cut-outs with an X web on plates of 10 lb / 250 mm and up (flat discs below), a recessed web, a raised 79 mm hub boss, a pressed stainless centre insert with flared lips (50.4 mm bore) and raised numerals left and right of the hub on both faces (numbers only, no brand text). lb set from a published chart (rubber and urethane thicknesses), kg set from a cast iron stand-in chart, 100 lb estimated. Geometry is cached per weight + units + material + detail; createPlateInstances() draws many plates with one InstancedMesh per plate and part; LOD levels high / low / far. Single plate stands on its rim facing +Z. Plates load onto bars, sleeves and horns through src/assets/_shared/plate-loading.js.",
+  "dims_m": {
+    "width": 0.4321,
+    "depth": 0.046,
+    "height": 0.4321
+  },
+  "materials": [
+    "plate rubber / urethane (custom: moulding pebble, edge wear, chalk)",
+    "turned stainless insert",
+    "paint (white-filled numbers option)"
+  ],
+  "options": {
+    "weight": 45,
+    "units": "lb",
+    "material": "rubber",
+    "set": "off",
+    "plateColor": "black",
+    "numbers": "auto",
+    "detail": "high"
+  },
+  "finishSlots": {
+    "plate": {
+      "label": "Plate (rubber / urethane)",
+      "types": [
+        "plateRubber",
+        "plateUrethane",
+        "rubber",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#151617"
+      }
+    },
+    "numbers": {
+      "label": "Numbers",
+      "types": [
+        "plateRubber",
+        "plateUrethane",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "plateRubber",
+        "color": "#151617"
+      }
+    },
+    "insert": {
+      "label": "Centre insert",
+      "types": [
+        "bareSteel",
+        "chrome",
+        "zinc",
+        "blackZinc",
+        "brass"
+      ],
+      "default": {
+        "type": "bareSteel",
+        "color": "#c8cacc"
+      },
+      "presetFrom": "metal"
+    }
+  },
+  "controls": [
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "range",
+      "min": 1.25,
+      "max": 100,
+      "step": 1.25,
+      "default": 45
+    },
+    {
+      "key": "units",
+      "label": "Units",
+      "type": "select",
+      "values": [
+        "lb",
+        "kg"
+      ],
+      "labels": [
+        "lb",
+        "kg"
+      ],
+      "default": "lb"
+    },
+    {
+      "key": "material",
+      "label": "Material",
+      "type": "select",
+      "values": [
+        "rubber",
+        "urethane"
+      ],
+      "labels": [
+        "Rubber",
+        "Urethane"
+      ],
+      "default": "rubber"
+    },
+    {
+      "key": "set",
+      "label": "Set",
+      "type": "select",
+      "values": [
+        "off",
+        "lineup"
+      ],
+      "labels": [
+        "Single",
+        "Line-up"
+      ],
+      "default": "off"
+    },
+    {
+      "key": "plateColor",
+      "label": "Plate colour",
+      "type": "select",
+      "values": [
+        "black",
+        "grey",
+        "red",
+        "blue",
+        "coded"
+      ],
+      "labels": [
+        "Black",
+        "Grey",
+        "Red",
+        "Blue",
+        "Colour-coded"
+      ],
+      "default": "black",
+      "live": "setPlateColor"
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers",
+      "type": "select",
+      "values": [
+        "auto",
+        "plate",
+        "white"
+      ],
+      "labels": [
+        "Auto",
+        "Plain",
+        "White"
+      ],
+      "default": "auto",
+      "live": "setNumbers"
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "type": "select",
+      "values": [
+        "high",
+        "low",
+        "far"
+      ],
+      "labels": [
+        "High",
+        "Low",
+        "Far (bulk)"
+      ],
+      "default": "high"
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": {
+      "dir": [
+        -0.5,
+        0.1,
+        1
+      ],
+      "margin": 1.06
+    },
+    "ref-5lb": {
+      "dir": [
+        -0.55,
+        0.32,
+        1
+      ],
+      "margin": 1.06
+    },
+    "face-on": {
+      "dir": [
+        0,
+        0.0,
+        1
+      ],
+      "margin": 1.08
+    },
+    "edge": {
+      "dir": [
+        1,
+        0.06,
+        0.02
+      ],
+      "margin": 1.1
+    },
+    "macro": {
+      "target": [
+        -0.045,
+        0.222,
+        0.018
+      ],
+      "dir": [
+        -0.35,
+        0.42,
+        1
+      ],
+      "distance": 0.3
+    },
+    "macro-rim": {
+      "target": [
+        -0.12,
+        0.395,
+        0.0
+      ],
+      "dir": [
+        -0.55,
+        0.55,
+        0.7
+      ],
+      "distance": 0.32
+    },
+    "lineup": {
+      "dir": [
+        0.0,
+        0.12,
+        1
+      ],
+      "margin": 1.04
+    },
+    "lineup-edge": {
+      "dir": [
+        0.8,
+        0.22,
+        0.55
+      ],
+      "margin": 1.0
+    }
+  },
+  "presetPlateColor": {
+    "_doc": "plate colour per house preset (a PLATE_COLORS name, 'coded' = colour by weight, or '#rrggbb'); an explicit plateColor option wins. Read by iron-plates/index.js finishMeta.",
+    "Platinum / Navy": "navy",
+    "White / Grey": "grey",
+    "Competition": "coded"
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "plate": {
+        "color": "#111213"
+      }
+    },
+    "Red / Black": {
+      "numbers": {
+        "type": "paint",
+        "color": "#b3141c",
+        "roughness": 0.45
+      }
+    },
+    "Raw Steel": {
+      "plate": {
+        "type": "powderCoat",
+        "color": "#4a4845",
+        "metalness": 0.6,
+        "roughness": 0.62,
+        "wear": 0.1
+      },
+      "numbers": {
+        "type": "powderCoat",
+        "color": "#4a4845",
+        "metalness": 0.6,
+        "roughness": 0.62,
+        "wear": 0.1
+      }
+    },
+    "Competition": {
+      "numbers": {
+        "type": "paint",
+        "color": "#dcdcd6",
+        "roughness": 0.45
+      }
+    }
+  }
+}

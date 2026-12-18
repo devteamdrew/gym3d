@@ -1,0 +1,410 @@
+{
+  "id": "ab-crunch",
+  "name": "Abdominal Crunch",
+  "category": "selectorized",
+  "description": "Selectorized abdominal crunch in the style of a commercial selectorized abdominal crunch: a 55 in tower, a 200 lb stack (15 plates, drop-down 5 lb add-on weights), a sloping bench, two pairs of foot pegs, and a dual-pivot moving section. The main arm turns on one shaft; the shoulder pad, head pad and handles hang on a second pivot and are steered by a roller in a fixed C slot, so the pads tilt faster than the arm turns. Real drive: one cable from the selector stem over two tower pulleys onto a round cam mounted off centre on the arm shaft (1:1); the stack lift is solved from constant cable length. No adjustments, like the real machine. Stack built with src/assets/_shared/weight-stack.js. Live controls: crunch, selectedPlate, addOn. Details:",
+  "dims_m": {
+    "width": 0.889,
+    "depth": 1.5748,
+    "height": 1.397
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "zinc",
+    "upholstery",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "crunch": 0,
+    "selectedPlate": 5,
+    "addOn": 0,
+    "units": "lb",
+    "shroud": true,
+    "wear": 0.1,
+    "finish": "(preset name or per-slot patch)"
+  },
+  "controls": [
+    {
+      "key": "crunch",
+      "label": "Crunch",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0,
+      "live": "setCrunch",
+      "animate": "rep"
+    },
+    {
+      "key": "selectedPlate",
+      "label": "Pin (plates lifted)",
+      "type": "int",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 5,
+      "live": "setSelectedPlate"
+    },
+    {
+      "key": "addOn",
+      "label": "Add-on weights (5 lb)",
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "live": "setAddOn"
+    },
+    {
+      "key": "units",
+      "label": "Plate numbers",
+      "type": "select",
+      "values": [
+        "lb",
+        "kg"
+      ],
+      "labels": [
+        "lb",
+        "kg"
+      ],
+      "default": "lb"
+    },
+    {
+      "key": "shroud",
+      "label": "Rear shroud",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.64,
+        0
+      ],
+      "dir": [
+        0.62,
+        0.3,
+        0.78
+      ],
+      "margin": 1.0
+    },
+    "side": {
+      "target": [
+        0,
+        0.69,
+        0
+      ],
+      "dir": [
+        1,
+        0.03,
+        0
+      ],
+      "margin": 1.02
+    },
+    "front": {
+      "target": [
+        0,
+        0.7,
+        0
+      ],
+      "dir": [
+        0,
+        0.06,
+        1
+      ],
+      "margin": 1.0
+    },
+    "rear-3q": {
+      "target": [
+        0,
+        0.66,
+        0
+      ],
+      "dir": [
+        -0.75,
+        0.3,
+        -0.7
+      ],
+      "margin": 0.9
+    },
+    "head": {
+      "target": [
+        0,
+        0.66,
+        0
+      ],
+      "dir": [
+        0.35,
+        0.35,
+        -0.9
+      ],
+      "margin": 0.92
+    },
+    "shroud-side": {
+      "target": [
+        0,
+        0.69,
+        0
+      ],
+      "dir": [
+        -1,
+        0.12,
+        0
+      ],
+      "margin": 1.02
+    },
+    "mechanism": {
+      "target": [
+        -0.247,
+        0.67,
+        -0.26
+      ],
+      "dir": [
+        0.72,
+        0.3,
+        0.75
+      ],
+      "distance": 1.15
+    },
+    "slot": {
+      "target": [
+        -0.397,
+        0.65,
+        -0.34
+      ],
+      "dir": [
+        -0.9,
+        0.12,
+        -0.5
+      ],
+      "distance": 0.95
+    },
+    "ears": {
+      "target": [
+        -0.238,
+        0.66,
+        -0.38
+      ],
+      "dir": [
+        0.55,
+        0.35,
+        -0.8
+      ],
+      "distance": 1.0
+    },
+    "pegs": {
+      "target": [
+        0.223,
+        0.5,
+        0.64
+      ],
+      "dir": [
+        0.75,
+        0.3,
+        0.6
+      ],
+      "distance": 1.1
+    },
+    "pads": {
+      "target": [
+        0.223,
+        0.65,
+        -0.54
+      ],
+      "dir": [
+        0.8,
+        0.45,
+        -0.35
+      ],
+      "distance": 1.2
+    },
+    "stack": {
+      "target": [
+        -0.277,
+        0.45,
+        0.31
+      ],
+      "dir": [
+        0.9,
+        0.28,
+        0.35
+      ],
+      "distance": 1.3
+    },
+    "midrep": {
+      "target": [
+        0,
+        0.64,
+        0
+      ],
+      "dir": [
+        0.62,
+        0.3,
+        0.78
+      ],
+      "margin": 1.0
+    }
+  },
+  "finishSlots": {
+    "arm": {
+      "label": "Moving arm and pad carriage",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "bareSteel",
+        "zinc",
+        "chrome"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#7d7c79",
+        "metalness": 0.35
+      },
+      "presetFrom": "accent"
+    },
+    "metal": {
+      "label": "Metal (guide rods, stem, pin, shafts, grip ends)"
+    },
+    "accent": {
+      "label": "Accent (stack bushings, placard)"
+    },
+    "plastic": {
+      "label": "Plastic (caps, bearings, slot lining)"
+    },
+    "placard": {
+      "label": "Placard",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#161618"
+      }
+    },
+    "sign": {
+      "label": "Warning sign",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#d9ae12"
+      }
+    },
+    "sheaves": {
+      "label": "Pulley sheaves",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#26282b"
+      }
+    },
+    "stack": {
+      "label": "Weight stack, counterweight",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e"
+      }
+    },
+    "labels": {
+      "label": "Plate labels, placard marks",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#e9e9e4"
+      }
+    },
+    "cable": {
+      "label": "Cable",
+      "types": [
+        "cable"
+      ],
+      "default": {
+        "type": "cable",
+        "color": "#1a1b1d"
+      }
+    },
+    "grips": {
+      "label": "Handle grips, foot pegs",
+      "types": [
+        "rubber",
+        "gripTape",
+        "vinyl"
+      ],
+      "default": {
+        "type": "rubber",
+        "color": "#1f2123"
+      }
+    },
+    "shroud": {
+      "label": "Rear shroud (frosted)",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#b9bdc0",
+        "roughness": 0.42
+      }
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "arm": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "upholstery": {
+      "type": "vinyl",
+      "color": "#17181a"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "chrome",
+      "color": "#e4e6e8"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#141516"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#161618"
+    },
+    "accent": {
+      "type": "paint",
+      "color": "#b3121c"
+    }
+  }
+}

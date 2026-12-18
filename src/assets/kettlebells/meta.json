@@ -1,0 +1,102 @@
+{
+  "id": "kettlebells",
+  "name": "Competition Kettlebells (8-48 kg)",
+  "category": "kettlebells",
+  "description": "Competition kettlebells, 8-48 kg in 4 kg steps, every weight the same size (official): 280 mm tall, 208 mm body, 134 mm flat base pad, 33 mm handle, 130 mm window. Colour style: body powder-coated in the colour coded to its weight (8 lilac, 12 teal, 16 mustard, 20 purple, 24 green, 28 orange, 32 red, 36 grey, 40 white, 44 blue, 48 gold), horn roots painted up to 213 mm, bare stainless handle above, the weight printed on the front. Black style: black cast iron body and handle with a colour band on each horn. Horn roots flare into the shoulder. No brand text. Instanced (one InstancedMesh per part for every bell, one per numeral) with LODs (high / low / far).",
+  "dims_m": {
+    "width": 0.208,
+    "depth": 0.208,
+    "height": 0.28
+  },
+  "materials": [
+    "powder-coated cast iron",
+    "bare stainless steel handle",
+    "white print"
+  ],
+  "options": {
+    "weight": 24,
+    "style": "color",
+    "set": "off",
+    "bodyColor": "auto",
+    "detail": "high"
+  },
+  "finishSlots": {
+    "body": {
+      "label": "Body (powder coat)",
+      "types": [ "powderCoat", "paint", "ceramicCoat", "rubber" ],
+      "default": { "type": "powderCoat", "color": "#ffffff", "roughness": 0.46, "wear": 0 }
+    },
+    "handle": {
+      "label": "Handle",
+      "types": [ "bareSteel", "chrome", "zinc", "blackZinc", "powderCoat", "ceramicCoat" ],
+      "default": { "type": "bareSteel", "color": "#c3c6c9", "roughness": 0.42 },
+      "presetFrom": "metal"
+    },
+    "numbers": {
+      "label": "Numbers",
+      "types": [ "paint", "powderCoat" ],
+      "default": { "type": "paint", "color": "#ecece8", "wear": 0 }
+    },
+    "bands": {
+      "label": "Handle bands",
+      "types": [ "paint", "powderCoat" ],
+      "default": { "type": "paint", "color": "#ffffff", "wear": 0 }
+    }
+  },
+  "presetBodyColor": {
+    "_note": "body colour per house preset: 'coded' = colour coded by weight (per-instance tint; the black style keeps a black body and codes the bands), a BODY_COLORS name or '#hex'",
+    "Stealth Black": "#121314",
+    "Platinum / Navy": "navy",
+    "Platinum / Black": "black",
+    "Red / Black": "red",
+    "White / Grey": "white",
+    "Raw Steel": "#3a3936",
+    "Competition": "coded"
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "numbers": { "type": "paint", "color": "#3a3c3f", "wear": 0 },
+      "handle": { "type": "blackZinc", "color": "#2d2e31", "roughness": 0.6 }
+    },
+    "Platinum / Navy": {
+      "numbers": { "type": "paint", "color": "#ecece8", "wear": 0 },
+      "handle": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 }
+    },
+    "Platinum / Black": {
+      "numbers": { "type": "paint", "color": "#ecece8", "wear": 0 },
+      "handle": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 }
+    },
+    "Red / Black": {
+      "numbers": { "type": "paint", "color": "#ecece8", "wear": 0 },
+      "handle": { "type": "blackZinc", "color": "#2d2e31", "roughness": 0.5 }
+    },
+    "White / Grey": {
+      "numbers": { "type": "paint", "color": "#4a4d52", "wear": 0 },
+      "handle": { "type": "chrome", "color": "#e4e6e8" }
+    },
+    "Raw Steel": {
+      "body": { "type": "powderCoat", "metalness": 0.55, "roughness": 0.5, "wear": 0.25 },
+      "numbers": { "type": "paint", "color": "#c9cbcd", "wear": 0 },
+      "handle": { "type": "bareSteel", "color": "#a9abad", "roughness": 0.5 }
+    },
+    "Competition": {
+      "numbers": { "type": "paint", "color": "#f4f4f0", "wear": 0 },
+      "handle": { "type": "bareSteel", "color": "#c3c6c9", "roughness": 0.38 }
+    }
+  },
+  "controls": [
+    { "key": "weight", "label": "Weight", "type": "steps", "unit": "kg", "values": [ 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48 ], "default": 24 },
+    { "key": "style", "label": "Style", "type": "select", "values": [ "color", "black" ], "labels": [ "Colour", "Black + bands" ], "default": "color" },
+    { "key": "set", "label": "Set", "type": "select", "values": [ "off", "pair", "lineup" ], "labels": [ "Single", "Pair", "Line-up" ], "default": "off" },
+    { "key": "bodyColor", "label": "Body colour", "type": "select", "values": [ "auto", "coded", "black", "grey", "navy" ], "labels": [ "Auto", "Colour-coded", "Black", "Grey", "Navy" ], "default": "auto", "live": "setBodyColor" },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low", "far" ], "labels": [ "High", "Low", "Far (bulk)" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-front": { "target": [ 0, 0.14, 0 ], "dir": [ 0, 0.05, 1 ], "distance": 0.95 },
+    "ref-3q": { "target": [ 0, 0.14, 0 ], "dir": [ -0.6, 0.35, 1 ], "distance": 0.95 },
+    "side": { "target": [ 0, 0.14, 0 ], "dir": [ 1, 0.12, 0.02 ], "distance": 0.95 },
+    "macro-handle": { "target": [ -0.06, 0.215, 0 ], "dir": [ -0.5, 0.35, 1 ], "distance": 0.42 },
+    "lineup": { "dir": [ 0.12, 0.3, 1 ], "margin": 1.04 }
+  }
+}

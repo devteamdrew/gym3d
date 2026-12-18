@@ -1,0 +1,49 @@
+{
+  "id": "iso-incline-press",
+  "name": "Iso-Lateral Incline Press",
+  "category": "plate-loaded",
+  "description": "Plate-loaded seated iso-lateral incline press in the style of a commercial plate-loaded iso-lateral incline press: platinum base on black feet with the front rails swept outward, per side a straight rear post and a bent front upright (knee near the rear post, radiused corner, arch back into the post), a full-width top beam carrying two pivot towers (outer bearing plate with two rubber-washered bolts and a plain face, inner plate, 1.5 in through axle, stop bar). Two independent black lever arms (shared lever-arm system, src/assets/_shared/lever-arm.js) hang from the TOP REAR: bearing hub with a yoke prong, one beam bent once running down and forward past the lifter, an Olympic horn low on the beam pointing out (5 x 45 lb), a J loop out of the beam end swinging outward then a rubber grip inward. 38 deg stroke per arm, up and forward; rubber start pads on stubs off the uprights, stop pads on the tower stop bars. Fixed back pad leaning back 9 deg on a spine; the seat rides a black sleeve on the spine (7 pop-pin positions). 6 storage horns. Live controls: armsBoth, armLeft, armRight, seatHeight; build options load (45 lb plates per arm) and storage (plates on the storage horns). Plate anchors: userData.anchors.plateHorns (arm horns kind 'arm', live; storage horns kind 'storage'), userData.plateMounts();",
+  "dims_m": { "width": 1.397, "depth": 1.1684, "height": 1.905 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "seatHeight": 3, "load": 0, "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "seatHeight", "label": "Seat height (pop-pin hole)", "type": "int", "min": 0, "max": 6, "step": 1, "default": 3, "live": "setSeatHeight" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 0 },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.95, 0 ], "dir": [ -0.62, 0.32, 0.72 ], "margin": 1.0 },
+    "side": { "target": [ 0, 0.95, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.95, 0 ], "dir": [ 0, 0.06, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 0.95, 0 ], "dir": [ 0.68, 0.36, 0.66 ], "margin": 1.0 },
+    "loaded": { "target": [ 0, 0.98, 0.05 ], "dir": [ -0.6, 0.3, 0.75 ], "margin": 1.0 },
+    "side-midrep": { "target": [ 0, 1.0, 0.1 ], "dir": [ 1, 0.03, 0 ], "distance": 5.4 },
+    "one-arm": { "target": [ 0, 1.0, 0.05 ], "dir": [ 0.6, 0.35, 0.75 ], "margin": 1.0 },
+    "rear-3q": { "target": [ 0, 0.95, 0 ], "dir": [ -0.6, 0.4, -0.8 ], "margin": 1.0 },
+    "pivot": { "target": [ 0.4, 1.72, -0.3 ], "dir": [ 0.75, 0.35, 0.6 ], "distance": 1.1 },
+    "seat": { "target": [ 0, 0.6, 0.0 ], "dir": [ 0.45, 0.3, 1 ], "distance": 1.5 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arms, seat sleeve, feet", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (horns, pivot axles)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pop-pin)" },
+    "rubber": { "label": "Rubber (bumpers, collars, grips, treads, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, knob)" }
+  },
+  "presetFinish": {
+    "Red / Black": { "arm": { "color": "#a8141b" } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

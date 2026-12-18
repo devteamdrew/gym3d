@@ -1,0 +1,50 @@
+{
+  "id": "stair-climber",
+  "name": "Stair Climber (revolving staircase)",
+  "category": "cardio",
+  "description": "Revolving-staircase stair climber (stepmill) in the style of a commercial stair climber: two solid matte-black side shrouds with raised sprocket-cover rings and capsule bands, a 40 deg staircase of 9 instanced steps on one chain loop (8 x 10 x 22 in steps: cast body with a rear riser, ribbed rubber tread with crenellated nosing cleats, guide rollers), steps that stay horizontal and slide down under a toothed bottom comb while a new step slides out from under the toothed top hood, dotted rubber kick panel, two fixed landing plates with red trim, leaning handrail posts with big grab loops, upright horns, chrome contact-grip sleeves and a red rail stop button, a console mast with rail hub, two cup holders, a tilting console with a blank glossy screen, a 20-segment level LED bar, raised keys and a red stop button, rear U handle, power inlet, levelling feet and rear transport wheels. Live controls: stepRate (24-162 steps/min, lights the level LEDs, rate key of the loop) and stairPhase (one step pitch of chain travel, periodic, Play loops it). Hidden sprockets (12 teeth, 6 links per step) turn with the chain.",
+  "dims_m": { "width": 0.87, "depth": 1.505, "height": 2.007 },
+  "materials": [ "powder-coat", "paint", "rubber", "uhmw", "chrome", "zinc" ],
+  "options": { "stepRate": 60, "stairPhase": 0, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "stepRate", "label": "Step rate (steps/min)", "type": "int", "min": 24, "max": 162, "step": 1, "default": 60, "live": "setStepRate" },
+    { "key": "stairPhase", "label": "Staircase (one step)", "type": "range", "min": 0, "max": 1, "step": 0.001, "default": 0, "live": "setStairPhase", "animate": "loop", "rate": 0.016666666666666666, "rateKey": "stepRate" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 1.0, 0 ], "dir": [ -0.62, 0.32, 0.72 ], "margin": 1.0 },
+    "side": { "target": [ 0, 1.0, 0 ], "dir": [ -1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 1.0, 0 ], "dir": [ 0, 0.06, 1 ], "margin": 1.04 },
+    "rear-3q": { "target": [ 0, 1.0, 0 ], "dir": [ 0.62, 0.35, -0.72 ], "margin": 1.0 },
+    "stairs": { "target": [ 0, 0.66, 0.12 ], "dir": [ -0.42, 0.5, 0.76 ], "distance": 2.0 },
+    "comb": { "target": [ 0, 0.33, 0.56 ], "dir": [ -0.38, 0.52, 0.76 ], "distance": 1.05 },
+    "hood": { "target": [ 0, 1.06, -0.38 ], "dir": [ -0.25, 0.45, 0.86 ], "distance": 1.25 },
+    "console": { "target": [ 0, 1.82, -0.52 ], "dir": [ -0.3, 0.42, 0.86 ], "distance": 1.2 },
+    "motion": { "target": [ 0, 0.78, 0.0 ], "dir": [ -0.5, 0.42, 0.76 ], "distance": 3.3 }
+  },
+  "finishSlots": {
+    "frame": { "label": "Frame + shrouds" },
+    "cover": { "label": "Sprocket covers + capsule bands", "types": [ "powderCoat", "paint", "ceramicCoat", "chrome", "bareSteel", "blackZinc" ], "default": { "type": "powderCoat", "color": "#2f3033", "roughness": 0.32 }, "presetFrom": "accent" },
+    "accent": { "label": "Landing-plate trim" },
+    "step": { "label": "Step castings + combs", "types": [ "powderCoat", "paint", "ceramicCoat" ], "default": { "type": "powderCoat", "color": "#141517", "roughness": 0.5, "wear": 0.12 }, "presetLock": true },
+    "tread": { "label": "Tread + landing rubber", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#1b1c1e" }, "presetLock": true },
+    "console": { "label": "Console body", "types": [ "uhmw", "powderCoat", "paint" ], "default": { "type": "uhmw", "color": "#121314" }, "presetLock": true },
+    "screen": { "label": "Screen glass (dark mirror)", "types": [ "chrome", "paint" ], "default": { "type": "chrome", "color": "#16171a", "roughness": 0.03 }, "presetLock": true },
+    "keys": { "label": "Keys + unlit LEDs", "types": [ "rubber", "uhmw", "paint" ], "default": { "type": "rubber", "color": "#3b3d40" }, "presetLock": true },
+    "led": { "label": "Lit level LEDs", "types": [ "paint" ], "default": { "type": "paint", "color": "#ff5a1f", "roughness": 0.25, "wear": 0 }, "presetLock": true },
+    "estop": { "label": "Stop buttons", "types": [ "paint" ], "default": { "type": "paint", "color": "#d0161d", "roughness": 0.3, "wear": 0 }, "presetLock": true },
+    "metal": { "label": "Metal (grip sleeves, feet, hub caps)" },
+    "hardware": { "label": "Hardware (screws, bolts, sprockets)" },
+    "rubber": { "label": "Rubber (feet, tyres, horn grips, rollers)" },
+    "plastic": { "label": "Plastic (hub, cup holders, collars, pods)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#18191b", "roughness": 0.55, "wear": 0 },
+    "accent": { "type": "paint", "color": "#c8161e", "roughness": 0.3 },
+    "cover": { "type": "powderCoat", "color": "#2f3033", "roughness": 0.28, "wear": 0 },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "blackZinc", "color": "#2d2e31" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#141414" }
+  }
+}

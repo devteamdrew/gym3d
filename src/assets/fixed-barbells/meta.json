@@ -1,0 +1,366 @@
+{
+	"id": "fixed-barbells",
+	"name": "Fixed Rubber Barbells (10-45 kg, straight + EZ)",
+	"category": "bars",
+	"description": "Parametric fixed (pre-loaded) barbell in the style of the classic UK commercial rubber set: flat round rubber heads (175-330 mm, 60-105 mm thick by weight, estimated), large rounded edges, a coloured ring and raised white numerals on each outer face, chrome ferrules, a 28 mm chrome handle 1.10 m between the heads with two knurled grip zones, or an EZ (W) handle knurled on its outer legs. One InstancedMesh per (weight, part): buildFixedBarbellInstances() racks many barbells in under 30 draws. Competition colour-codes the rings by weight. Axis along X, resting on the heads. Options: weight, type (straight|ez), set (off|all), detail (high|low|far), finish.",
+	"dims_m": {
+		"width": 1.31,
+		"depth": 0.23,
+		"height": 0.23
+	},
+	"materials": [
+		"rubber",
+		"paint",
+		"chrome",
+		"knurl-chrome"
+	],
+	"options": {
+		"weight": 20,
+		"type": "straight",
+		"set": "off",
+		"detail": "high"
+	},
+	"finishSlots": {
+		"heads": {
+			"label": "Rubber heads",
+			"types": [
+				"rubber",
+				"powderCoat",
+				"paint",
+				"uhmw"
+			],
+			"default": {
+				"type": "rubber",
+				"color": "#151618",
+				"roughness": 0.62
+			}
+		},
+		"ring": {
+			"label": "Head ring",
+			"types": [
+				"paint",
+				"powderCoat",
+				"rubber"
+			],
+			"default": {
+				"type": "paint",
+				"color": "#c8102e",
+				"roughness": 0.5,
+				"wear": 0
+			}
+		},
+		"numbers": {
+			"label": "Numerals",
+			"types": [
+				"paint",
+				"rubber",
+				"uhmw"
+			],
+			"default": {
+				"type": "paint",
+				"color": "#ecece8",
+				"roughness": 0.5,
+				"wear": 0
+			}
+		},
+		"metal": {
+			"label": "Handle",
+			"types": [
+				"chrome",
+				"bareSteel",
+				"zinc",
+				"blackZinc",
+				"ceramicCoat"
+			],
+			"default": {
+				"type": "chrome",
+				"color": "#e4e6e8"
+			}
+		}
+	},
+	"presetFinish": {
+		"Stealth Black": {
+			"ring": {
+				"type": "paint",
+				"color": "#2b2c2e",
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#55575a",
+				"wear": 0
+			},
+			"metal": {
+				"type": "blackZinc"
+			}
+		},
+		"Platinum / Navy": {
+			"heads": {
+				"type": "rubber",
+				"color": "#1c2a47"
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#7d7c79",
+				"metalness": 0.35,
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#ecece8",
+				"wear": 0
+			},
+			"metal": {
+				"type": "chrome"
+			}
+		},
+		"Platinum / Black": {
+			"heads": {
+				"type": "rubber",
+				"color": "#151618"
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#7d7c79",
+				"metalness": 0.35,
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#c9c8c4",
+				"wear": 0
+			},
+			"metal": {
+				"type": "zinc"
+			}
+		},
+		"Red / Black": {
+			"heads": {
+				"type": "rubber",
+				"color": "#151618"
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#c8102e",
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#c8102e",
+				"wear": 0
+			},
+			"metal": {
+				"type": "blackZinc"
+			}
+		},
+		"White / Grey": {
+			"heads": {
+				"type": "rubber",
+				"color": "#4b4e52"
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#ecece8",
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#ecece8",
+				"wear": 0
+			},
+			"metal": {
+				"type": "chrome"
+			}
+		},
+		"Raw Steel": {
+			"heads": {
+				"type": "powderCoat",
+				"color": "#4a4845",
+				"metalness": 0.6,
+				"roughness": 0.55,
+				"wear": 0.25
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#8a8c8f",
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#c9cbcd",
+				"wear": 0
+			},
+			"metal": {
+				"type": "bareSteel"
+			}
+		},
+		"Competition": {
+			"heads": {
+				"type": "rubber",
+				"color": "#151618"
+			},
+			"ring": {
+				"type": "paint",
+				"color": "#ffffff",
+				"wear": 0
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#ecece8",
+				"wear": 0
+			},
+			"metal": {
+				"type": "chrome"
+			}
+		}
+	},
+	"controls": [
+		{
+			"key": "weight",
+			"label": "Weight (kg)",
+			"type": "range",
+			"min": 10,
+			"max": 45,
+			"step": 5,
+			"default": 20
+		},
+		{
+			"key": "type",
+			"label": "Handle",
+			"type": "select",
+			"values": [
+				"straight",
+				"ez"
+			],
+			"labels": [
+				"Straight",
+				"EZ curl"
+			],
+			"default": "straight"
+		},
+		{
+			"key": "set",
+			"label": "Set",
+			"type": "select",
+			"values": [
+				"off",
+				"all"
+			],
+			"labels": [
+				"Single",
+				"Full set 10-45"
+			],
+			"default": "off"
+		},
+		{
+			"key": "detail",
+			"label": "Detail",
+			"type": "select",
+			"values": [
+				"high",
+				"low",
+				"far"
+			],
+			"labels": [
+				"High",
+				"Low",
+				"Far (bulk)"
+			],
+			"default": "high"
+		}
+	],
+	"licence": "MIT",
+	"views": {
+		"front": {
+			"target": [
+				0,
+				0.115,
+				0
+			],
+			"dir": [
+				0,
+				0.05,
+				1
+			],
+			"distance": 1.6
+		},
+		"hero": {
+			"target": [
+				0.05,
+				0.115,
+				0
+			],
+			"dir": [
+				0.75,
+				0.28,
+				0.6
+			],
+			"distance": 1.35
+		},
+		"face": {
+			"target": [
+				0.66,
+				0.115,
+				0
+			],
+			"dir": [
+				1,
+				0.12,
+				0.18
+			],
+			"distance": 0.55
+		},
+		"head-edge": {
+			"target": [
+				0.6,
+				0.1,
+				0.02
+			],
+			"dir": [
+				0.35,
+				0.3,
+				1
+			],
+			"distance": 0.45
+		},
+		"handle-macro": {
+			"target": [
+				0.2,
+				0.115,
+				0
+			],
+			"dir": [
+				0.2,
+				0.35,
+				1
+			],
+			"distance": 0.2
+		},
+		"top": {
+			"target": [
+				0,
+				0.115,
+				0
+			],
+			"dir": [
+				0,
+				1,
+				0.0001
+			],
+			"distance": 1.6
+		},
+		"set-hero": {
+			"target": [
+				0,
+				0.1,
+				0
+			],
+			"dir": [
+				0.85,
+				0.75,
+				0.9
+			],
+			"distance": 3.2
+		}
+	}
+}

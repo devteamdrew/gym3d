@@ -1,0 +1,43 @@
+{
+  "id": "iso-row",
+  "name": "Iso-Lateral Row",
+  "category": "plate-loaded",
+  "description": "Plate-loaded chest-supported iso-lateral row in the style of a commercial plate-loaded iso-lateral row: platinum 2x3 bolt-together base with front and rear cross rails on feet, an A-frame per side with bolted lug plates carrying each arm's stub shaft, a cross tube with two angled foot rests, a spine up to the fixed chest pad, and a saddle seat on a 6-position pop-pin post. Two independent black lever arms (shared lever-arm system, src/assets/_shared/lever-arm.js): bearing hub, lower member to the Olympic plate horn with a rubber bumper collar, main member up to a handle crossbar with a neutral and an outer foam grip, curved rear member; rubber start and stop bumpers on brackets. 45 deg stroke per arm. Live controls: armLeft, armRight, armsBoth, seatHeight; build option load (45 lb plates per arm). Plate anchors: userData.anchors.plateHorns (kind 'arm', live).",
+  "dims_m": { "width": 1.27, "depth": 1.5494, "height": 1.3208 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "seatHeight": 2, "load": 0, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "seatHeight", "label": "Seat height (pop-pin hole)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 2, "live": "setSeatHeight" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 0 }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.62, 0.02 ], "dir": [ -0.62, 0.36, 0.78 ], "margin": 0.98 },
+    "side": { "target": [ 0, 0.66, 0 ], "dir": [ 1, 0.04, 0 ], "margin": 1.04 },
+    "loaded": { "target": [ 0, 0.6, 0.04 ], "dir": [ -0.66, 0.3, 0.74 ], "margin": 1.0 },
+    "detail": { "target": [ -0.33, 0.62, 0.18 ], "dir": [ -0.62, 0.3, 0.78 ], "distance": 1.75 },
+    "side-midrep": { "target": [ 0, 0.66, 0 ], "dir": [ 1, 0.04, 0 ], "distance": 3.6 },
+    "one-arm": { "target": [ 0, 0.66, 0 ], "dir": [ 0.35, 0.55, 1 ], "margin": 1.0 },
+    "rear-3q": { "target": [ 0, 0.66, 0 ], "dir": [ 0.6, 0.4, -0.8 ], "margin": 1.0 },
+    "pivot": { "target": [ 0.33, 0.55, 0.1 ], "dir": [ 0.8, 0.25, 0.55 ], "distance": 0.9 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arms", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" } },
+    "metal": { "label": "Metal (horns, stub shafts)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pop-pin)" },
+    "rubber": { "label": "Rubber (feet, bumpers, collars, foam grips, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, knob)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

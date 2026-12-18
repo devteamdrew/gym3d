@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-rack",
+  "name": "Kettlebell Rack (2-tier, 70 in)",
+  "category": "storage",
+  "description": "Two-tier kettlebell rack in the a commercial universal-storage style (70 in shelf, KB / KB trays): 1943 x 603 x 743 mm overall (official), 1778 mm clear between the end frames. Each end frame is a 3 x 3 in 11 ga upright with a 1 in hole pattern on a 3 x 3 in foot tube, with swivel casters under both foot ends and plastic end caps. Two flat 3/16 in steel KB trays, 356 mm deep (official), with a rolled 25 mm front lip and a 38 mm back lip, rest on 2 x 2 in angle brackets welded to the uprights and bolted through them. Tray tops at 215 and 700 mm. Holds 8 competition kettlebells per tray at 220 mm pitch (anchors.kbSlots); loads: pairs (16 bells, 8-36 kg), set (one of each 8-48 kg) or empty. No brand decal.",
+  "dims_m": { "width": 1.943, "depth": 0.603, "height": 0.743 },
+  "materials": [ "powder-coated steel", "plastic end caps", "caster wheels", "zinc hardware" ],
+  "options": { "load": "pairs", "style": "color", "detail": "high" },
+  "finishSlots": {
+    "metal": {
+      "label": "Caster forks + plates",
+      "types": [ "zinc", "chrome", "bareSteel", "blackZinc", "ceramicCoat" ],
+      "default": { "type": "zinc", "color": "#c9d0d6" }
+    },
+    "plastic": {
+      "label": "End caps",
+      "types": [ "uhmw", "rubber" ],
+      "default": { "type": "uhmw", "color": "#141414" }
+    }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#1b1c1e", "roughness": 0.74 } },
+  "controls": [
+    { "key": "load", "label": "Load", "type": "select", "values": [ "pairs", "set", "empty" ], "labels": [ "Pairs 8-36 kg", "One of each", "Empty" ], "default": "pairs" },
+    { "key": "style", "label": "Bells", "type": "select", "values": [ "color", "black" ], "labels": [ "Colour", "Black + bands" ], "default": "color" },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low", "far" ], "labels": [ "High", "Low", "Far (bulk)" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": { "dir": [ -0.55, 0.32, 1 ], "margin": 1.04 },
+    "front": { "dir": [ 0, 0.1, 1 ], "margin": 1.04 },
+    "end": { "dir": [ -1, 0.25, 0.3 ], "margin": 1.08 },
+    "macro-end": { "target": [ -0.9, 0.45, 0.1 ], "dir": [ -0.55, 0.3, 1 ], "distance": 0.9 },
+    "macro-caster": { "target": [ -0.93, 0.08, 0.25 ], "dir": [ -0.6, 0.35, 1 ], "distance": 0.55 }
+  }
+}

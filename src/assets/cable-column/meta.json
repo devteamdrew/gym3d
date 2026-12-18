@@ -1,0 +1,50 @@
+{
+	"id": "cable-column",
+	"name": "Cable Column",
+	"category": "cable machines",
+	"description": "Single adjustable cable column in the style of a commercial cable tower: one stand-alone tower of 3x3 tube with keyhole uprights, splayed bolt-down feet and a diamond-tread footplate; a 250 lb stack of 24 plates; a stainless 2x2 rail with numbered holes; one carriage with a spring pin, a knurled grip and a swivelling head with two 6 in aluminium sheaves. Real drive: one cable over eight sheaves, two strands on the stack (2:1); carriage height is length-neutral and the stack lift is solved from constant cable length. Live controls: pull, carriage position, line of pull, pin. Details:",
+	"dims_m": { "width": 1.524, "depth": 1.372, "height": 2.725 },
+	"materials": ["powder-coat", "stainless", "aluminium", "zinc", "rubber", "uhmw", "cable"],
+	"options": { "carriageHeight": 12, "pull": 0, "pullDirection": 0, "pullPitch": -15, "selectedPlate": 4, "wear": 0.08, "finish": "(preset name or per-slot patch)" },
+	"controls": [
+		{ "key": "pull", "label": "Pull the handle", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPull", "animate": "rep" },
+		{ "key": "carriageHeight", "label": "Carriage position (1 = bottom, 15 = top)", "type": "int", "min": 1, "max": 15, "step": 1, "default": 12, "live": "setCarriageHeight" },
+		{ "key": "pullDirection", "label": "Head swivel", "type": "range", "unit": "deg", "min": -90, "max": 90, "step": 1, "default": 0, "live": "setPullDirection" },
+		{ "key": "pullPitch", "label": "Pull pitch (- = down)", "type": "range", "unit": "deg", "min": -75, "max": 75, "step": 1, "default": -15, "live": "setPullPitch" },
+		{ "key": "selectedPlate", "label": "Pin (plates lifted)", "type": "int", "min": 1, "max": 24, "step": 1, "default": 4, "live": "setSelectedPlate" }
+	],
+	"licence": "MIT",
+	"views": {
+		"hero": { "target": [0, 1.36, 0], "dir": [0.78, 0.07, 0.63], "margin": 1.0 },
+		"front": { "target": [0, 1.36, 0], "dir": [0, 0.02, 1], "margin": 1.0 },
+		"side": { "target": [0, 1.36, 0], "dir": [1, 0.02, 0], "margin": 1.0 },
+		"rear-3q": { "target": [0, 1.36, 0], "dir": [-0.7, 0.14, -0.7], "margin": 1.0 },
+		"carriage": { "target": [0.02, 1.83, 0.24], "dir": [0.86, 0.08, 0.5], "distance": 1.15 },
+		"handle": { "target": [0, 1.55, 0.36], "dir": [0.7, 0.06, 0.7], "distance": 1.5 },
+		"top": { "target": [0, 2.6, -0.08], "dir": [0.86, 0.02, 0.5], "distance": 1.75 },
+		"base": { "target": [0, 0.22, 0.05], "dir": [0.74, 0.34, 0.58], "distance": 1.9 },
+		"stack": { "target": [0, 0.8, -0.33], "dir": [0.95, 0.06, 0.28], "distance": 1.3 },
+		"footplate": { "target": [0, 0.18, 0.4], "dir": [0.5, 0.5, 0.7], "distance": 1.0 },
+		"rail": { "target": [0, 0.62, 0.15], "dir": [0.9, 0.05, 0.43], "distance": 1.1 }
+	},
+	"finishSlots": {
+		"metal": { "label": "Bright steel (rail, grips, guide rods)" },
+		"accent": { "label": "Pulley housings, swivel head, footplate", "default": { "type": "powderCoat", "color": "#1b1c1e" } },
+		"plastic": { "label": "Plastic (guard rim, wear pads, knobs, peg sleeves)" },
+		"shroud": { "label": "Stack shroud", "types": ["powderCoat", "paint", "ceramicCoat"], "default": { "type": "powderCoat", "color": "#1b1c1e" } },
+		"sheaves": { "label": "Pulley sheaves (aluminium)", "types": ["bareSteel", "zinc", "chrome", "blackZinc", "ceramicCoat"], "default": { "type": "chrome", "color": "#c3c6c9" } },
+		"stack": { "label": "Weight stack", "types": ["powderCoat", "paint", "ceramicCoat"], "default": { "type": "powderCoat", "color": "#222426" } },
+		"labels": { "label": "Plate numbers", "types": ["paint", "powderCoat"], "default": { "type": "paint", "color": "#eeeeea" } },
+		"selector": { "label": "Selector pin knob", "types": ["paint", "uhmw", "powderCoat"], "default": { "type": "paint", "color": "#b3182a" } },
+		"cable": { "label": "Cable", "types": ["cable"], "default": { "type": "cable", "color": "#70757a" } },
+		"grips": { "label": "Handle webbing", "types": ["rubber", "gripTape", "vinyl"], "default": { "type": "rubber", "color": "#1f2123" } }
+	},
+	"defaultFinish": {
+		"frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+		"accent": { "type": "powderCoat", "color": "#1b1c1e" },
+		"metal": { "type": "chrome", "color": "#c6c8ca" },
+		"hardware": { "type": "zinc", "color": "#c9d0d6" },
+		"rubber": { "type": "rubber", "color": "#141516" },
+		"plastic": { "type": "uhmw", "color": "#161618" }
+	}
+}

@@ -1,0 +1,63 @@
+{
+  "id": "leg-press-45",
+  "name": "45 Degree Linear Leg Press",
+  "category": "plate-loaded",
+  "description": "Plate-loaded 45 degree linear leg press in the style of a commercial plate-loaded linear leg press: platinum 2x4 / 2x3 bolt-together frame with a rear A-frame and four storage horns, two 1-1/4 in case-hardened guide shafts, a sled on four 2-1/2 in self-aligning linear bearing housings with a large rubber-coated textured footplate and four plate horns, dual release handles with catch pawls (mechanism ESTIMATED), a 4-position pivoting bottom stop, seat pad and a 2-position back pad on a strut with a floor bracket and cam lever. Built on the shared linear carriage (src/assets/_shared/linear-carriage.js). Live controls: sledTravel, handles, bottomStop, backPad. Plate anchors: userData.anchors.plateHorns.",
+  "dims_m": {
+    "width": 1.651,
+    "depth": 2.413,
+    "height": 1.4478
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "zinc",
+    "upholstery",
+    "grip",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "sledTravel": 0,
+    "handles": "locked",
+    "bottomStop": 0,
+    "backPad": 0,
+    "wear": 0.1,
+    "finish": "(preset name or per-slot patch)"
+  },
+  "licence": "MIT",
+  "controls": [
+    { "key": "handles", "label": "Release handles", "type": "select", "values": [ "locked", "released" ], "labels": [ "Locked", "Released" ], "default": "locked", "live": "setHandles" },
+    { "key": "sledTravel", "label": "Sled travel", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setSledTravel", "animate": "rep", "requires": { "handles": "released" } },
+    { "key": "bottomStop", "label": "Bottom stop", "type": "int", "min": 0, "max": 3, "step": 1, "default": 0, "live": "setBottomStop" },
+    { "key": "backPad", "label": "Back pad", "type": "steps", "values": [ 0, 1 ], "labels": [ "28 deg", "40 deg" ], "default": 0, "live": "setBackPad" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.7, -0.05 ], "dir": [ 0.82, 0.3, 0.55 ], "margin": 0.95 },
+    "black-3q": { "target": [ 0, 0.7, -0.05 ], "dir": [ -0.75, 0.38, 0.62 ], "margin": 0.95 },
+    "side": { "target": [ 0, 0.72, 0 ], "dir": [ 1, 0.06, 0.0 ], "margin": 1.04 },
+    "sled-carriage": { "target": [ 0, 1.0, -0.15 ], "dir": [ -0.2, -0.42, 1 ], "distance": 1.55 },
+    "bottom-stop": { "target": [ 0, 0.42, 0.05 ], "dir": [ 0.25, 0.75, 0.62 ], "distance": 0.8 },
+    "backpad-lever": { "target": [ 0, 0.3, 0.78 ], "dir": [ -0.3, 0.3, 1 ], "distance": 1.35 },
+    "rear-3q": { "target": [ 0, 0.7, -0.1 ], "dir": [ 0.6, 0.35, -0.85 ], "margin": 0.95 },
+    "safety-stops": { "target": [ 0, 0.38, 0.15 ], "dir": [ -0.55, 0.35, 0.75 ], "distance": 1.3 },
+    "bearings": { "target": [ 0.3, 0.83, -0.45 ], "dir": [ 0.7, 0.3, 0.6 ], "distance": 0.65 },
+    "travel-side": { "target": [ 0, 0.78, -0.05 ], "dir": [ 1, 0.04, 0 ], "distance": 4.3 }
+  },
+  "finishSlots": {
+    "metal": { "label": "Metal (guide shafts, horns, release rods, handles)" },
+    "hardware": { "label": "Hardware (bolts, collars, pivot plates, pawls)" },
+    "rubber": { "label": "Rubber (feet, bumpers, seals, grips, stop block)" },
+    "plastic": { "label": "Plastic (end caps, bushings, striker pad, knob)" },
+    "grip": { "label": "Footplate coating", "types": [ "gripTape" ], "default": { "type": "gripTape", "color": "#1d1e20" } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" },
+    "grip": { "type": "gripTape", "color": "#1d1e20" }
+  }
+}

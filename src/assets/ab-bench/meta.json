@@ -1,0 +1,45 @@
+{
+  "id": "ab-bench",
+  "name": "Adjustable Ab / Decline Bench",
+  "category": "benches",
+  "description": "Commercial adjustable decline (ab) bench in the style of a commercial adjustable decline bench: a low 1.5\"x3\" spine on a T foot and one end post, rubber-shod foot plates, an upright with a gusset and a bent rear arm carrying two pairs of vinyl rollers on bright axles, a vertical assist handle, and a bent rail with a shaped seat pad and a long back pad that pivots at the upright. The real adjustment is built: one lever flips a pair of link plates past centre on a rubber strip, which puts the back pad at 15 or 25 degrees (two positions). Transport wheels and handle.",
+  "dims_m": { "width": 0.7112, "depth": 1.6256, "height": 0.9398 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": {
+    "backAngle": 15,
+    "finish": "(preset name or per-slot patch)",
+    "frameColor": "(shorthand)",
+    "padColor": "(shorthand)",
+    "wear": 0.1,
+    "welds": true,
+    "seed": 0
+  },
+  "controls": [
+    { "key": "backAngle", "label": "Back pad decline", "type": "steps", "unit": "deg", "values": [ 15, 25 ], "default": 15, "live": "setBackAngle", "animate": "cycle" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 0.41, 0 ], "dir": [ -0.8, 0.46, -0.62 ], "margin": 0.86 },
+    "side": { "target": [ 0, 0.45, 0 ], "dir": [ -1, 0.05, 0 ], "margin": 1.06 },
+    "rear-3q": { "target": [ 0, 0.38, 0.1 ], "dir": [ -0.62, 0.34, 0.9 ], "distance": 3.2 },
+    "lock": { "target": [ 0, 0.15, -0.33 ], "dir": [ -0.72, 0.42, 0.6 ], "distance": 1.0 },
+    "stop": { "target": [ 0, 0.15, -0.55 ], "dir": [ -0.95, 0.22, -0.42 ], "distance": 1.0 },
+    "lock-side": { "target": [ 0, 0.19, -0.36 ], "dir": [ -1, 0.1, 0 ], "distance": 1.05 },
+    "roller-detail": { "target": [ 0, 0.71, 0.48 ], "dir": [ 0.75, 0.35, -0.6 ], "distance": 1.25 },
+    "foot-detail": { "target": [ 0.02, 0.1, -0.62 ], "dir": [ 0.7, 0.55, -0.8 ], "distance": 0.95 },
+    "wheel-detail": { "target": [ -0.18, 0.08, 0.7 ], "dir": [ -0.5, 0.35, 0.9 ], "distance": 0.95 }
+  },
+  "finishSlots": {
+    "metal": { "label": "Roller axles and collars", "types": [ "chrome", "zinc", "blackZinc", "bareSteel", "brass", "ceramicCoat" ], "default": { "type": "chrome", "color": "#cdd0d2" } },
+    "rubber": { "label": "Rubber (feet, stops, grips, wheels, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, roller discs, hubs)", "types": [ "uhmw", "rubber" ] }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#1a1b1d" },
+    "metal": { "type": "chrome", "color": "#cdd0d2" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#121314" },
+    "plastic": { "type": "uhmw", "color": "#1a1a1c" }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "shoulder-press",
+  "name": "Shoulder Press",
+  "category": "selectorized",
+  "description": "Selectorized shoulder press in the style of a commercial selectorized shoulder press: a tower with a radiused front corner toed in towards the user, a 200 lb stack (15 plates, drop-down 5 lb add-on weights), a leaning spine with a long back pad and a seat on a roller carriage, and a one-piece press arm that pivots on the rear post behind the user, with a counterweight and angled dual-grip handles. Real drive: one cable from the selector stem over two tower pulleys, through two floor boxes, past a guide pulley and over the pulley on the arm to an eye on the centre rail (2:1); the stack lift is solved from constant cable length. Stack built with src/assets/_shared/weight-stack.js. Live controls: press, selectedPlate, seatHeight, addOn. Details:",
+  "dims_m": { "width": 1.4224, "depth": 1.524, "height": 1.6256 },
+  "materials": ["powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw"],
+  "options": { "press": 0, "selectedPlate": 5, "seatHeight": 1, "addOn": 0, "units": "lb", "shroud": true, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "controls": [
+    { "key": "press", "label": "Press", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPress", "animate": "rep" },
+    { "key": "selectedPlate", "label": "Pin (plates lifted)", "type": "int", "min": 1, "max": 15, "step": 1, "default": 5, "live": "setSelectedPlate" },
+    { "key": "seatHeight", "label": "Seat position", "type": "int", "min": 1, "max": 7, "step": 1, "default": 1, "live": "setSeatHeight" },
+    { "key": "addOn", "label": "Add-on weights (5 lb)", "type": "int", "min": 0, "max": 2, "step": 1, "default": 0, "live": "setAddOn" },
+    { "key": "units", "label": "Plate numbers", "type": "select", "values": ["lb", "kg"], "labels": ["lb", "kg"], "default": "lb" },
+    { "key": "shroud", "label": "Rear shroud", "type": "bool", "default": true }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [0, 0.77, 0], "dir": [0.5, 0.27, 0.86], "margin": 0.88 },
+    "side": { "target": [0, 0.82, 0], "dir": [1, 0.03, 0], "margin": 0.96 },
+    "front": { "target": [0, 0.82, 0], "dir": [0, 0.06, 1], "margin": 0.96 },
+    "ref-side": { "target": [0.02, 0.74, 0.02], "dir": [0.86, 0.34, 0.45], "distance": 3.6 },
+    "rear-3q": { "target": [0, 0.8, 0], "dir": [0.35, 0.3, -0.9], "margin": 0.85 },
+    "rear": { "target": [0, 0.8, 0], "dir": [0.02, 0.42, -0.95], "margin": 0.85 },
+    "stack": { "target": [-0.47, 0.42, 0.24], "dir": [0.86, 0.28, 0.5], "distance": 1.35 },
+    "tower-top": { "target": [-0.45, 1.42, 0.2], "dir": [0.9, 0.1, 0.42], "distance": 1.25 },
+    "arm-pivot": { "target": [0.17, 1.0, -0.25], "dir": [0.75, 0.6, 0.3], "distance": 1.5 },
+    "drive": { "target": [0.0, 0.5, 0.0], "dir": [0.72, 0.3, -0.62], "distance": 1.9 },
+    "seat": { "target": [0.17, 0.36, 0.5], "dir": [0.45, 0.3, 0.85], "distance": 1.5 },
+    "midpress": { "target": [0, 0.88, 0], "dir": [0.5, 0.24, 0.86], "margin": 0.9 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Press arm", "types": ["powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome"], "default": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (guide rods, stem, pin, grip ends)" },
+    "accent": { "label": "Accent (stack bushings, placard)" },
+    "plastic": { "label": "Plastic (caps, bearings, seat guides)" },
+    "placard": { "label": "Placard", "types": ["uhmw", "paint", "powderCoat"], "default": { "type": "uhmw", "color": "#161618" } },
+    "sheaves": { "label": "Pulley sheaves", "types": ["uhmw", "paint", "powderCoat"], "default": { "type": "uhmw", "color": "#26282b" } },
+    "stack": { "label": "Weight stack", "types": ["powderCoat", "paint", "ceramicCoat"], "default": { "type": "powderCoat", "color": "#1b1c1e" } },
+    "labels": { "label": "Plate labels, numbers", "types": ["paint", "powderCoat"], "default": { "type": "paint", "color": "#e9e9e4" } },
+    "cable": { "label": "Cable", "types": ["cable"], "default": { "type": "cable", "color": "#1a1b1d" } },
+    "grips": { "label": "Grips", "types": ["rubber", "gripTape", "vinyl"], "default": { "type": "rubber", "color": "#1f2123" } },
+    "shroud": { "label": "Rear shroud (frosted)", "types": ["uhmw", "paint", "powderCoat"], "default": { "type": "uhmw", "color": "#b9bdc0", "roughness": 0.42 } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#17181a" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" },
+    "accent": { "type": "paint", "color": "#b3121c" }
+  }
+}

@@ -1,0 +1,197 @@
+{
+	"id": "lifting-platform",
+	"name": "Deadlift / Lifting Platform",
+	"category": "platforms",
+	"description": "Olympic lifting / deadlift platform in the style of a commercial impact-suppression platform, 75.5 x 94.5 x 3.25 in. Long axis (94.5 in) along X = bar direction. Charcoal 1.5 x 3 in steel tube frame around the two rubber wings, a 3/16 in steel side skin along the wood zone (so the wood runs edge to edge, as in the official top view), 1/4 in corner gusset plates bolted on top, button-head bolts on the side walls and gussets. Plain hardwood-strip lifting centre (no wordmark) flush with the frame top, two independent black recycled-rubber drop-zone wings with thin seams, rubber suspension layer under the wood on a steel deck. Custom GLSL wood (strips, grain, lacquer, chalk, shoe scuffs) and drop-zone rubber (crumb granules, EPDM flecks, soft sheen, plate-drop scuffs) registered as finish types `wood` and `dropRubber` (see materials.js). 4 draw calls. Options: finish, wear (0..1 chalk and scuffs), seed. Anchors: barRest (plate-height floor rest, 450 mm plates) + barRests [plates, deck].",
+	"dims_m": {
+		"width": 2.4003,
+		"depth": 1.9177,
+		"height": 0.08255
+	},
+	"materials": [
+		"powder-coat",
+		"zinc",
+		"platform-wood",
+		"platform-rubber"
+	],
+	"options": {
+		"finish": "(preset name or per-slot patch)",
+		"wear": 0.35,
+		"seed": 0
+	},
+	"controls": [
+		{
+			"key": "wear",
+			"label": "Wear (chalk, scuffs)",
+			"type": "range",
+			"min": 0,
+			"max": 1,
+			"step": 0.01,
+			"default": 0.35
+		}
+	],
+	"finishSlots": {
+		"wood": {
+			"label": "Wood centre",
+			"types": [
+				"wood"
+			],
+			"default": {
+				"type": "wood",
+				"color": "#b47c42"
+			}
+		},
+		"rubber": {
+			"label": "Rubber wings",
+			"types": [
+				"dropRubber",
+				"rubber"
+			],
+			"default": {
+				"type": "dropRubber",
+				"color": "#161718"
+			},
+			"presetLock": true
+		}
+	},
+	"defaultFinish": {
+		"frame": {
+			"type": "powderCoat",
+			"color": "#2b2d30"
+		},
+		"hardware": {
+			"type": "zinc",
+			"color": "#c9d0d6"
+		},
+		"rubber": {
+			"type": "dropRubber",
+			"color": "#161718"
+		},
+		"wood": {
+			"type": "wood",
+			"color": "#b47c42"
+		}
+	},
+	"licence": "MIT",
+	"views": {
+		"hero": {
+			"target": [
+				0.05,
+				0.03,
+				0
+			],
+			"dir": [
+				0.559,
+				0.574,
+				0.599
+			],
+			"margin": 1.0
+		},
+		"top": {
+			"target": [
+				0,
+				0.04,
+				0
+			],
+			"dir": [
+				0,
+				1,
+				0.0012
+			],
+			"margin": 1.06
+		},
+		"in-situ": {
+			"target": [
+				-0.15,
+				0.04,
+				0.05
+			],
+			"dir": [
+				0.82,
+				0.22,
+				0.53
+			],
+			"margin": 0.88
+		},
+		"context": {
+			"target": [
+				0,
+				0.04,
+				0
+			],
+			"dir": [
+				-0.5,
+				0.62,
+				0.6
+			],
+			"margin": 1.05
+		},
+		"grazing": {
+			"target": [
+				0.46,
+				0.076,
+				0.42
+			],
+			"dir": [
+				0.36,
+				0.17,
+				0.92
+			],
+			"distance": 0.8
+		},
+		"corner": {
+			"target": [
+				1.06,
+				0.07,
+				0.83
+			],
+			"dir": [
+				0.62,
+				0.5,
+				0.6
+			],
+			"distance": 0.5
+		},
+		"seam": {
+			"target": [
+				0.553,
+				0.076,
+				0.2
+			],
+			"dir": [
+				0.25,
+				0.55,
+				0.8
+			],
+			"distance": 0.42
+		}
+	},
+	"presetFinish": {
+		"Stealth Black": {
+			"wood": {
+				"color": "#5e3f27"
+			}
+		},
+		"Platinum / Navy": {
+			"wood": {
+				"color": "#dcc29a"
+			}
+		},
+		"Platinum / Black": {
+			"wood": {
+				"color": "#8a6240"
+			}
+		},
+		"Raw Steel": {
+			"wood": {
+				"color": "#9e7444"
+			}
+		},
+		"White / Grey": {
+			"rubber": {
+				"type": "dropRubber",
+				"color": "#4a4c50"
+			}
+		}
+	}
+}

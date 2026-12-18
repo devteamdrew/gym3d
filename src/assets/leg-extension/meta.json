@@ -1,0 +1,497 @@
+{
+  "id": "leg-extension",
+  "name": "Leg Extension",
+  "category": "selectorized",
+  "description": "Selectorized leg extension in the style of a commercial selectorized leg extension: a 64 in tower turned 20 degrees towards the user, a 295 lb stack (20 plates, drop-down 5 lb add-on weights), a curved main post and a cam post that carry the knee shaft, a seat that falls 20 degrees to the rear, a back pad on a roller carriage, hand grips, and an arm with a counterweight and a shin roller on a crank. Real drive: one cable from the selector stem over two tower pulleys, down to a third pulley and under a large off-centre cam on the arm shaft (1:1); the stack lift is solved from constant cable length. Live controls: extension, selectedPlate, startPosition (five-hole range-of-motion pin between arm and cam), anklePad, backPad, addOn. Details:",
+  "dims_m": {
+    "width": 1.0654,
+    "depth": 1.1832,
+    "height": 1.6261
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "zinc",
+    "upholstery",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "extension": 0,
+    "selectedPlate": 6,
+    "startPosition": 1,
+    "anklePad": 3,
+    "backPad": 3,
+    "addOn": 0,
+    "units": "lb",
+    "shroud": true,
+    "wear": 0.1,
+    "finish": "(preset name or per-slot patch)"
+  },
+  "controls": [
+    {
+      "key": "extension",
+      "label": "Extension",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0,
+      "live": "setExtension",
+      "animate": "rep"
+    },
+    {
+      "key": "selectedPlate",
+      "label": "Pin (plates lifted)",
+      "type": "int",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "live": "setSelectedPlate"
+    },
+    {
+      "key": "startPosition",
+      "label": "Start position (1 = full range)",
+      "type": "int",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "live": "setStartPosition"
+    },
+    {
+      "key": "anklePad",
+      "label": "Shin roller (1 = lowest)",
+      "type": "int",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "live": "setAnklePad"
+    },
+    {
+      "key": "backPad",
+      "label": "Back pad (1 = forward)",
+      "type": "int",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "live": "setBackPad"
+    },
+    {
+      "key": "addOn",
+      "label": "Add-on weights (5 lb)",
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "live": "setAddOn"
+    },
+    {
+      "key": "units",
+      "label": "Plate numbers",
+      "type": "select",
+      "values": [
+        "lb",
+        "kg"
+      ],
+      "labels": [
+        "lb",
+        "kg"
+      ],
+      "default": "lb"
+    },
+    {
+      "key": "shroud",
+      "label": "Rear shroud",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.76,
+        0
+      ],
+      "dir": [
+        0.82,
+        0.28,
+        0.62
+      ],
+      "margin": 0.88
+    },
+    "side": {
+      "target": [
+        0,
+        0.8,
+        0
+      ],
+      "dir": [
+        1,
+        0.03,
+        0
+      ],
+      "margin": 0.94
+    },
+    "front": {
+      "target": [
+        0,
+        0.8,
+        0
+      ],
+      "dir": [
+        0,
+        0.06,
+        1
+      ],
+      "margin": 0.96
+    },
+    "rear-3q": {
+      "target": [
+        0,
+        0.78,
+        0
+      ],
+      "dir": [
+        0.6,
+        0.3,
+        -0.78
+      ],
+      "margin": 0.88
+    },
+    "shroud-side": {
+      "target": [
+        0,
+        0.78,
+        0
+      ],
+      "dir": [
+        -1,
+        0.2,
+        0.05
+      ],
+      "margin": 0.92
+    },
+    "shroud-3q": {
+      "target": [
+        0,
+        0.78,
+        0
+      ],
+      "dir": [
+        -0.75,
+        0.28,
+        -0.7
+      ],
+      "margin": 0.9
+    },
+    "stack": {
+      "target": [
+        -0.27,
+        0.65,
+        -0.27
+      ],
+      "dir": [
+        0.9,
+        0.2,
+        0.45
+      ],
+      "distance": 1.6
+    },
+    "cam": {
+      "target": [
+        -0.42,
+        0.62,
+        0.37
+      ],
+      "dir": [
+        0.55,
+        0.25,
+        0.8
+      ],
+      "distance": 1.15
+    },
+    "cam-rear": {
+      "target": [
+        -0.42,
+        0.62,
+        0.3
+      ],
+      "dir": [
+        -0.85,
+        0.25,
+        -0.3
+      ],
+      "distance": 1.2
+    },
+    "pivot": {
+      "target": [
+        -0.05,
+        0.75,
+        0.37
+      ],
+      "dir": [
+        0.75,
+        0.3,
+        0.65
+      ],
+      "distance": 1.05
+    },
+    "start": {
+      "target": [
+        -0.2,
+        0.74,
+        0.25
+      ],
+      "dir": [
+        0.35,
+        0.45,
+        -0.8
+      ],
+      "distance": 0.75
+    },
+    "roller": {
+      "target": [
+        0.02,
+        0.42,
+        0.36
+      ],
+      "dir": [
+        0.6,
+        0.25,
+        0.8
+      ],
+      "distance": 1.1
+    },
+    "seat": {
+      "target": [
+        0.255,
+        0.6,
+        0.05
+      ],
+      "dir": [
+        0.75,
+        0.5,
+        0.45
+      ],
+      "distance": 1.35
+    },
+    "carriage": {
+      "target": [
+        0.255,
+        0.45,
+        -0.22
+      ],
+      "dir": [
+        0.9,
+        0.15,
+        -0.2
+      ],
+      "distance": 0.95
+    },
+    "back-rear": {
+      "target": [
+        0.255,
+        0.7,
+        -0.35
+      ],
+      "dir": [
+        0.45,
+        0.25,
+        -0.85
+      ],
+      "distance": 1.3
+    },
+    "base": {
+      "target": [
+        0,
+        0.12,
+        0.1
+      ],
+      "dir": [
+        0.6,
+        0.6,
+        0.7
+      ],
+      "distance": 1.9
+    },
+    "placard": {
+      "target": [
+        -0.27,
+        1.45,
+        -0.27
+      ],
+      "dir": [
+        0.94,
+        0.1,
+        0.34
+      ],
+      "distance": 0.8
+    },
+    "midrep": {
+      "target": [
+        0,
+        0.76,
+        0
+      ],
+      "dir": [
+        0.82,
+        0.28,
+        0.62
+      ],
+      "margin": 0.9
+    }
+  },
+  "finishSlots": {
+    "arm": {
+      "label": "Arm, cam, roller crank",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "bareSteel",
+        "zinc",
+        "chrome"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#7d7c79",
+        "metalness": 0.35
+      },
+      "presetFrom": "accent"
+    },
+    "metal": {
+      "label": "Metal (guide rods, shafts, collars)"
+    },
+    "accent": {
+      "label": "Accent (stack bushings, decals)"
+    },
+    "plastic": {
+      "label": "Plastic (caps, bearings, rollers, guard)"
+    },
+    "placard": {
+      "label": "Placard",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#161618"
+      }
+    },
+    "sheaves": {
+      "label": "Pulley sheaves",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#26282b"
+      }
+    },
+    "stack": {
+      "label": "Weight stack",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e"
+      }
+    },
+    "labels": {
+      "label": "Plate labels, numbers, grip collars",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#e9e9e4"
+      }
+    },
+    "cable": {
+      "label": "Cable",
+      "types": [
+        "cable"
+      ],
+      "default": {
+        "type": "cable",
+        "color": "#1a1b1d"
+      }
+    },
+    "grips": {
+      "label": "Grips",
+      "types": [
+        "rubber",
+        "gripTape",
+        "vinyl"
+      ],
+      "default": {
+        "type": "rubber",
+        "color": "#1f2123"
+      }
+    },
+    "shroud": {
+      "label": "Rear shroud (frosted)",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#b9bdc0",
+        "roughness": 0.42
+      }
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "arm": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "upholstery": {
+      "type": "vinyl",
+      "color": "#17181a"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "chrome",
+      "color": "#e4e6e8"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#141516"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#161618"
+    },
+    "accent": {
+      "type": "paint",
+      "color": "#b3121c"
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": "olympic-barbell",
+  "name": "Olympic Barbell (IWF 20 kg men / 15 kg women)",
+  "category": "barbells",
+  "description": "IWF-dimension Olympic weightlifting barbell. Bar axis along X, centred at the origin; it rests on its 68 mm collars, so the collar undersides touch y = 0 and the axis sits at y = 0.034. Ray-marched diamond knurl (1.2 mm pitch), IWF 910 mm and IPF 810 mm knurl marks, optional centre knurl, rotating sleeve groups (sleeve-left/right) with collars, bronze bushings, recessed end caps and internal snap rings. Colours and finishes switch through the finish system (slots: shaft, sleeves = collar + sleeve + end cap, bushing, hardware = snap rings; every house preset maps onto a real bar finish via presetFinish). Options: variant (mens20|womens15), shaftFinish (hardChrome|blackZinc|ceramicCoat|bareSteel), ceramicCoatColor, sleeveFinish (chrome|zinc) (shorthands for the default finish), centreKnurl, knurlMarks (iwf|ipf|both|none), knurl (passive|medium|aggressive), knurlPitch, detail (high|low, low = stored / background bars), seed.",
+  "dims_m": {
+    "width": 2.2,
+    "depth": 0.068,
+    "height": 0.068
+  },
+  "materials": [
+    "barbell-knurl",
+    "barbell-smooth",
+    "turned-chrome",
+    "turned-zinc",
+    "turned-bronze",
+    "turned-blackOxide"
+  ],
+  "options": {
+    "variant": "mens20",
+    "shaftFinish": "hardChrome",
+    "sleeveFinish": "chrome",
+    "centreKnurl": true,
+    "knurlMarks": "both",
+    "knurl": "medium",
+    "knurlPitch": 0.0012,
+    "detail": "high"
+  },
+  "licence": "MIT",
+  "views": {
+    "front": {
+      "dir": [
+        0,
+        0.08,
+        1
+      ],
+      "margin": 1.03
+    },
+    "closeup": {
+      "target": [
+        0.66,
+        0.034,
+        0
+      ],
+      "dir": [
+        0.55,
+        0.35,
+        1
+      ],
+      "distance": 0.36
+    },
+    "hero": {
+      "target": [
+        0.0,
+        0.034,
+        0
+      ],
+      "dir": [
+        -0.6,
+        0.3,
+        0.74
+      ],
+      "distance": 2.75
+    },
+    "side-full": {
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "margin": 1.03
+    },
+    "sleeve-end": {
+      "target": [
+        -0.88,
+        0.04,
+        0
+      ],
+      "dir": [
+        -0.8,
+        0.38,
+        0.55
+      ],
+      "distance": 0.5
+    },
+    "knurl-macro": {
+      "target": [
+        0.398,
+        0.036,
+        0
+      ],
+      "dir": [
+        0,
+        0.25,
+        1
+      ],
+      "distance": 0.07
+    },
+    "knurl-edge": {
+      "target": [
+        0.214,
+        0.035,
+        0
+      ],
+      "dir": [
+        0.12,
+        0.3,
+        1
+      ],
+      "distance": 0.13
+    }
+  },
+  "finishSlots": {
+    "shaft": {
+      "label": "Shaft",
+      "types": [
+        "chrome",
+        "blackZinc",
+        "bareSteel",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "chrome",
+        "color": "#cdd0d2"
+      }
+    },
+    "sleeves": {
+      "label": "Sleeves",
+      "types": [
+        "chrome",
+        "zinc",
+        "blackZinc"
+      ],
+      "default": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "bushing": {
+      "label": "Bushings",
+      "types": [
+        "brass"
+      ],
+      "default": {
+        "type": "brass",
+        "color": "#b5814c"
+      }
+    },
+    "hardware": {
+      "label": "Snap rings",
+      "types": [
+        "blackZinc",
+        "zinc",
+        "chrome",
+        "bareSteel"
+      ],
+      "default": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      },
+      "presetLock": true
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      }
+    },
+    "Platinum / Navy": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#1f3866"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Platinum / Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Red / Black": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#a8141b"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "White / Grey": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#6a6e73"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Raw Steel": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#a9abad"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Competition": {
+      "shaft": {
+        "type": "chrome",
+        "color": "#d6d8da",
+        "roughness": 0.18
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#dfe1e3"
+      }
+    }
+  },
+  "sleeveZinc": {
+    "type": "zinc",
+    "color": "#a9b6c4",
+    "roughness": 0.4
+  }
+}

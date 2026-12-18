@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GYM3D motion tests (dev only)</title>
+<!--
+	Dev-only, like demo.html: motion-test clips of the plate-loaded machines, rendered frame by frame by
+	tools/render-motion.mjs. window.__motion.renderFrame(n) draws frame n (t = n / 60) from src/motion/main.js.
+-->
+<style>
+	html, body { margin: 0; height: 100%; background: #0b0c0d; overflow: hidden; }
+	#app { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; }
+	#app canvas { display: block; width: 100%; height: 100%; }
+	#out { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; }
+</style>
+<script>
+	// Virtual clock, installed before any module runs: the machines' own timed animations (the racking
+	// handle swing in setHandles uses performance.now + requestAnimationFrame) then run on frame time
+	// t = n / 60, never on the wall clock. __vclock.set(ms) moves time; __vclock.flush() runs the queued
+	// animation callbacks once (callbacks they queue run on the next flush).
+	( () => {
+		let now = 0, queue = [], id = 0;
+		performance.now = () => now;
+		window.requestAnimationFrame = ( cb ) => { queue.push( { id: ++ id, cb } ); return id; };
+		window.cancelAnimationFrame = ( k ) => { queue = queue.filter( ( q ) => q.id !== k ); };
+		window.__vclock = {
+			set( ms ) { now = ms; },
+			get() { return now; },
+			flush() { const q = queue; queue = []; for ( const { cb } of q ) cb( now ); return q.length; },
+		};
+	} )();
+</script>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script type="module" src="/src/motion/main.js"></script>
+</body>
+</html>

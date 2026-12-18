@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GYM3D demo reel renderer (dev only)</title>
+<!--
+	Dev-only, like scene.html: the GYM3D demo reel, rendered frame by frame by tools/render-demo.mjs.
+	window.__demo.renderFrame(n) draws frame n (t = n / fps) from the beat grid and src/demo/timeline.js
+	alone, so any frame renders the same on its own. Not part of the single-file build.
+	Open /demo.html?frame=120 in a dev server to look at one frame.
+-->
+<style>
+	html, body { margin: 0; height: 100%; background: #0b0c0d; overflow: hidden; }
+	#app { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; }
+	#app canvas { display: block; width: 100%; height: 100%; }
+	#out { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; }
+	@font-face { font-family: "DemoType"; src: local("Bahnschrift"); font-weight: 300 700; font-style: normal; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script type="module" src="/src/demo/main.js"></script>
+</body>
+</html>

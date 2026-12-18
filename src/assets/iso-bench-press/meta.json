@@ -1,0 +1,45 @@
+{
+  "id": "iso-bench-press",
+  "name": "Iso-Lateral Bench Press",
+  "category": "plate-loaded",
+  "description": "Plate-loaded seated iso-lateral bench (chest) press in the style of a commercial plate-loaded iso-lateral bench press: platinum frame with side rails on rubber feet, a leaning rear post and a bent S upright per side carrying 3 storage horns, inner posts holding a tall back pad, and a top cross bar with two ears per arm carrying each arm's stub shaft 67 in up. The pivot axes are yawed 15 deg in plan, so the arms swing in planes that lean inward and the handles converge as they press out. Two independent black lever arms (shared lever-arm system): bearing hub, beam forward-down to the Olympic horn (along the axis), drop member to an angled foam handle, brace, inner strap, rear stop lug; start bumper on a fixed hanger, stop bumper on the cross bar. 42 deg stroke per arm. Seat on a 6-position pop-pin post. Live controls: armsBoth, armLeft, armRight, seatHeight; build options load (45 lb plates per arm) and storage (plates on the storage horns). Plate anchors: userData.anchors.plateHorns (arm horns kind 'arm', live; storage horns kind 'storage').",
+  "dims_m": { "width": 1.7018, "depth": 1.2192, "height": 1.8288 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "seatHeight": 2, "load": 0, "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "seatHeight", "label": "Seat height (pop-pin hole)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 2, "live": "setSeatHeight" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 0 },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.86, 0.02 ], "dir": [ -0.62, 0.3, 0.78 ], "margin": 0.98 },
+    "side": { "target": [ 0, 0.92, 0 ], "dir": [ 1, 0.04, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.9, 0 ], "dir": [ 0, 0.1, 1 ], "margin": 1.02 },
+    "loaded": { "target": [ 0, 0.9, 0.04 ], "dir": [ -0.66, 0.28, 0.74 ], "margin": 1.0 },
+    "detail": { "target": [ -0.34, 1.52, 0.05 ], "dir": [ -0.62, 0.42, 0.75 ], "distance": 1.5 },
+    "side-midrep": { "target": [ 0, 0.95, 0.05 ], "dir": [ 1, 0.04, 0 ], "distance": 4.6 },
+    "one-arm": { "target": [ 0, 0.95, 0.05 ], "dir": [ 0.3, 0.35, 1 ], "margin": 1.04 },
+    "rear-3q": { "target": [ 0, 0.9, 0 ], "dir": [ 0.6, 0.35, -0.8 ], "margin": 1.0 },
+    "pivot": { "target": [ 0.46, 1.68, -0.2 ], "dir": [ 0.75, 0.3, 0.6 ], "distance": 0.85 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arms", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" } },
+    "metal": { "label": "Metal (horns, stub shafts)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pop-pin)" },
+    "rubber": { "label": "Rubber (feet, bumpers, collars, foam grips, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, knob)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7b8188", "metalness": 0.22 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "barbell-storage",
+  "name": "Barbell Storage (9-bar vertical holder)",
+  "category": "storage",
+  "description": "Floor-standing vertical barbell holder after a commercial design: 457 x 457 x 216 mm, one bent 7-gauge sheet (flat top, radiused bends, front and back walls with foot notches and tab slots, open ends), a 7-gauge bottom plate on tabs, nine 2 in ID DOM tubes on a 140 mm 3 x 3 grid standing on the bottom plate (weld beads) and 24 mm proud of the top with rounded rims. Bars stand sleeve-down on the bottom plate (load: showcase = Olympic + BARS group bars, olympic = nine Olympic bars, none). Options: load, finish, seed.",
+  "dims_m": {
+    "width": 0.457,
+    "depth": 0.457,
+    "height": 0.24
+  },
+  "materials": [
+    "powder-coat"
+  ],
+  "options": {
+    "load": "showcase"
+  },
+  "licence": "MIT",
+  "views": {
+    "front": {
+      "target": [ 0, 0.12, 0 ],
+      "dir": [ 0, 0.12, 1 ],
+      "distance": 1.05
+    },
+    "side": {
+      "target": [ 0, 0.12, 0 ],
+      "dir": [ 1, 0.12, 0 ],
+      "distance": 1.05
+    },
+    "three-quarter": {
+      "target": [ 0, 0.11, 0 ],
+      "dir": [ -0.7, 0.75, 0.85 ],
+      "distance": 1.15
+    },
+    "top": {
+      "target": [ 0, 0.12, 0 ],
+      "dir": [ 0, 1, 0.0001 ],
+      "distance": 1.1
+    },
+    "hero": {
+      "target": [ 0, 0.13, 0 ],
+      "dir": [ -0.75, 0.62, 0.95 ],
+      "distance": 1.15
+    },
+    "loaded": {
+      "target": [ 0, 0.55, 0 ],
+      "dir": [ -0.62, 0.28, 1 ],
+      "distance": 2.0
+    },
+    "open-end": {
+      "target": [ 0, 0.11, 0 ],
+      "dir": [ 1, 0.32, 0.12 ],
+      "distance": 0.95
+    },
+    "closeup": {
+      "target": [ -0.14, 0.215, 0.14 ],
+      "dir": [ -0.55, 0.65, 1 ],
+      "distance": 0.42
+    },
+    "foot-macro": {
+      "target": [ -0.19, 0.03, 0.228 ],
+      "dir": [ -0.35, 0.3, 1 ],
+      "distance": 0.3
+    }
+  },
+  "controls": [
+    {
+      "key": "load",
+      "label": "Bars",
+      "type": "select",
+      "values": [ "showcase", "olympic", "none" ],
+      "labels": [ "Mixed bars", "9 Olympic bars", "Empty" ],
+      "default": "showcase"
+    }
+  ],
+  "finishSlots": {
+    "frame": {
+      "label": "Box",
+      "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc" ],
+      "default": { "type": "powderCoat", "color": "#1b1c1e", "roughness": 0.74, "wear": 0 }
+    },
+    "tubes": {
+      "label": "Bar tubes",
+      "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc" ],
+      "default": { "type": "powderCoat", "color": "#1b1c1e", "roughness": 0.66, "wear": 0 },
+      "presetFrom": "accent"
+    }
+  }
+}

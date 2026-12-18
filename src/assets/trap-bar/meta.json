@@ -1,0 +1,260 @@
+{
+  "id": "trap-bar",
+  "name": "Trap / Hex Bar (raised + low handles)",
+  "category": "barbells",
+  "description": "Hex trap bar after a commercial design: 2248 x 724 mm, 1.5 in square-tube octagon frame with mitred corners and reinforcement straps, two knurled 34 mm handle sets 635 mm on centre (raised stirrups, centre 210 mm above the floor unloaded, and in-frame low handles; handles=low flips the bar), 48.5 mm sleeve pipes with 406 mm loadable, plate collars, windowed gussets at the frame points, weld beads. Sleeves along X, +Z front. Loads iron plates through plate-loading.js (barSpec); load option rests it on its plates. Options: handles (raised|low), load, detail (high|low), finish, seed.",
+  "dims_m": {
+    "width": 2.248,
+    "depth": 0.724,
+    "height": 0.234
+  },
+  "materials": [
+    "powder-coat",
+    "barbell-knurl",
+    "turned-steel"
+  ],
+  "options": {
+    "handles": "raised",
+    "detail": "high"
+  },
+  "licence": "MIT",
+  "views": {
+    "front": {
+      "dir": [
+        0,
+        0.25,
+        1
+      ],
+      "margin": 1.05
+    },
+    "top": {
+      "dir": [
+        0,
+        1,
+        0.0001
+      ],
+      "margin": 1.05
+    },
+    "hero": {
+      "target": [
+        0,
+        0.1,
+        0
+      ],
+      "dir": [
+        -0.55,
+        0.75,
+        0.75
+      ],
+      "distance": 2.7
+    },
+    "closeup": {
+      "target": [
+        0.32,
+        0.15,
+        0.12
+      ],
+      "dir": [
+        0.6,
+        0.55,
+        1
+      ],
+      "distance": 0.75
+    },
+    "frame-point": {
+      "target": [
+        0.62,
+        0.03,
+        0
+      ],
+      "dir": [
+        0.4,
+        0.9,
+        0.5
+      ],
+      "distance": 0.5
+    },
+    "handle-macro": {
+      "target": [
+        0.3175,
+        0.21,
+        0.05
+      ],
+      "dir": [
+        0.9,
+        0.4,
+        0.6
+      ],
+      "distance": 0.22
+    },
+    "loaded-hero": {
+      "target": [
+        0,
+        0.28,
+        0
+      ],
+      "dir": [
+        -0.6,
+        0.5,
+        0.8
+      ],
+      "distance": 3.2
+    }
+  },
+  "controls": [
+    {
+      "key": "handles",
+      "label": "Handles",
+      "type": "select",
+      "values": [
+        "raised",
+        "low"
+      ],
+      "labels": [
+        "Raised (stirrups up)",
+        "Low (flipped)"
+      ],
+      "default": "raised"
+    },
+    {
+      "key": "load",
+      "label": "Plates per side",
+      "type": "select",
+      "values": [
+        "",
+        "kg:20",
+        "kg:20,20",
+        "lb:45,45",
+        "kg:25,20,10"
+      ],
+      "labels": [
+        "none",
+        "20 kg",
+        "2 x 20 kg",
+        "2 x 45 lb",
+        "25 + 20 + 10 kg"
+      ],
+      "default": ""
+    }
+  ],
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#1b1c1e",
+      "roughness": 0.62,
+      "wear": 0.02
+    }
+  },
+  "finishSlots": {
+    "frame": {
+      "label": "Frame, collars, welds"
+    },
+    "shaft": {
+      "label": "Handles (knurled)",
+      "types": [
+        "blackZinc",
+        "chrome",
+        "bareSteel",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "blackZinc",
+        "color": "#2a2b2e"
+      }
+    },
+    "sleeves": {
+      "label": "Sleeves",
+      "types": [
+        "powderCoat",
+        "blackZinc",
+        "chrome",
+        "zinc",
+        "bareSteel",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e",
+        "roughness": 0.62,
+        "wear": 0.02
+      }
+    },
+    "plastic": {
+      "label": "End plugs"
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      }
+    },
+    "Platinum / Navy": {
+      "shaft": {
+        "type": "chrome",
+        "color": "#cdd0d2"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Platinum / Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Red / Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      }
+    },
+    "White / Grey": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#6a6e73"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Raw Steel": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#a9abad"
+      },
+      "sleeves": {
+        "type": "bareSteel",
+        "color": "#a9abad"
+      }
+    },
+    "Competition": {
+      "shaft": {
+        "type": "chrome",
+        "color": "#d6d8da",
+        "roughness": 0.18
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#dfe1e3"
+      }
+    }
+  }
+}

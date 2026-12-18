@@ -1,0 +1,120 @@
+{
+	"id": "fixed-barbell-rack",
+	"name": "Fixed Barbell Rack (tree, holds 20)",
+	"category": "bars",
+	"description": "Double-sided centre 'tree' rack for fixed barbells in the style of a commercial double-sided 20-bar rack: two 65 x 120 mm box uprights on T feet that run across the rack (1.34 m + pads, sloped gussets, rubber pads, levellers), a black rubber-textured saddle panel on the inner face of each upright with 5 forked arms on each face (smooth black liners: a V corner for the inner bar, a groove up the 18 deg slope for the outer bar, lip at the tip), round crossbars top and bottom. Holds 20 fixed barbells (fixed-barbells asset, instanced): 5 tiers x 2 faces x a staggered pair, lightest on top (10 / 20 / 30 / 35 / 45 kg), bars lying upright to upright with the heads overhanging outside. Tier pitch 330 mm (our heads are larger than the commercial rack's, so the rack is 1.74 m, not 1.62, and 1.38 m deep, not 1.28). Style 'wall' keeps the single-sided rack (oval frame, 10 bars). Options: style, loaded, bars (straight / EZ mix), weights, detail, finish.",
+	"dims_m": {
+		"width": 1.31,
+		"depth": 1.38,
+		"height": 1.74
+	},
+	"materials": [
+		"powder-coat",
+		"rubber",
+		"uhmw",
+		"zinc"
+	],
+	"options": {
+		"style": "tree",
+		"loaded": true,
+		"bars": "mixed",
+		"detail": "high"
+	},
+	"defaultFinish": {
+		"frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 }
+	},
+	"finishSlots": {
+		"frame": {
+			"label": "Frame",
+			"types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc" ],
+			"default": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35, "wear": 0.04 }
+		},
+		"panels": {
+			"label": "Saddle panels",
+			"types": [ "gripTape", "rubber", "powderCoat" ],
+			"default": { "type": "gripTape", "color": "#0e0e0f" },
+			"presetLock": true
+		},
+		"liners": {
+			"label": "Saddle liners",
+			"types": [ "uhmw", "rubber" ],
+			"default": { "type": "uhmw", "color": "#121213" },
+			"presetLock": true
+		},
+		"accent": {
+			"label": "Crossbars",
+			"types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ],
+			"default": { "type": "powderCoat", "color": "#1b1c1e", "wear": 0.04 }
+		},
+		"brackets": {
+			"label": "Bar saddles (wall)",
+			"types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc" ],
+			"default": { "type": "powderCoat", "color": "#606163", "roughness": 0.55, "wear": 0.05 },
+			"presetFrom": "accent"
+		},
+		"hardware": {
+			"label": "Bolts",
+			"types": [ "zinc", "blackZinc", "bareSteel", "chrome" ],
+			"default": { "type": "zinc", "color": "#c9d0d6" }
+		},
+		"plastic": {
+			"label": "End caps",
+			"types": [ "uhmw", "rubber" ],
+			"default": { "type": "uhmw", "color": "#141414" }
+		},
+		"rubber": {
+			"label": "Foot pads",
+			"types": [ "rubber" ],
+			"default": { "type": "rubber", "color": "#161718" }
+		}
+	},
+	"presetFinish": {
+		"Raw Steel": {
+			"brackets": { "type": "zinc", "color": "#c9d0d6" }
+		}
+	},
+	"controls": [
+		{
+			"key": "style",
+			"label": "Style",
+			"type": "select",
+			"values": [ "tree", "wall" ],
+			"labels": [ "Double-sided tree (20)", "Single-sided wall (10)" ],
+			"default": "tree"
+		},
+		{
+			"key": "loaded",
+			"label": "Loaded",
+			"type": "bool",
+			"default": true
+		},
+		{
+			"key": "bars",
+			"label": "Bars",
+			"type": "select",
+			"values": [ "mixed", "straight", "ez", "split" ],
+			"labels": [ "Straight + EZ (top 2 tiers EZ)", "All straight", "All EZ", "Front straight / back EZ" ],
+			"default": "mixed"
+		},
+		{
+			"key": "detail",
+			"label": "Bar detail",
+			"type": "select",
+			"values": [ "high", "low", "far" ],
+			"labels": [ "High", "Low", "Far" ],
+			"default": "high"
+		}
+	],
+	"licence": "MIT",
+	"views": {
+		"front": { "target": [ 0, 0.86, 0 ], "dir": [ 0, 0.1, 1 ], "distance": 3.6 },
+		"side": { "target": [ 0, 0.86, 0 ], "dir": [ 1, 0.08, 0 ], "distance": 4.6 },
+		"hero": { "target": [ 0, 0.8, 0 ], "dir": [ 0.75, 0.32, 1 ], "distance": 4.0 },
+		"top": { "target": [ 0, 0.8, 0 ], "dir": [ 0, 1, 0.0001 ], "distance": 3.6 },
+		"end": { "target": [ 0, 0.9, 0 ], "dir": [ 1, 0.18, 0.35 ], "distance": 4.4 },
+		"hero-back": { "target": [ 0, 0.8, 0 ], "dir": [ -0.9, 0.3, -1 ], "distance": 4.0 },
+		"saddle": { "target": [ 0.42, 1.02, 0.33 ], "dir": [ -0.75, 0.3, 0.75 ], "distance": 1.0 },
+		"arm": { "target": [ 0.44, 1.38, 0.3 ], "dir": [ 1, 0.15, 0.25 ], "distance": 0.8 },
+		"foot": { "target": [ 0.5, 0.15, 0.4 ], "dir": [ 0.7, 0.35, 1 ], "distance": 0.9 }
+	}
+}

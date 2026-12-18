@@ -1,0 +1,64 @@
+{
+  "id": "hack-squat",
+  "name": "Plate-Loaded Hack Squat",
+  "category": "plate-loaded",
+  "description": "Plate-loaded 45 degree linear hack squat in the style of a commercial plate-loaded hack squat: platinum 2x4 / 2x3 bolt-together frame with two rail beds rising to a rear tower, a column of two storage horns on each rear leg (4), two 1-1/4 in chrome guide rods, a sled on four 2-1/2 in linear bearing housings with a long back pad, upper back pad, head pad, two shoulder pads, chrome grab handles and a horn bar with two XL plate horns (8 x 45 lb each), two flip racking handles with pawls onto catch lugs on the beds (mechanism ESTIMATED), a 4-position range-of-motion stop, a grit-coated footplate hinged on an A-frame with a 3-notch strut (34 / 38 / 42 deg, the published 8 deg of adjustment), assist band pegs. Built on the shared linear carriage (src/assets/_shared/linear-carriage.js). Live controls: handles, sledTravel, romStop, footplateAngle; `load` previews plates through _shared/plate-loading.js. Plate anchors: userData.anchors.plateHorns (leg-press-45 convention).",
+  "dims_m": {
+    "width": 1.5494,
+    "depth": 2.159,
+    "height": 1.4986
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "zinc",
+    "upholstery",
+    "grip",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "sledTravel": 0,
+    "handles": "locked",
+    "romStop": 0,
+    "footplateAngle": 34,
+    "load": "none",
+    "wear": 0.1,
+    "finish": "(preset name or per-slot patch)"
+  },
+  "licence": "MIT",
+  "controls": [
+    { "key": "handles", "label": "Racking handles", "type": "select", "values": [ "locked", "released" ], "labels": [ "Locked", "Released" ], "default": "locked", "live": "setHandles" },
+    { "key": "sledTravel", "label": "Sled travel", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setSledTravel", "animate": "rep", "requires": { "handles": "released" } },
+    { "key": "romStop", "label": "ROM stop", "type": "int", "min": 0, "max": 3, "step": 1, "default": 0, "live": "setRomStop" },
+    { "key": "footplateAngle", "label": "Footplate", "type": "steps", "unit": "deg", "values": [ 34, 38, 42 ], "default": 34, "live": "setFootplateAngle" },
+    { "key": "load", "label": "Plates", "type": "select", "values": [ "none", "working", "max" ], "labels": [ "None", "Working", "Max" ], "default": "none" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.68, 0.0 ], "dir": [ -0.78, 0.30, 0.62 ], "margin": 0.95 },
+    "black-3q": { "target": [ 0, 0.68, 0.0 ], "dir": [ 0.70, 0.22, 0.72 ], "margin": 0.95 },
+    "side": { "target": [ 0, 0.72, 0 ], "dir": [ 1, 0.04, 0.0 ], "margin": 1.04 },
+    "pads-detail": { "target": [ 0, 1.36, -0.40 ], "dir": [ 0.0, 0.10, 1 ], "distance": 1.05 },
+    "racking-handle": { "target": [ 0.33, 0.86, -0.15 ], "dir": [ 0.85, 0.55, 0.45 ], "distance": 0.62 },
+    "rom-stop": { "target": [ 0, 0.34, 0.20 ], "dir": [ -0.3, 0.75, 0.6 ], "distance": 0.9 },
+    "footplate": { "target": [ 0, 0.42, 0.80 ], "dir": [ 0.75, 0.35, 0.55 ], "distance": 1.5 },
+    "rear-3q": { "target": [ 0, 0.7, -0.1 ], "dir": [ 0.6, 0.35, -0.85 ], "margin": 0.95 },
+    "travel-side": { "target": [ 0, 0.76, 0.02 ], "dir": [ 1, 0.04, 0 ], "distance": 4.35 }
+  },
+  "finishSlots": {
+    "metal": { "label": "Metal (guide rods, horns, handles, racking rods)" },
+    "hardware": { "label": "Hardware (bolts, collars, pivot plates, pawls)" },
+    "rubber": { "label": "Rubber (feet, bumpers, seals, grips, stop block)" },
+    "plastic": { "label": "Plastic (end caps, bushings, striker pad, knob)" },
+    "grip": { "label": "Footplate coating", "types": [ "gripTape" ], "default": { "type": "gripTape", "color": "#1d1e20" } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#8d939a", "metalness": 0.18 },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" },
+    "grip": { "type": "gripTape", "color": "#1d1e20" }
+  }
+}

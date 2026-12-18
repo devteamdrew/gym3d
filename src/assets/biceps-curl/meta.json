@@ -1,0 +1,451 @@
+{
+  "id": "biceps-curl",
+  "name": "Biceps Curl",
+  "category": "selectorized",
+  "description": "Selectorized biceps curl in the style of a commercial selectorized biceps curl: a 55 in tower with a radiused corner at the user's back, a 200 lb stack (15 plates, drop-down 5 lb add-on weights), an A frame with an angled arm pad between two pivot plates, a seat with 12 numbered positions, a spring and a release lever, and a one-piece curl arm with a counterweight and a free-swinging angled handle. Real drive: one cable from the selector stem over two tower pulleys onto a round cam mounted off centre on the arm shaft (1:1); the stack lift is solved from constant cable length. Stack built with src/assets/_shared/weight-stack.js. Live controls: curl, selectedPlate, handleAngle, seatPosition, addOn. Details:",
+  "dims_m": {
+    "width": 1.0414,
+    "depth": 1.143,
+    "height": 1.397
+  },
+  "materials": [
+    "powder-coat",
+    "chrome",
+    "zinc",
+    "upholstery",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "curl": 0,
+    "selectedPlate": 5,
+    "handleAngle": 0,
+    "seatPosition": 10,
+    "addOn": 0,
+    "units": "lb",
+    "shroud": true,
+    "wear": 0.1,
+    "finish": "(preset name or per-slot patch)"
+  },
+  "controls": [
+    {
+      "key": "curl",
+      "label": "Curl",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0,
+      "live": "setCurl",
+      "animate": "rep",
+      "requires": {
+        "handleAngle": 48
+      }
+    },
+    {
+      "key": "selectedPlate",
+      "label": "Pin (plates lifted)",
+      "type": "int",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "default": 5,
+      "live": "setSelectedPlate"
+    },
+    {
+      "key": "handleAngle",
+      "label": "Handle swing",
+      "type": "range",
+      "unit": "deg",
+      "min": 0,
+      "max": 75,
+      "step": 1,
+      "default": 0,
+      "live": "setHandleAngle"
+    },
+    {
+      "key": "seatPosition",
+      "label": "Seat position (1 = highest)",
+      "type": "int",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 10,
+      "live": "setSeatPosition"
+    },
+    {
+      "key": "addOn",
+      "label": "Add-on weights (5 lb)",
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 0,
+      "live": "setAddOn"
+    },
+    {
+      "key": "units",
+      "label": "Plate numbers",
+      "type": "select",
+      "values": [
+        "lb",
+        "kg"
+      ],
+      "labels": [
+        "lb",
+        "kg"
+      ],
+      "default": "lb"
+    },
+    {
+      "key": "shroud",
+      "label": "Rear shroud",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.67,
+        0
+      ],
+      "dir": [
+        0.82,
+        0.26,
+        0.6
+      ],
+      "margin": 0.88
+    },
+    "side": {
+      "target": [
+        0,
+        0.7,
+        0
+      ],
+      "dir": [
+        1,
+        0.03,
+        0
+      ],
+      "margin": 0.94
+    },
+    "front": {
+      "target": [
+        0,
+        0.7,
+        0
+      ],
+      "dir": [
+        0,
+        0.06,
+        1
+      ],
+      "margin": 0.96
+    },
+    "ref-hero": {
+      "target": [
+        -0.03,
+        0.7,
+        0.03
+      ],
+      "dir": [
+        4.75,
+        0.95,
+        0.95
+      ],
+      "distance": 4.95
+    },
+    "ref-side": {
+      "target": [
+        0.02,
+        0.64,
+        0.0
+      ],
+      "dir": [
+        1.55,
+        0.5,
+        -0.16
+      ],
+      "distance": 2.7
+    },
+    "ref-front": {
+      "target": [
+        -0.02,
+        0.72,
+        0.03
+      ],
+      "dir": [
+        0.24,
+        0.36,
+        0.9
+      ],
+      "distance": 2.2
+    },
+    "ref-shroud": {
+      "target": [
+        -0.03,
+        0.66,
+        0.03
+      ],
+      "dir": [
+        -1.9,
+        0.56,
+        -0.05
+      ],
+      "distance": 2.6
+    },
+    "rear-3q": {
+      "target": [
+        0,
+        0.68,
+        0
+      ],
+      "dir": [
+        0.55,
+        0.3,
+        -0.8
+      ],
+      "margin": 0.88
+    },
+    "ref-rear": {
+      "target": [
+        -0.03,
+        0.68,
+        0.02
+      ],
+      "dir": [
+        -1.4,
+        0.7,
+        1.25
+      ],
+      "distance": 2.5
+    },
+    "stack": {
+      "target": [
+        -0.44,
+        0.38,
+        -0.3
+      ],
+      "dir": [
+        0.9,
+        0.28,
+        0.35
+      ],
+      "distance": 1.3
+    },
+    "cam": {
+      "target": [
+        -0.42,
+        1.05,
+        0.11
+      ],
+      "dir": [
+        0.6,
+        0.28,
+        0.75
+      ],
+      "distance": 1.1
+    },
+    "pivot": {
+      "target": [
+        0.36,
+        0.93,
+        0.12
+      ],
+      "dir": [
+        0.9,
+        0.25,
+        0.25
+      ],
+      "distance": 1.0
+    },
+    "handle": {
+      "target": [
+        0.06,
+        0.73,
+        0.36
+      ],
+      "dir": [
+        0.5,
+        0.45,
+        0.75
+      ],
+      "distance": 1.05
+    },
+    "seat": {
+      "target": [
+        0.06,
+        0.46,
+        -0.08
+      ],
+      "dir": [
+        0.95,
+        0.22,
+        0.22
+      ],
+      "distance": 1.15
+    },
+    "midcurl": {
+      "target": [
+        0,
+        0.72,
+        0
+      ],
+      "dir": [
+        0.82,
+        0.26,
+        0.6
+      ],
+      "margin": 0.9
+    }
+  },
+  "finishSlots": {
+    "arm": {
+      "label": "Curl arm",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "bareSteel",
+        "zinc",
+        "chrome"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#7d7c79",
+        "metalness": 0.35
+      },
+      "presetFrom": "accent"
+    },
+    "metal": {
+      "label": "Metal (guide rods, stem, pin, grip ends)"
+    },
+    "accent": {
+      "label": "Accent (stack bushings, placard)"
+    },
+    "plastic": {
+      "label": "Plastic (caps, bearings, seat guides)"
+    },
+    "placard": {
+      "label": "Placard",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#161618"
+      }
+    },
+    "sheaves": {
+      "label": "Pulley sheaves",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#26282b"
+      }
+    },
+    "stack": {
+      "label": "Weight stack",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e"
+      }
+    },
+    "labels": {
+      "label": "Plate labels, numbers",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#e9e9e4"
+      }
+    },
+    "cable": {
+      "label": "Cable",
+      "types": [
+        "cable"
+      ],
+      "default": {
+        "type": "cable",
+        "color": "#1a1b1d"
+      }
+    },
+    "grips": {
+      "label": "Grips",
+      "types": [
+        "rubber",
+        "gripTape",
+        "vinyl"
+      ],
+      "default": {
+        "type": "rubber",
+        "color": "#1f2123"
+      }
+    },
+    "shroud": {
+      "label": "Rear shroud (frosted)",
+      "types": [
+        "uhmw",
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "uhmw",
+        "color": "#b9bdc0",
+        "roughness": 0.42
+      }
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "arm": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "upholstery": {
+      "type": "vinyl",
+      "color": "#17181a"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "chrome",
+      "color": "#e4e6e8"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#141516"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#161618"
+    },
+    "accent": {
+      "type": "paint",
+      "color": "#b3121c"
+    }
+  }
+}

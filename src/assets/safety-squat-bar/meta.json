@@ -1,0 +1,374 @@
+{
+  "id": "safety-squat-bar",
+  "name": "Safety Squat Bar (padded yoke, cambered sleeves)",
+  "category": "barbells",
+  "description": "Safety squat bar after a commercial design: 2362 mm overall, 38 mm solid shaft with a Z bend (72 deg) at each end dropping the 50 mm sleeves 140 mm below the shaft axis, padded yoke (104 x 304 mm roll pad with a lapped cover and cord-drawn ends) and two padded handle arms just outside the yoke, 53 deg down when the sleeves hang straight, with 1 in steel handles, zinc washers and set-screw shaft collars; black Ceramic coat steel and sleeves, black vinyl. Sleeve axis along X, +Z = handles. Loads iron plates through plate-loading.js (barSpec, sleeve axis); rests in rack J-cups on its shaft (rackSpec). Options: pose (floor|upright), load, stage (rack), detail, finish, seed.",
+  "dims_m": {
+    "width": 2.362,
+    "depth": 0.53,
+    "height": 0.2
+  },
+  "materials": [
+    "ceramicCoat",
+    "upholstery-vinyl",
+    "turned-zinc"
+  ],
+  "options": {
+    "pose": "floor",
+    "detail": "high"
+  },
+  "licence": "MIT",
+  "views": {
+    "front": {
+      "dir": [
+        0,
+        0.12,
+        1
+      ],
+      "margin": 1.05
+    },
+    "top": {
+      "dir": [
+        0,
+        1,
+        0.0001
+      ],
+      "margin": 1.05
+    },
+    "side": {
+      "target": [
+        0,
+        0.12,
+        0.15
+      ],
+      "dir": [
+        1,
+        0.1,
+        0
+      ],
+      "distance": 1.2
+    },
+    "hero": {
+      "target": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "dir": [
+        -0.55,
+        0.45,
+        0.75
+      ],
+      "distance": 2.6
+    },
+    "closeup": {
+      "target": [
+        0,
+        0.08,
+        0.12
+      ],
+      "dir": [
+        0.55,
+        0.45,
+        1
+      ],
+      "distance": 0.95
+    },
+    "handle-macro": {
+      "target": [
+        0.1645,
+        0.06,
+        0.2
+      ],
+      "dir": [
+        0.55,
+        0.45,
+        1
+      ],
+      "distance": 0.5
+    },
+    "elbow": {
+      "target": [
+        0.72,
+        0.07,
+        -0.03
+      ],
+      "dir": [
+        0.35,
+        0.3,
+        1
+      ],
+      "distance": 0.55
+    },
+    "sleeve-end": {
+      "target": [
+        -1.0,
+        0.04,
+        0
+      ],
+      "dir": [
+        -0.8,
+        0.38,
+        0.55
+      ],
+      "distance": 0.55
+    },
+    "stage-hero": {
+      "target": [
+        0,
+        1.15,
+        0.15
+      ],
+      "dir": [
+        -0.55,
+        0.3,
+        1
+      ],
+      "distance": 3.4
+    },
+    "stage-contact": {
+      "target": [
+        0.6,
+        1.515,
+        0.0
+      ],
+      "dir": [
+        -0.55,
+        0.35,
+        1
+      ],
+      "distance": 0.55
+    },
+    "pad-end": {
+      "target": [
+        0.16,
+        0.1,
+        -0.06
+      ],
+      "dir": [
+        1,
+        0.45,
+        0.75
+      ],
+      "distance": 0.45
+    },
+    "yoke-back": {
+      "target": [
+        0,
+        0.1,
+        0.0
+      ],
+      "dir": [
+        -0.3,
+        0.5,
+        -1
+      ],
+      "distance": 0.8
+    },
+    "stage-front": {
+      "target": [
+        0,
+        1.45,
+        0.1
+      ],
+      "dir": [
+        0,
+        -0.02,
+        -1
+      ],
+      "distance": 3.0
+    },
+    "collar-macro": {
+      "target": [
+        0.1645,
+        1.2,
+        0.2
+      ],
+      "dir": [
+        -0.35,
+        0.02,
+        -1
+      ],
+      "distance": 0.5
+    }
+  },
+  "controls": [
+    {
+      "key": "pose",
+      "label": "Pose",
+      "type": "select",
+      "values": [
+        "floor",
+        "upright"
+      ],
+      "labels": [
+        "On the floor",
+        "Upright"
+      ],
+      "default": "floor"
+    },
+    {
+      "key": "load",
+      "label": "Plates per side",
+      "type": "select",
+      "values": [
+        "",
+        "kg:20",
+        "kg:20,10",
+        "lb:45",
+        "lb:45,45"
+      ],
+      "labels": [
+        "none",
+        "20 kg",
+        "20 + 10 kg",
+        "45 lb",
+        "2 x 45 lb"
+      ],
+      "default": ""
+    },
+    {
+      "key": "stage",
+      "label": "Showcase",
+      "type": "select",
+      "values": [
+        "",
+        "rack"
+      ],
+      "labels": [
+        "none",
+        "Power rack J-cups"
+      ],
+      "default": ""
+    }
+  ],
+  "finishSlots": {
+    "shaft": {
+      "label": "Bar + handles",
+      "types": [
+        "ceramicCoat",
+        "blackZinc",
+        "bareSteel",
+        "chrome"
+      ],
+      "default": {
+        "type": "ceramicCoat",
+        "color": "#121314",
+        "roughness": 0.42
+      }
+    },
+    "sleeves": {
+      "label": "Sleeves",
+      "types": [
+        "ceramicCoat",
+        "chrome",
+        "zinc",
+        "blackZinc"
+      ],
+      "default": {
+        "type": "ceramicCoat",
+        "color": "#141516",
+        "roughness": 0.38
+      }
+    },
+    "upholstery": {
+      "label": "Pads",
+      "types": [
+        "vinyl"
+      ],
+      "default": {
+        "type": "vinyl",
+        "color": "#17181a"
+      }
+    },
+    "hardware": {
+      "label": "Pad washers + shaft collars",
+      "types": [
+        "zinc",
+        "blackZinc",
+        "chrome",
+        "bareSteel"
+      ],
+      "default": {
+        "type": "zinc",
+        "color": "#c4ccd2"
+      },
+      "presetLock": true
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      }
+    },
+    "Platinum / Navy": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#1f3866"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Platinum / Black": {
+      "shaft": {
+        "type": "blackZinc",
+        "color": "#2d2e31"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Red / Black": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#a8141b"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "White / Grey": {
+      "shaft": {
+        "type": "ceramicCoat",
+        "color": "#6a6e73"
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      }
+    },
+    "Raw Steel": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#a9abad"
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#a9b6c4",
+        "roughness": 0.4
+      }
+    },
+    "Competition": {
+      "shaft": {
+        "type": "chrome",
+        "color": "#d6d8da",
+        "roughness": 0.18
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#dfe1e3"
+      }
+    }
+  }
+}

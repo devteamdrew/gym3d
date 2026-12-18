@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYM3D warehouse scene</title>
+<style>
+	:root { color-scheme: dark; --ink: #e9e7e2; --dim: #8d8b86; --glass: rgba(18, 19, 21, 0.74); --line: rgba(255, 255, 255, 0.09); }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: #0b0c0d; overflow: hidden; }
+	#app { position: fixed; inset: 0; }
+	#app canvas { display: block; width: 100%; height: 100%; outline: none; }
+	.bar {
+		position: fixed; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+		border: 1px solid var(--line); border-radius: 10px; background: var(--glass);
+		backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+		font: 500 12px/1 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); user-select: none;
+	}
+	#ui { left: 16px; bottom: 16px; flex-wrap: wrap; max-width: calc(100vw - 300px); }
+	#ui .mark { font-weight: 700; letter-spacing: 0.14em; font-size: 11px; padding-right: 4px; }
+	#ui .sep { width: 1px; align-self: stretch; background: var(--line); }
+	button, select { font: inherit; color: var(--dim); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+	select { border-color: var(--line); color: var(--ink); }
+	select option { background: #1a1b1d; }
+	button:hover, select:hover { color: var(--ink); border-color: var(--line); }
+	button.on { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+	#zones { right: 16px; top: 16px; flex-direction: column; align-items: stretch; width: 236px; gap: 2px; }
+	#zones .head { font-weight: 700; letter-spacing: 0.14em; font-size: 11px; text-transform: uppercase; padding: 2px 4px 8px; }
+	#zones button { text-align: left; }
+	#stats { left: 16px; top: 16px; font: 500 11px/1.5 ui-monospace, Consolas, monospace; color: var(--dim); white-space: pre; display: block; }
+	#help { position: fixed; left: 16px; top: 112px; font: 500 11px/1.5 ui-sans-serif, system-ui, sans-serif; color: var(--dim); }
+	body.noui .bar, body.noui #help { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ui" class="bar">
+	<span class="mark">GYM3D WAREHOUSE</span>
+	<span class="sep"></span>
+	<button id="mode-orbit" class="on" title="Orbit camera">Orbit</button>
+	<button id="mode-fly" title="Fly: drag to look, WASD move, Q/E down/up, Shift fast">Fly</button>
+	<span class="sep"></span>
+	<button id="route" title="Fly the camera route">Play route</button>
+	<select id="shot" title="Named stills"></select>
+	<span class="sep"></span>
+	<button id="ph" class="on" title="Placeholders for not-yet-built equipment">Placeholders</button>
+	<button id="labels" class="on" title="Placeholder labels">Labels</button>
+	<button id="roof" class="on" title="Roof, structure, services">Roof</button>
+	<button id="anim" class="on" title="Lat pulldown rep (live setPull)">Rep</button>
+</div>
+<div id="zones" class="bar"><div class="head">Zones</div></div>
+<div id="stats" class="bar"></div>
+<div id="help">Fly: drag to look · WASD move · Q/E down/up · Shift fast</div>
+<script type="module" src="/src/scene/main.js"></script>
+</body>
+</html>

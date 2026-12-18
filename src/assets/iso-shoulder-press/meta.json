@@ -1,0 +1,46 @@
+{
+  "id": "iso-shoulder-press",
+  "name": "Iso-Lateral Shoulder Press",
+  "category": "plate-loaded",
+  "description": "Plate-loaded reclined iso-lateral shoulder press in the style of a commercial plate-loaded iso-lateral shoulder press: platinum bolt-together base on corner feet, a straight front post and a curved upright per side, and a heavy top frame tilted 42 deg with two pivot boxes. Each box carries a 1.5 in pivot shaft and a threaded adjuster rod; two independent black lever arms (shared lever-arm system, src/assets/_shared/lever-arm.js) hang from them: bearing hub, one curved beam with an Olympic plate horn pointing out and a grip bar bent inward with a rubber grip, rubber start and stop bumpers on a hanger and a wedge. 50 deg stroke per arm. Back pad at 42 deg from vertical on a spine, seat pad at 26 deg on a black sleeve over a fixed post (6 pop-pin positions). 8 storage horns. Live controls: armLeft, armRight, armsBoth, seatHeight; build options load (45 lb plates per arm) and storage (plates on the storage horns). Plate anchors: userData.anchors.plateHorns (arm horns kind 'arm', live; storage horns kind 'storage').",
+  "dims_m": { "width": 1.524, "depth": 1.3208, "height": 1.8542 },
+  "materials": [ "powder-coat", "chrome", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "seatHeight": 0, "load": 0, "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "seatHeight", "label": "Seat height (pop-pin hole)", "type": "int", "min": 0, "max": 5, "step": 1, "default": 0, "live": "setSeatHeight" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 4, "step": 1, "default": 0 },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.92, 0 ], "dir": [ -0.5, 0.3, 0.81 ], "margin": 1.0 },
+    "side": { "target": [ 0, 0.93, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.93, 0 ], "dir": [ 0, 0.06, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 0.92, 0 ], "dir": [ 0.68, 0.36, 0.66 ], "margin": 1.0 },
+    "loaded": { "target": [ 0, 0.95, 0 ], "dir": [ -0.55, 0.3, 0.78 ], "margin": 1.0 },
+    "side-midrep": { "target": [ 0, 1.0, 0 ], "dir": [ 1, 0.03, 0 ], "distance": 5.2 },
+    "one-arm": { "target": [ 0, 1.0, 0 ], "dir": [ 0.6, 0.35, 0.75 ], "margin": 1.0 },
+    "rear-3q": { "target": [ 0, 0.95, 0 ], "dir": [ -0.6, 0.4, -0.8 ], "margin": 1.0 },
+    "pivot": { "target": [ 0.44, 1.6, 0.28 ], "dir": [ 0.55, 0.55, 0.62 ], "distance": 1.1 },
+    "seat": { "target": [ 0, 0.36, 0.12 ], "dir": [ -0.3, 0.32, 1 ], "distance": 1.35 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arms + seat sleeve", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (horns, pivot shafts)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pop-pin)" },
+    "rubber": { "label": "Rubber (feet, bumpers, collars, grips, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, knob)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

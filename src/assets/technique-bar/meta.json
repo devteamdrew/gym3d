@@ -1,0 +1,352 @@
+{
+  "id": "technique-bar",
+  "name": "Technique bar",
+  "category": "barbells",
+  "description": "15 lb aluminium technique bar: 28 mm anodised aluminium shaft with dual knurl marks, bright zinc 8 in sleeves, colour-coded end caps.",
+  "dims_m": [
+    1.765,
+    0.0625,
+    0.0625
+  ],
+  "materials": [
+    "anodised-aluminium",
+    "turned-zinc",
+    "bronze-bushing"
+  ],
+  "licence": "MIT",
+  "options": {
+    "load": "plates per side (20 kg max)",
+    "stage": "rack | bench",
+    "detail": "high | low"
+  },
+  "views": {
+    "front": {
+      "target": [
+        0,
+        0.035,
+        0
+      ],
+      "dir": [
+        0,
+        0.2,
+        1
+      ],
+      "distance": 2.1
+    },
+    "top": {
+      "target": [
+        0,
+        0.03,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0.0001
+      ],
+      "distance": 2.0
+    },
+    "hero": {
+      "target": [
+        0,
+        0.03,
+        0
+      ],
+      "dir": [
+        -0.55,
+        0.4,
+        1
+      ],
+      "distance": 2.1
+    },
+    "closeup": {
+      "target": [
+        0.62,
+        0.031,
+        0
+      ],
+      "dir": [
+        0.35,
+        0.35,
+        1
+      ],
+      "distance": 0.32
+    },
+    "sleeve-end": {
+      "target": [
+        0.87,
+        0.031,
+        0
+      ],
+      "dir": [
+        1,
+        0.3,
+        0.55
+      ],
+      "distance": 0.22
+    },
+    "knurl-marks": {
+      "target": [
+        0.43,
+        0.031,
+        0
+      ],
+      "dir": [
+        0.1,
+        0.45,
+        1
+      ],
+      "distance": 0.2
+    },
+    "stage-hero": {
+      "target": [
+        0,
+        1.25,
+        0.1
+      ],
+      "dir": [
+        -0.5,
+        0.2,
+        1
+      ],
+      "distance": 2.8
+    },
+    "stage-contact": {
+      "target": [
+        0.6,
+        1.51,
+        0.0
+      ],
+      "dir": [
+        -0.55,
+        0.35,
+        1
+      ],
+      "distance": 0.5
+    },
+    "bench-hero": {
+      "target": [
+        0,
+        0.7,
+        0.3
+      ],
+      "dir": [
+        -0.7,
+        0.45,
+        1
+      ],
+      "distance": 2.9
+    },
+    "bench-contact": {
+      "target": [
+        0.6,
+        0.962,
+        0.0
+      ],
+      "dir": [
+        -0.5,
+        0.4,
+        1
+      ],
+      "distance": 0.45
+    }
+  },
+  "controls": [
+    {
+      "key": "load",
+      "label": "Plates per side",
+      "type": "select",
+      "values": [
+        "",
+        "kg:5",
+        "kg:10",
+        "kg:5,5",
+        "lb:10,10"
+      ],
+      "labels": [
+        "none",
+        "5 kg",
+        "10 kg",
+        "2 x 5 kg",
+        "2 x 10 lb"
+      ],
+      "default": ""
+    },
+    {
+      "key": "stage",
+      "label": "Showcase",
+      "type": "select",
+      "values": [
+        "",
+        "rack",
+        "bench"
+      ],
+      "labels": [
+        "none",
+        "Power rack J-cups",
+        "Flat bench hooks"
+      ],
+      "default": ""
+    }
+  ],
+  "finishSlots": {
+    "shaft": {
+      "label": "Shaft (anodised aluminium)",
+      "types": [
+        "bareSteel",
+        "chrome",
+        "ceramicCoat",
+        "blackZinc"
+      ],
+      "default": {
+        "type": "bareSteel",
+        "color": "#2f6db5",
+        "roughness": 0.34
+      }
+    },
+    "sleeves": {
+      "label": "Sleeves",
+      "types": [
+        "zinc",
+        "chrome",
+        "blackZinc",
+        "bareSteel"
+      ],
+      "default": {
+        "type": "zinc",
+        "color": "#c9d0d6",
+        "roughness": 0.3
+      }
+    },
+    "endring": {
+      "label": "End-cap ring and circlip",
+      "types": [
+        "blackZinc"
+      ],
+      "default": {
+        "type": "blackZinc",
+        "color": "#1a1b1d",
+        "roughness": 0.5
+      }
+    },
+    "endcap": {
+      "label": "End-cap disc",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#2a55a5"
+      }
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#2a2b2e",
+        "roughness": 0.4
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#17181a"
+      }
+    },
+    "Platinum / Navy": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#24407a",
+        "roughness": 0.36
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#1b3a73"
+      }
+    },
+    "Platinum / Black": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#8a8884",
+        "roughness": 0.36
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#17181a"
+      }
+    },
+    "Red / Black": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#a3242b",
+        "roughness": 0.36
+      },
+      "sleeves": {
+        "type": "blackZinc",
+        "color": "#2a2b2d"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#a8141b"
+      }
+    },
+    "White / Grey": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#6c6f73",
+        "roughness": 0.38
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#d3d5d7"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#e8e8e4"
+      }
+    },
+    "Raw Steel": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#c6c9cc",
+        "roughness": 0.32
+      },
+      "sleeves": {
+        "type": "zinc",
+        "color": "#c9d0d6",
+        "roughness": 0.3
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#2a55a5"
+      }
+    },
+    "Competition": {
+      "shaft": {
+        "type": "bareSteel",
+        "color": "#b8913a",
+        "roughness": 0.3
+      },
+      "sleeves": {
+        "type": "chrome",
+        "color": "#dfe1e3"
+      },
+      "endcap": {
+        "type": "paint",
+        "color": "#e0b020"
+      }
+    }
+  }
+}

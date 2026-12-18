@@ -1,0 +1,27 @@
+{
+  "id": "olympic-flat-bench",
+  "name": "Olympic Flat Bench",
+  "category": "benches",
+  "description": "Commercial Olympic flat bench in the style of a commercial Olympic flat bench: platinum powder-coated frame, two bent 3\"x3\" uprights with integral three-position bar-catch hook plates opening toward the foot end, angled braces, V base members, raked centre strut with bolted splice, 3\"x2\" pad beam and front leg on foot plates, long flat black upholstered pad, zinc hardware, rubber bumper washers and weld beads. Colours and finishes switch through the finish system (slots: frame, upholstery, hardware, rubber, plastic; options.finish = preset or per-slot patch; frameColor, frameMetalness and padColor stay as shorthands). Options: finish, frameColor, frameMetalness, padColor, wear, welds, seed; accessories {plateHorns, spotterPlatform, safetyArms} reserved (mount points in userData.anchors).",
+  "dims_m": { "width": 1.3208, "depth": 1.2954, "height": 1.2954 },
+  "materials": [ "powder-coat", "zinc", "rubber", "upholstery" ],
+  "options": { "finish": "(preset name or per-slot patch)", "frameColor": "(shorthand, default 0x7d7c79)", "frameMetalness": "(shorthand, default 0.35)", "padColor": "(shorthand, default 0x1a1b1d)", "wear": 0.1, "welds": true, "seed": 0 },
+  "finishSlots": {
+    "plastic": { "label": "End caps", "types": [ "rubber", "uhmw" ] },
+    "rubber": { "label": "Rubber (feet, bumpers, pad board)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#1a1b1d" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#121314" },
+    "plastic": { "type": "rubber", "color": "#0f1011" }
+  },
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 0.6, 0 ], "dir": [ -0.86, 0.3, 0.6 ] },
+    "side": { "target": [ 0, 0.62, 0 ], "dir": [ -1, 0.02, 0.035 ] },
+    "foot-end": { "target": [ 0, 0.6, 0 ], "dir": [ 0, 0.2, 1 ] },
+    "upright-detail": { "target": [ -0.52, 0.66, -0.2 ], "dir": [ -0.86, 0.3, 0.6 ], "distance": 1.75 }
+  }
+}

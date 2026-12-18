@@ -1,0 +1,323 @@
+{
+	"id": "dumbbell-rack",
+	"name": "Two-Tier Saddle Dumbbell Rack (10 pairs)",
+	"category": "storage",
+	"description": "Two-tier saddle dumbbell rack in the style of a commercial two-tier dumbbell rack: 90 x 21 x 33 in, 5 pairs per tier, 1,400 lb per tier. Two 11 ga sheet-steel trays tilted 12 degrees toward the front, each with low straight front and back lips, 10 front + 10 back moulded cradles (curved band with outward-curled wing tips over a set-back body; cradle arc R 160 mm so every round head from 127 to 204 mm sits on the arc bottom, 4 mm above the lip), a rubber mat strip between two rails, end plates; A-frame end stands of 2 x 3 in tube (curved front leg, rear post bending forward to the upper tray, diagonal brace), 1.5 x 2 in tray arms with end caps and bolted nuts, foot plates on rubber pads with anchor bolts. Loads the round urethane dumbbells (src/assets/dumbbells) onto the saddles, instanced by default. Options: load (none|lb-5-50|lb-55-100|lb-105-150|kg-2.5-25|kg-27.5-50|kg-52.5-67.5|kg-45-67.5|[weights]), pairs, instanced, headColor, detail, finish. userData.anchors.saddles (20), userData.anchors.saddleMatrix(name, weight, units), createRackInstances(transforms, o).",
+	"dims_m": {
+		"width": 2.286,
+		"depth": 0.5334,
+		"height": 0.8382
+	},
+	"materials": [
+		"powder-coat",
+		"uhmw",
+		"rubber",
+		"zinc",
+		"chrome",
+		"knurl-chrome",
+		"paint"
+	],
+	"options": {
+		"load": "lb-5-50",
+		"pairs": true,
+		"instanced": true,
+		"headColor": "black",
+		"detail": "high"
+	},
+	"defaultFinish": "Platinum / Black",
+	"finishSlots": {
+		"trays": {
+			"label": "Trays",
+			"types": [
+				"powderCoat",
+				"paint",
+				"ceramicCoat",
+				"bareSteel",
+				"zinc"
+			],
+			"default": {
+				"type": "powderCoat",
+				"color": "#1b1c1e"
+			}
+		},
+		"mat": {
+			"label": "Tray mats",
+			"types": [
+				"gripTape",
+				"rubber"
+			],
+			"default": {
+				"type": "gripTape",
+				"color": "#2c2d30"
+			},
+			"presetFrom": "accent"
+		},
+		"heads": {
+			"label": "Dumbbell heads",
+			"types": [
+				"powderCoat",
+				"rubber",
+				"uhmw",
+				"paint"
+			],
+			"default": {
+				"type": "powderCoat",
+				"color": "#141517",
+				"roughness": 0.5,
+				"wear": 0
+			}
+		},
+		"numbers": {
+			"label": "Dumbbell numbers",
+			"types": [
+				"paint",
+				"uhmw"
+			],
+			"default": {
+				"type": "paint",
+				"color": "#e9e9e4",
+				"wear": 0
+			}
+		},
+		"inserts": {
+			"label": "Insert rings",
+			"types": [
+				"chrome",
+				"bareSteel",
+				"zinc",
+				"blackZinc",
+				"brass"
+			],
+			"default": {
+				"type": "chrome",
+				"color": "#e4e6e8"
+			},
+			"presetLock": true
+		},
+		"metal": {
+			"label": "Dumbbell handles",
+			"types": [
+				"chrome",
+				"bareSteel",
+				"zinc",
+				"blackZinc",
+				"brass",
+				"ceramicCoat"
+			],
+			"default": {
+				"type": "chrome",
+				"color": "#e4e6e8"
+			},
+			"presetLock": true
+		}
+	},
+	"controls": [
+		{
+			"key": "load",
+			"label": "Load",
+			"type": "select",
+			"values": [
+				"none",
+				"lb-5-50",
+				"lb-55-100",
+				"lb-105-150",
+				"kg-2.5-25",
+				"kg-27.5-50",
+				"kg-52.5-67.5",
+				"kg-45-67.5"
+			],
+			"labels": [
+				"Empty",
+				"5-50 lb",
+				"55-100 lb",
+				"105-150 lb",
+				"2.5-25 kg",
+				"27.5-50 kg",
+				"52.5-67.5 kg (7 pairs)",
+				"45-67.5 kg (heaviest)"
+			],
+			"default": "lb-5-50"
+		},
+		{
+			"key": "headColor",
+			"label": "Head colour",
+			"type": "select",
+			"values": [
+				"black",
+				"grey",
+				"red",
+				"blue"
+			],
+			"labels": [
+				"Black",
+				"Grey",
+				"Red",
+				"Blue"
+			],
+			"default": "black",
+			"live": "setHeadColor"
+		},
+		{
+			"key": "instanced",
+			"label": "Instanced dumbbells",
+			"type": "bool",
+			"default": true
+		},
+		{
+			"key": "detail",
+			"label": "Dumbbell detail",
+			"type": "select",
+			"values": [
+				"high",
+				"low",
+				"far"
+			],
+			"labels": [
+				"High",
+				"Low",
+				"Far (bulk)"
+			],
+			"default": "high"
+		}
+	],
+	"licence": "MIT",
+	"views": {
+		"ref-03-iso": {
+			"target": [
+				0,
+				0.42,
+				0
+			],
+			"dir": [
+				0.5,
+				0.52,
+				0.7
+			],
+			"margin": 1.02
+		},
+		"ref-04-front": {
+			"target": [
+				0,
+				0.42,
+				0
+			],
+			"dir": [
+				0,
+				0.06,
+				1
+			],
+			"margin": 1.03
+		},
+		"gen-01-loaded-3q": {
+			"target": [
+				0,
+				0.44,
+				0
+			],
+			"dir": [
+				0.62,
+				0.62,
+				0.5
+			],
+			"margin": 0.98
+		},
+		"gen-04-side": {
+			"target": [
+				0,
+				0.42,
+				0
+			],
+			"dir": [
+				1,
+				0.22,
+				0.3
+			],
+			"distance": 2.2
+		},
+		"hero": {
+			"target": [
+				0,
+				0.45,
+				0
+			],
+			"dir": [
+				0.5,
+				0.34,
+				0.8
+			],
+			"margin": 0.96
+		},
+		"saddle-closeup": {
+			"target": [
+				0.108,
+				0.43,
+				0.2
+			],
+			"dir": [
+				0.35,
+				0.5,
+				1
+			],
+			"distance": 0.75
+		},
+		"stand-closeup": {
+			"target": [
+				0.69,
+				0.36,
+				0
+			],
+			"dir": [
+				0.9,
+				0.25,
+				0.55
+			],
+			"distance": 1.25
+		}
+	},
+	"presetFinish": {
+		"Stealth Black": {
+			"numbers": {
+				"type": "paint",
+				"color": "#4a4b4e",
+				"wear": 0
+			}
+		},
+		"Platinum / Navy": {
+			"heads": {
+				"color": "#1c2a47"
+			}
+		},
+		"Red / Black": {
+			"numbers": {
+				"type": "paint",
+				"color": "#c8102e",
+				"wear": 0
+			}
+		},
+		"White / Grey": {
+			"heads": {
+				"color": "#4b4e52"
+			}
+		},
+		"Raw Steel": {
+			"heads": {
+				"type": "powderCoat",
+				"color": "#4a4845",
+				"metalness": 0.6,
+				"roughness": 0.55,
+				"wear": 0.25
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#c9cbcd",
+				"wear": 0
+			},
+			"mat": null
+		},
+		"Competition": {
+			"heads": {
+				"color": "#a2262a"
+			}
+		}
+	}
+}

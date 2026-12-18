@@ -1,0 +1,185 @@
+{
+  "id": "_calibration",
+  "name": "Calibration board",
+  "category": "calibration",
+  "description": "Render-environment and kit check: 1 m reference cube, material swatch board (tube section + sphere per material; knurl on 29 mm bars), 3\"x3\" 11 ga perforated upright with bolted base plate, lying perforated tube, loose hardware.",
+  "dims_m": {
+    "width": 4.05,
+    "depth": 0.85,
+    "height": 1.02
+  },
+  "materials": [
+    "powder-coat",
+    "painted-steel",
+    "chrome",
+    "zinc",
+    "zinc-yellow",
+    "rubber",
+    "uhmw",
+    "knurl"
+  ],
+  "swatch_order": [
+    "powder-coat black",
+    "powder-coat colour",
+    "painted steel",
+    "chrome",
+    "zinc",
+    "zinc (yellow)",
+    "rubber",
+    "UHMW",
+    "knurl"
+  ],
+  "licence": "MIT",
+  "views": {
+    "closeup": {
+      "target": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "dir": [
+        0.35,
+        0.3,
+        1.0
+      ],
+      "distance": 1.9
+    },
+    "closeup-holes": {
+      "target": [
+        1.55,
+        0.8,
+        -0.03
+      ],
+      "dir": [
+        0.6,
+        0.3,
+        1.0
+      ],
+      "distance": 1.05
+    },
+    "closeup-knurl": {
+      "target": [
+        0.94,
+        0.12,
+        0.06
+      ],
+      "dir": [
+        0.3,
+        0.45,
+        1.0
+      ],
+      "distance": 0.5
+    },
+    "closeup-swatches": {
+      "target": [
+        -0.55,
+        0.36,
+        0.0
+      ],
+      "dir": [
+        0.1,
+        0.22,
+        1.0
+      ],
+      "distance": 0.95
+    }
+  },
+  "finishSlots": {
+    "frame": {
+      "default": {
+        "type": "powderCoat",
+        "color": "#1b1c1e",
+        "wear": 0.25
+      }
+    },
+    "accent": {
+      "label": "Accent (orange swatch, lying tube)",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "chrome",
+        "zinc",
+        "blackZinc",
+        "bareSteel",
+        "brass"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#c4471c",
+        "wear": 0.3
+      }
+    },
+    "metal": {},
+    "hardware": {},
+    "rubber": {},
+    "plastic": {},
+    "cube": {
+      "label": "Reference cube",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#d2d2ce",
+        "roughness": 0.55,
+        "wear": 0
+      }
+    },
+    "board": {
+      "label": "Swatch board",
+      "types": [
+        "powderCoat",
+        "paint"
+      ],
+      "default": {
+        "type": "powderCoat",
+        "color": "#4a4c4f",
+        "roughness": 0.55,
+        "wear": 0.05
+      }
+    },
+    "swatchPaint": {
+      "label": "Painted swatch",
+      "types": [
+        "paint",
+        "powderCoat"
+      ],
+      "default": {
+        "type": "paint",
+        "color": "#9e1b22",
+        "wear": 0.3
+      }
+    },
+    "yellowZinc": {
+      "label": "Yellow zinc swatch",
+      "types": [
+        "zinc",
+        "blackZinc",
+        "bareSteel",
+        "chrome",
+        "brass"
+      ],
+      "default": {
+        "type": "zinc",
+        "color": "#d9c27a"
+      }
+    },
+    "knurl": {
+      "label": "Knurled bars",
+      "types": [
+        "bareSteel",
+        "chrome",
+        "blackZinc",
+        "zinc",
+        "brass",
+        "ceramicCoat"
+      ],
+      "default": {
+        "type": "bareSteel",
+        "color": "#b9bcc0"
+      }
+    }
+  }
+}

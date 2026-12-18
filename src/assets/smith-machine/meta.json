@@ -1,0 +1,84 @@
+{
+	"id": "smith-machine",
+	"name": "Smith Machine (7 deg angled, counterbalanced)",
+	"category": "plate-loaded",
+	"description": "Counterbalanced plate-loaded Smith machine with a 7 degree angled bar path, in the style of a commercial Smith machine. Platinum powder-coated 11 ga frame: 3\"x4\" front uprights leaning back 7 deg, side beams bent into rear posts, front and rear crossbeams, knee braces and angled pull-up handles. Galvanised gun-rack plates with 13 scalloped notches on the uprights' inner faces; chrome guide rods; black carriages (housing on two linear bearings + bearing tube) carrying a rotating Smith bar with black knurled grips, chrome Olympic sleeves and cam levers whose pins drop into the gun-rack notches. Bar stops (sleeve, bumper, notch pin, knurled handle) on each rod. 1:1 counterbalance per side: cable from the carriage over P1 (front corner) and P2 (beam/post bend) to a counterweight on its own rod inside the black shroud; 4 plate horns per shroud. Shared cable solver ../_shared/cable-system.js. Options: barHeight (0..1), barRotation ('locked'|'free'), stopPosition (notch 0..12), wear, finish. Live: root.userData.setBarHeight(t), setBarRotation(r), setStopPosition(i), setShrouds(bool) (cutaway). Plate sleeves: root.userData.anchors.plateSleeves.",
+	"dims_m": {
+		"width": 2.197,
+		"depth": 1.245,
+		"height": 2.357
+	},
+	"materials": [
+		"powder-coat",
+		"zinc",
+		"chrome",
+		"turned-chrome",
+		"barbell-knurl",
+		"barbell-smooth",
+		"cable",
+		"rubber",
+		"uhmw"
+	],
+	"options": {
+		"barHeight": 0.45,
+		"barRotation": "locked",
+		"stopPosition": 1,
+		"shrouds": true,
+		"wear": 0.1,
+		"finish": "(preset name or per-slot patch)"
+	},
+	"controls": [
+		{ "key": "barHeight", "label": "Bar height", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0.45, "live": "setBarHeight", "animate": "rep", "requires": { "barRotation": "free" } },
+		{ "key": "barRotation", "label": "Bar hooks", "type": "select", "values": [ "locked", "free" ], "labels": [ "Locked", "Free" ], "default": "locked", "live": "setBarRotation" },
+		{ "key": "stopPosition", "label": "Bar stops (notch)", "type": "int", "min": 0, "max": 12, "step": 1, "default": 1, "live": "setStopPosition" },
+		{ "key": "shrouds", "label": "Shroud covers", "type": "bool", "default": true, "live": "setShrouds" }
+	],
+	"licence": "MIT",
+	"views": {
+		"hero": { "target": [ 0, 1.12, 0 ], "dir": [ -0.6, 0.24, 0.76 ], "margin": 1.02 },
+		"side": { "target": [ 0, 1.15, 0 ], "dir": [ 1, 0.04, 0 ], "margin": 1.04 },
+		"rear-3q": { "target": [ 0, 1.12, -0.02 ], "dir": [ 0.62, 0.24, -0.75 ], "margin": 1.02 },
+		"carriage": { "target": [ -0.68, 1.02, 0.3 ], "dir": [ 0.42, 0.2, 0.88 ], "distance": 0.85 },
+		"carriage-side": { "target": [ -0.66, 1.1, 0.27 ], "dir": [ 0.9, 0.16, 0.4 ], "distance": 0.55 },
+		"hook": { "target": [ -0.665, 1.13, 0.27 ], "dir": [ -0.78, 0.22, -0.58 ], "distance": 0.42 },
+		"stop": { "target": [ -0.66, 0.33, 0.33 ], "dir": [ 0.5, 0.35, 0.8 ], "distance": 0.62 },
+		"top-frame": { "target": [ 0, 2.2, 0 ], "dir": [ 0.55, 0.5, 0.67 ], "distance": 1.6 }
+	},
+	"finishSlots": {
+		"metal": { "label": "Metal (guide rods, sleeves, horns)" },
+		"accent": {
+			"label": "Accent (carriages, levers, stops, shrouds)",
+			"default": { "type": "powderCoat", "color": "#1b1c1e" }
+		},
+		"plastic": { "label": "Plastic (caps, bearing seals)" },
+		"rack": {
+			"label": "Gun racks",
+			"types": [ "zinc", "bareSteel", "powderCoat", "paint", "chrome" ],
+			"default": { "type": "zinc", "color": "#c9d0d6" }
+		},
+		"shaft": {
+			"label": "Bar shaft",
+			"types": [ "blackZinc", "chrome", "bareSteel", "ceramicCoat" ],
+			"default": { "type": "blackZinc", "color": "#2d2e31" }
+		},
+		"sheaves": {
+			"label": "Pulley sheaves",
+			"types": [ "uhmw", "paint", "powderCoat" ],
+			"default": { "type": "uhmw", "color": "#74787d" }
+		},
+		"cable": {
+			"label": "Cable",
+			"types": [ "cable" ],
+			"default": { "type": "cable", "color": "#1a1b1d" }
+		}
+	},
+	"defaultFinish": {
+		"frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+		"hardware": { "type": "zinc", "color": "#c9d0d6" },
+		"metal": { "type": "chrome", "color": "#e4e6e8" },
+		"rubber": { "type": "rubber", "color": "#141516" },
+		"plastic": { "type": "uhmw", "color": "#161618" },
+		"accent": { "type": "powderCoat", "color": "#1b1c1e" },
+		"shaft": { "type": "blackZinc", "color": "#2d2e31" }
+	}
+}

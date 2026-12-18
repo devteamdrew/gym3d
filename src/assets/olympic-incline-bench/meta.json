@@ -1,0 +1,171 @@
+{
+  "id": "olympic-incline-bench",
+  "name": "Olympic Incline Bench",
+  "category": "benches",
+  "description": "Commercial Olympic incline bench in the style of a commercial Olympic incline bench: platinum powder-coated 3\"x3\" uprights with radiused bends onto bolt-down feet, laser-cut three-hook bar-catch plates with rubber bar bumpers, upper crossmember with angled knee braces, lower crossmember, spine strut, fixed 30-degree back pad, 47-degree seat post with pop-pin hole row and UHMW glide strips, sliding seat carriage with spring pop-pin, spotter foot platform with grey grip deck. Colours and finishes switch through the finish system (slots: frame, accent = bar-catch plates, upholstery, hardware, metal = pop-pin housing, rubber, plastic = UHMW strips, grip; options.finish = preset or per-slot patch; frameColor, padColor and hookPlateColor stay as shorthands). Options: finish, frameColor, padColor, hookPlateColor, seatPosition (pop-pin hole 0-5), wear; accessories {weightHorns, plateStorage, spotterSafeties} reserved.",
+  "dims_m": {
+    "width": 1.32,
+    "depth": 1.4986,
+    "height": 1.4986
+  },
+  "materials": [
+    "powder-coat",
+    "upholstery",
+    "grip-tape",
+    "zinc",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "finish": "(preset name or per-slot patch)",
+    "frameColor": "(shorthand, default 0x7d7c79)",
+    "padColor": "(shorthand, default 0x16305f)",
+    "hookPlateColor": "(shorthand, default 0x6f7378)",
+    "seatPosition": 3,
+    "wear": 0.1
+  },
+  "controls": [
+    { "key": "seatPosition", "label": "Seat hole", "type": "int", "min": 0, "max": 5, "step": 1, "default": 3, "live": "setSeatPosition" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.72,
+        0
+      ],
+      "dir": [
+        -0.8,
+        0.32,
+        0.85
+      ],
+      "margin": 0.9
+    },
+    "side": {
+      "target": [
+        0,
+        0.72,
+        0
+      ],
+      "dir": [
+        -1,
+        0.1,
+        0.06
+      ],
+      "margin": 1.06
+    },
+    "rear-3q": {
+      "target": [
+        0,
+        0.7,
+        -0.05
+      ],
+      "dir": [
+        -0.55,
+        0.32,
+        -0.95
+      ],
+      "margin": 0.95
+    },
+    "seat-detail": {
+      "target": [
+        0,
+        0.36,
+        0.42
+      ],
+      "dir": [
+        -0.8,
+        0.36,
+        0.52
+      ],
+      "distance": 1.25
+    },
+    "closeup-vinyl": {
+      "target": [
+        -0.1,
+        0.56,
+        0.3
+      ],
+      "dir": [
+        -0.7,
+        0.55,
+        0.5
+      ],
+      "distance": 0.32
+    },
+    "closeup-hooks": {
+      "target": [
+        -0.62,
+        1.15,
+        -0.27
+      ],
+      "dir": [
+        -0.85,
+        0.15,
+        0.55
+      ],
+      "distance": 0.75
+    }
+  },
+  "finishSlots": {
+    "accent": {
+      "label": "Bar-catch plates",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "chrome",
+        "zinc",
+        "blackZinc",
+        "bareSteel",
+        "brass"
+      ]
+    },
+    "metal": {
+      "label": "Metal (pop-pin housing)"
+    },
+    "rubber": {
+      "label": "Rubber (bumpers, caps, knob, pad boards)"
+    },
+    "plastic": {
+      "label": "UHMW glide strips"
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "accent": {
+      "type": "powderCoat",
+      "color": "#6f7378",
+      "metalness": 0.5
+    },
+    "upholstery": {
+      "type": "vinyl",
+      "color": "#16305f"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#141516"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#141414"
+    },
+    "grip": {
+      "type": "gripTape",
+      "color": "#3c3e41"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+	"id": "dumbbells",
+	"name": "Round Urethane Dumbbells (5-220 lb / 2.5-100 kg)",
+	"category": "dumbbells",
+	"description": "Parametric round urethane dumbbell in the style of a commercial round urethane line: 5-220 lb in 5 lb steps or 2.5-100 kg in 2.5 kg steps, flat round urethane heads in 7 diameter bands (127 / 153 / 173 / 193 / 204 mm, published table, plus 220 / 235 mm estimated for 155-220 lb), head width derived per size from the density of a 1/4 in urethane shell over a steel core, soft rounded rim, recessed centre disc, the weight number recessed twice on each end face (left and right of the disc) with white-painted floors, steel insert ring on the inner face, chrome collar flanges and a medium diamond-knurled chrome handle (1-1/4 in up to 100 lb, 1-3/8 in above, 6 in between the heads). Geometry is cached per size; createDumbbellInstances() draws many dumbbells with one InstancedMesh per size and part. Single dumbbell: axis along X, resting on its heads. Options: weight, units (lb|kg), set (off|bands|heavy|all), headColor (black|grey|red|blue), detail (high|low), finish. userData.dims, userData.anchors.grip, userData.instancing.",
+	"dims_m": {
+		"width": 0.2654,
+		"depth": 0.173,
+		"height": 0.173
+	},
+	"materials": [
+		"rubber (urethane)",
+		"paint",
+		"turned-chrome",
+		"knurl-chrome"
+	],
+	"options": {
+		"weight": 35,
+		"units": "lb",
+		"set": "off",
+		"headColor": "black",
+		"detail": "high"
+	},
+	"finishSlots": {
+		"heads": {
+			"label": "Urethane heads",
+			"types": [
+				"powderCoat",
+				"rubber",
+				"uhmw",
+				"paint"
+			],
+			"default": {
+				"type": "powderCoat",
+				"color": "#141517",
+				"roughness": 0.5,
+				"wear": 0
+			}
+		},
+		"numbers": {
+			"label": "Numbers",
+			"types": [
+				"paint",
+				"uhmw"
+			],
+			"default": {
+				"type": "paint",
+				"color": "#e9e9e4",
+				"wear": 0
+			}
+		},
+		"inserts": {
+			"label": "Insert rings",
+			"types": [
+				"chrome",
+				"bareSteel",
+				"zinc",
+				"blackZinc",
+				"brass"
+			],
+			"default": {
+				"type": "chrome",
+				"color": "#e4e6e8"
+			}
+		},
+		"metal": {
+			"label": "Handle",
+			"types": [
+				"chrome",
+				"bareSteel",
+				"zinc",
+				"blackZinc",
+				"brass",
+				"ceramicCoat"
+			],
+			"default": {
+				"type": "chrome",
+				"color": "#e4e6e8"
+			}
+		}
+	},
+	"controls": [
+		{
+			"key": "weight",
+			"label": "Weight",
+			"type": "range",
+			"min": 2.5,
+			"max": 220,
+			"step": 2.5,
+			"default": 35
+		},
+		{
+			"key": "units",
+			"label": "Units",
+			"type": "select",
+			"values": [
+				"lb",
+				"kg"
+			],
+			"labels": [
+				"lb",
+				"kg"
+			],
+			"default": "lb"
+		},
+		{
+			"key": "set",
+			"label": "Set",
+			"type": "select",
+			"values": [
+				"off",
+				"bands",
+				"heavy",
+				"all"
+			],
+			"labels": [
+				"Single",
+				"Band line-up",
+				"Heavy (over 150 lb / 60 kg)",
+				"Full set"
+			],
+			"default": "off"
+		},
+		{
+			"key": "headColor",
+			"label": "Head colour",
+			"type": "select",
+			"values": [
+				"black",
+				"grey",
+				"red",
+				"blue"
+			],
+			"labels": [
+				"Black",
+				"Grey",
+				"Red",
+				"Blue"
+			],
+			"default": "black",
+			"live": "setHeadColor"
+		},
+		{
+			"key": "detail",
+			"label": "Detail",
+			"type": "select",
+			"values": [
+				"high",
+				"low",
+				"far"
+			],
+			"labels": [
+				"High",
+				"Low",
+				"Far (bulk)"
+			],
+			"default": "high"
+		}
+	],
+	"licence": "MIT",
+	"views": {
+		"ref-01": {
+			"target": [
+				0,
+				0.0865,
+				0
+			],
+			"dir": [
+				-0.8,
+				0.2,
+				0.56
+			],
+			"distance": 0.6
+		},
+		"ref-02-handle": {
+			"target": [
+				0.0,
+				0.0865,
+				0
+			],
+			"dir": [
+				0.12,
+				0.18,
+				1
+			],
+			"distance": 0.36
+		},
+		"macro-knurl": {
+			"target": [
+				0.045,
+				0.0985,
+				0.008
+			],
+			"dir": [
+				0.25,
+				0.3,
+				1
+			],
+			"distance": 0.1
+		},
+		"face": {
+			"target": [
+				-0.13,
+				0.0865,
+				0
+			],
+			"dir": [
+				-1,
+				0.08,
+				0.12
+			],
+			"distance": 0.42
+		},
+		"hero": {
+			"dir": [
+				-0.8,
+				0.36,
+				0.62
+			],
+			"margin": 1.12
+		},
+		"heavy-face": {
+			"target": [
+				-0.25,
+				0.1175,
+				0
+			],
+			"dir": [
+				-1,
+				0.1,
+				0.22
+			],
+			"distance": 0.5
+		},
+		"heavy-handle": {
+			"target": [
+				0,
+				0.12,
+				0
+			],
+			"dir": [
+				0.22,
+				0.45,
+				1
+			],
+			"distance": 0.46
+		},
+		"lineup": {
+			"dir": [
+				0.18,
+				0.32,
+				1
+			],
+			"margin": 1.04
+		},
+		"lineup-high": {
+			"dir": [
+				0.25,
+				1,
+				0.95
+			],
+			"margin": 1.04
+		},
+		"lineup-3q": {
+			"dir": [
+				0.55,
+				0.42,
+				0.8
+			],
+			"margin": 1.0
+		}
+	},
+	"presetFinish": {
+		"Stealth Black": {
+			"numbers": {
+				"type": "paint",
+				"color": "#4a4b4e",
+				"wear": 0
+			}
+		},
+		"Platinum / Navy": {
+			"heads": {
+				"color": "#1c2a47"
+			}
+		},
+		"Red / Black": {
+			"numbers": {
+				"type": "paint",
+				"color": "#c8102e",
+				"wear": 0
+			}
+		},
+		"White / Grey": {
+			"heads": {
+				"color": "#4b4e52"
+			}
+		},
+		"Raw Steel": {
+			"heads": {
+				"type": "powderCoat",
+				"color": "#4a4845",
+				"metalness": 0.6,
+				"roughness": 0.55,
+				"wear": 0.25
+			},
+			"numbers": {
+				"type": "paint",
+				"color": "#c9cbcd",
+				"wear": 0
+			}
+		},
+		"Competition": {
+			"heads": {
+				"color": "#a2262a"
+			}
+		}
+	}
+}

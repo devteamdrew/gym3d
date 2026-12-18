@@ -1,0 +1,59 @@
+{
+  "id": "treadmill",
+  "name": "Commercial Treadmill",
+  "category": "cardio",
+  "description": "Commercial motorised club treadmill in the style of a commercial treadmill (82 x 36 x 56 in, 22 x 60 in belt, 8 in step-up, 3.5 in rollers, 0.5-14 mph, 0-15 % incline). Long low deck with a running belt over hidden crowned rollers, side rails with tread pads and a belt lip, moulded side skirts with a trim line, rear end caps with a roller guard and swivel levelling feet, a sloped motor hood with vented front apron and raised side cheeks. Fixed front: two upright pods (transport wheels, levelling feet, a floor crossmember), two leaning oval-rectangular uprights, a U-shaped moulded arch whose arms are the side handrails, two angled front grab bars, a speed handle with blank rocker keys, a cup holder with a metal ring, a red emergency-stop pad with lanyard, raised quick keys and a large tilted console with a blank glossy screen on a stalk. No text, numbers or logos anywhere. The deck, belt, rails, skirts and hood pivot about the rear feet (incline lifts the front by atan(incline)); a screw-jack lift on the front crossmember follows it. Live controls: speed (mph), beltPhase (loop: one full belt revolution, rate x speed = real belt speed), incline (%).",
+  "dims_m": { "width": 0.9144, "depth": 2.0828, "height": 1.4224 },
+  "materials": [ "aluminium (powder coat)", "moulded plastic (uhmw)", "rubber", "chrome", "zinc", "glass (gloss paint)" ],
+  "options": { "speed": 6, "beltPhase": 0, "incline": 0, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "speed", "label": "Speed", "type": "range", "unit": "mph", "min": 0.5, "max": 14, "step": 0.1, "default": 6, "live": "setSpeed" },
+    { "key": "beltPhase", "label": "Belt (one revolution)", "type": "range", "min": 0, "max": 1, "step": 0.001, "default": 0, "live": "setBeltPhase", "animate": "loop", "rate": 0.1215726922, "rateKey": "speed" },
+    { "key": "incline", "label": "Incline", "type": "range", "unit": "%", "min": 0, "max": 15, "step": 0.5, "default": 0, "live": "setIncline", "animate": "rep" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.6, -0.05 ], "dir": [ -0.62, 0.42, -0.66 ], "margin": 1.0 },
+    "side": { "target": [ 0, 0.7, 0 ], "dir": [ -1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.7, 0 ], "dir": [ 0, 0.08, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 0.6, 0.05 ], "dir": [ 0.66, 0.4, 0.64 ], "margin": 1.0 },
+    "rear": { "target": [ 0, 0.6, 0 ], "dir": [ 0.12, 0.35, -1 ], "margin": 1.04 },
+    "console": { "target": [ 0, 1.18, 0.62 ], "dir": [ -0.35, 0.5, -0.8 ], "distance": 1.25 },
+    "deck-rear": { "target": [ 0.05, 0.16, -0.9 ], "dir": [ -0.7, 0.42, -0.58 ], "distance": 0.95 },
+    "hood": { "target": [ 0.1, 0.22, 0.85 ], "dir": [ 0.55, 0.45, 0.7 ], "distance": 1.25 },
+    "under-hood": { "target": [ 0, 0.18, 0.85 ], "dir": [ 0.45, 0.12, 1 ], "distance": 1.3 },
+    "belt": { "target": [ 0, 0.22, -0.12 ], "dir": [ 0.5, 0.85, -0.12 ], "distance": 2.15 }
+  },
+  "finishSlots": {
+    "frame": { "label": "Uprights" },
+    "shroud": { "label": "Shrouds (hood, arch, console, rails, end caps)", "types": [ "uhmw", "powderCoat", "paint" ], "default": { "type": "uhmw", "color": "#1a1b1d", "roughness": 0.42 } },
+    "skirt": { "label": "Base skirt", "types": [ "uhmw", "powderCoat", "paint" ], "default": { "type": "uhmw", "color": "#1a1b1d", "roughness": 0.4 } },
+    "accent": { "label": "Accent trim (skirt line, arch discs)", "default": { "type": "zinc", "color": "#8f949a", "roughness": 0.35 } },
+    "metal": { "label": "Metal (cup ring, handle stalks, lift rod)" },
+    "hardware": { "label": "Hardware (feet, rollers, lift tube, heart-rate grips)" },
+    "rubber": { "label": "Rubber (grips, feet, wheels, lanyard)", "presetLock": true },
+    "plastic": { "label": "Plastic (rail treads, keys, caps)" },
+    "belt": { "label": "Running belt", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#121315", "roughness": 0.8 }, "presetLock": true },
+    "screen": { "label": "Screen glass (dark mirror)", "types": [ "chrome", "paint" ], "default": { "type": "chrome", "color": "#26282b", "roughness": 0.09 }, "presetLock": true },
+    "signal": { "label": "Emergency stop", "types": [ "paint", "uhmw" ], "default": { "type": "paint", "color": "#a51c24", "roughness": 0.45, "wear": 0 }, "presetLock": true }
+  },
+  "presetFinish": {
+    "Platinum / Navy": { "skirt": { "type": "paint", "color": "#1b3a73", "wear": 0 } },
+    "White / Grey": { "skirt": { "type": "uhmw", "color": "#e6e6e2" }, "shroud": { "type": "uhmw", "color": "#36393d" } },
+    "Raw Steel": { "skirt": { "type": "powderCoat", "color": "#5d5f62", "metalness": 0.3 } },
+    "Competition": { "skirt": { "type": "paint", "color": "#17181a", "wear": 0 } }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "shroud": { "type": "uhmw", "color": "#1a1b1d", "roughness": 0.42 },
+    "skirt": { "type": "uhmw", "color": "#1a1b1d", "roughness": 0.4 },
+    "accent": { "type": "zinc", "color": "#8f949a", "roughness": 0.35 },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#2c2e31" },
+    "belt": { "type": "rubber", "color": "#121315", "roughness": 0.8 },
+    "screen": { "type": "chrome", "color": "#26282b", "roughness": 0.09 },
+    "signal": { "type": "paint", "color": "#a51c24", "roughness": 0.45, "wear": 0 }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "olympic-decline-bench",
+  "name": "Olympic Decline Bench",
+  "category": "benches",
+  "description": "Commercial Olympic decline bench in the style of a commercial Olympic decline bench: platinum powder-coated 3\"x3\" uprights with radiused bends onto rubber-padded foot plates, black polymer three-hook bar-catch plates on the outer faces (hooks open toward the leg end), through-bolts with rubber bumpers, upper V members with angled braces to bolted tabs at the rail head, lower V members sweeping into one floor spine, middle post, raked rear legs with bolted crossbar and foot plate, one 3\"x2\" pad rail on a 15-degree decline (head end low) carrying the back pad and seat pad, and a sliding leg hold (UHMW strips, sleeve, spring pop-pin in a 4-hole row, pivot hub, twin ankle rollers on a cross axle with a grip handle, two knee/thigh pads on a bolted steel strap). Colours and finishes switch through the finish system (slots: frame, accent = bar-catch plates, upholstery, hardware, metal = pop-pin housing + roller axle, rubber, plastic = end caps + UHMW strips; options.finish = preset or per-slot patch; frameColor, padColor and hookPlateColor stay as shorthands). Options: finish, legHoldPosition (0-3), wear, welds, seed. Bar rests in userData.anchors.barRests (CONVENTIONS.md Anchors).",
+  "dims_m": {
+    "width": 1.3208,
+    "depth": 1.778,
+    "height": 1.2954
+  },
+  "materials": [
+    "powder-coat",
+    "polymer",
+    "upholstery",
+    "zinc",
+    "rubber",
+    "uhmw"
+  ],
+  "options": {
+    "finish": "(preset name or per-slot patch)",
+    "frameColor": "(shorthand)",
+    "padColor": "(shorthand)",
+    "hookPlateColor": "(shorthand)",
+    "legHoldPosition": 1,
+    "wear": 0.1,
+    "welds": true,
+    "seed": 0
+  },
+  "controls": [
+    { "key": "legHoldPosition", "label": "Leg hold hole", "type": "int", "min": 0, "max": 3, "step": 1, "default": 1, "live": "setLegHoldPosition" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": {
+      "target": [
+        0,
+        0.6,
+        0.02
+      ],
+      "dir": [
+        -0.72,
+        0.36,
+        0.95
+      ],
+      "margin": 0.82
+    },
+    "side": {
+      "target": [
+        0,
+        0.62,
+        0
+      ],
+      "dir": [
+        -1,
+        0.08,
+        0.04
+      ],
+      "margin": 1.05
+    },
+    "leg-end-3q": {
+      "target": [
+        0,
+        0.58,
+        0
+      ],
+      "dir": [
+        0.82,
+        0.32,
+        0.9
+      ],
+      "margin": 0.84
+    },
+    "leg-hold-detail": {
+      "target": [
+        0,
+        0.76,
+        0.5
+      ],
+      "dir": [
+        -0.75,
+        0.42,
+        0.85
+      ],
+      "distance": 1.35
+    },
+    "hook-contact": {
+      "target": [
+        -0.625,
+        0.8,
+        -0.66
+      ],
+      "dir": [
+        -0.75,
+        0.28,
+        0.6
+      ],
+      "distance": 0.42
+    }
+  },
+  "finishSlots": {
+    "accent": {
+      "label": "Bar-catch plates (polymer)",
+      "types": [
+        "powderCoat",
+        "paint",
+        "ceramicCoat",
+        "uhmw",
+        "rubber",
+        "chrome",
+        "zinc",
+        "blackZinc",
+        "bareSteel",
+        "brass"
+      ]
+    },
+    "metal": {
+      "label": "Metal (pop-pin housing, roller axle)"
+    },
+    "rubber": {
+      "label": "Rubber (feet, bumpers, knobs, grip, pad boards)"
+    },
+    "plastic": {
+      "label": "Plastic (end caps, UHMW strips)",
+      "types": [
+        "uhmw",
+        "rubber"
+      ]
+    }
+  },
+  "defaultFinish": {
+    "frame": {
+      "type": "powderCoat",
+      "color": "#7d7c79",
+      "metalness": 0.35
+    },
+    "accent": {
+      "type": "powderCoat",
+      "color": "#1d1e20",
+      "metalness": 0
+    },
+    "upholstery": {
+      "type": "vinyl",
+      "color": "#1a1b1d"
+    },
+    "hardware": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "metal": {
+      "type": "zinc",
+      "color": "#c9d0d6"
+    },
+    "rubber": {
+      "type": "rubber",
+      "color": "#121314"
+    },
+    "plastic": {
+      "type": "uhmw",
+      "color": "#141414"
+    }
+  }
+}

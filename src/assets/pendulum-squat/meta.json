@@ -1,0 +1,48 @@
+{
+  "id": "pendulum-squat",
+  "name": "Pendulum Squat",
+  "category": "plate-loaded",
+  "description": "Plate-loaded pendulum squat in the style of a commercial pendulum squat: a bolt-together platinum base (side rails under a rear tower, a long T front on two feet), a rear tower of 7 ga uprights with side rungs, gussets, braces and 4 storage horns, and a 1.5 in through-shaft in pillow blocks on top. One black 3x5 pendulum arm swings on it (shared lever-arm system): a tail box behind the pivot with a vertical counterweight horn, and at the front V hanger plates, a 4x4 crossbar with a round horn bar and two Olympic carriage horns, a tall back pad on a spine, two shoulder pads on yoke legs and D grab handles. The horn bar rests on the saddle of a telescoping stop post (6 holes, pull pin); a rubber catcher under the tail stops the top. Fixed diamond-plate foot platform at 30 deg (rear hinge, 4-hole front adjuster). Live controls: swing (0 = standing at the top, 1 = bottom on the stop), stopHole (1..6); build options load and storage. Plate anchors: userData.anchors.plateHorns (carriage-left/right + tail kind 'arm', live; 4 storage kind 'storage').",
+  "dims_m": { "width": 1.529, "depth": 2.515, "height": 2.007 },
+  "materials": [ "powder-coat", "black zinc", "zinc", "upholstery", "rubber", "uhmw", "diamond plate" ],
+  "options": { "swing": 1, "stopHole": 3, "load": "none", "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "swing", "label": "Swing (0 top, 1 bottom on the stop)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 1, "live": "setSwing", "animate": "rep" },
+    { "key": "stopHole", "label": "Stop post hole (1 low .. 6 high)", "type": "int", "min": 1, "max": 6, "step": 1, "default": 3, "live": "setStopHole" },
+    { "key": "load", "label": "Plates", "type": "select", "values": [ "none", "working", "max" ], "labels": [ "None", "Working (2+2 x 45, 25 tail)", "Max (6+6 x 45, 3 x 45 tail)" ], "default": "none" },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 1.0, 0 ], "dir": [ -0.62, 0.32, 0.72 ], "margin": 1.0 },
+    "side": { "target": [ 0, 1.0, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 1.0, 0 ], "dir": [ 0, 0.06, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 1.0, 0 ], "dir": [ 0.7, 0.34, 0.62 ], "margin": 1.0 },
+    "rear-3q": { "target": [ 0, 1.0, 0 ], "dir": [ -0.7, 0.36, -0.62 ], "margin": 1.0 },
+    "loaded": { "target": [ 0, 1.0, 0 ], "dir": [ -0.62, 0.3, 0.72 ], "margin": 1.0 },
+    "carriage": { "target": [ 0, 1.0, 0.25 ], "dir": [ 0.55, 0.3, 0.78 ], "distance": 1.9 },
+    "pivot": { "target": [ 0, 1.62, -0.95 ], "dir": [ 0.62, 0.5, 0.6 ], "distance": 1.15 },
+    "stop-post": { "target": [ 0.29, 0.62, 0.5 ], "dir": [ 0.75, 0.3, 0.6 ], "distance": 1.1 },
+    "platform": { "target": [ 0, 0.3, -0.6 ], "dir": [ 0.35, 0.75, 0.55 ], "distance": 1.4 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Arm, carriage, stop post, platform", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (horn sleeves, pivot shaft, pins)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pull pin, bearing rings)" },
+    "rubber": { "label": "Rubber (feet, bumpers, collars, tips, grips, pad boards)" },
+    "plastic": { "label": "Plastic (end caps, thrust washers, bushings, band pegs, knob)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "upholstery": { "type": "vinyl", "color": "#161718" },
+    "metal": { "type": "blackZinc", "color": "#2d2e31" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  },
+  "presetFinish": {
+    "Red / Black": { "arm": { "type": "powderCoat", "color": "#111213" }, "metal": { "type": "blackZinc", "color": "#2d2e31" } },
+    "White / Grey": { "arm": { "type": "powderCoat", "color": "#151617" }, "metal": { "type": "blackZinc", "color": "#2d2e31" } }
+  }
+}

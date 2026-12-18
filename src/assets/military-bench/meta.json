@@ -1,0 +1,41 @@
+{
+  "id": "military-bench",
+  "name": "Olympic Military Bench",
+  "category": "benches",
+  "description": "Commercial Olympic military (seated shoulder-press) bench in the style of a commercial Olympic military bench: two side frames of 1.5\"x3\" tube whose uprights bend outward to bolted floor plates, the rear pair taller than the front pair, a bright zinc three-hook plate on the outer face of every upright (rear hooks open forward, front hooks open rearward: six bar heights), upper side rails with a ridged bar-catch strip, bolted upper and lower crossmembers, a bent back post with a tapered back pad and a separate lumbar pad, a fixed seat, a raised spotter deck behind the backrest and an angled foot bar in front of the lifter. Colours and finishes switch through the finish system. Bar rests in userData.anchors.barRests (CONVENTIONS.md Anchors).",
+  "dims_m": { "width": 1.3208, "depth": 1.6002, "height": 1.651 },
+  "materials": [ "powder-coat", "zinc", "upholstery", "rubber", "uhmw" ],
+  "options": {
+    "finish": "(preset name or per-slot patch)",
+    "frameColor": "(shorthand)",
+    "padColor": "(shorthand)",
+    "wear": 0.1,
+    "welds": true,
+    "seed": 0
+  },
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 0.74, 0.04 ], "dir": [ -0.74, 0.2, 0.82 ], "margin": 0.9 },
+    "side": { "target": [ 0, 0.8, 0 ], "dir": [ -1, 0.06, 0.02 ], "margin": 1.12 },
+    "rear-3q": { "target": [ 0, 0.76, 0 ], "dir": [ 0.8, 0.34, -0.85 ], "margin": 0.92 },
+    "hook-contact": { "target": [ -0.62, 1.16, -0.31 ], "dir": [ -0.85, 0.22, 0.62 ], "distance": 0.8 },
+    "seat-detail": { "target": [ 0, 0.5, 0 ], "dir": [ -0.75, 0.35, 0.8 ], "distance": 1.5 },
+    "foot-detail": { "target": [ 0, 0.14, 0.62 ], "dir": [ -0.6, 0.55, 0.8 ], "distance": 1.1 },
+    "deck-detail": { "target": [ 0, 0.22, -0.5 ], "dir": [ 0.75, 0.5, -0.9 ], "distance": 1.5 }
+  },
+  "finishSlots": {
+    "metal": { "label": "Hook plates", "types": [ "zinc", "chrome", "blackZinc", "bareSteel", "brass", "ceramicCoat" ], "default": { "type": "zinc", "color": "#c9d0d6" } },
+    "deck": { "label": "Spotter deck (rubber)", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#46454c" } },
+    "rubber": { "label": "Rubber (washers, foot tread, pad boards, knob)" },
+    "plastic": { "label": "Plastic (end caps, bar-catch strips)", "types": [ "uhmw", "rubber" ] }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#1a1b1d" },
+    "metal": { "type": "zinc", "color": "#c9d0d6" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#121314" },
+    "deck": { "type": "rubber", "color": "#46454c" },
+    "plastic": { "type": "uhmw", "color": "#1f1f22" }
+  }
+}

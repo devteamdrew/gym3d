@@ -1,0 +1,57 @@
+{
+  "id": "bumper-rack",
+  "name": "Bumper Plate Rack (toaster, 5 slots)",
+  "category": "storage",
+  "description": "Horizontal bumper plate rack in a commercial horizontal-rack style: 1149 x 387 x 286 mm overall, 972 x 387 mm footprint (official). Two 2 in rails between two 3 in square end blocks, six A-frame rod dividers forming five graded slots (70 / 120 / 120 / 199 / 199 mm, smallest at the handle end), four rubber feet, an L handle with a bright grip sleeve and two wheels on the far block's ends. 450 mm bumpers stand on their rims across both rails; each slot is a plate-loading storage mount (slot-1..slot-5, 450 mm plates only). No brand decal.",
+  "dims_m": {
+    "width": 1.149,
+    "depth": 0.387,
+    "height": 0.286
+  },
+  "materials": [
+    "powder-coated steel",
+    "rubber feet + wheels",
+    "aluminium grip sleeve"
+  ],
+  "options": {
+    "load": "colour",
+    "detail": "high"
+  },
+  "finishSlots": {
+    "metal": {
+      "label": "Grip sleeve + wheel hubs",
+      "types": [ "bareSteel", "chrome", "zinc", "blackZinc", "brass", "ceramicCoat" ],
+      "default": { "type": "bareSteel", "color": "#c8cacc" }
+    },
+    "plastic": {
+      "label": "End caps + plugs",
+      "types": [ "uhmw", "rubber" ],
+      "default": { "type": "uhmw", "color": "#141414" }
+    }
+  },
+  "controls": [
+    {
+      "key": "load",
+      "label": "Load",
+      "type": "select",
+      "values": [ "colour", "black", "mixed", "empty" ],
+      "labels": [ "Colour bumpers", "Black bumpers", "Mixed", "Empty" ],
+      "default": "colour"
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "type": "select",
+      "values": [ "high", "low", "far" ],
+      "labels": [ "High", "Low", "Far (bulk)" ],
+      "default": "high"
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": { "dir": [ -0.75, 0.45, 1 ], "margin": 1.05 },
+    "side-low": { "dir": [ 0.05, 0.12, 1 ], "margin": 1.05 },
+    "handle-end": { "dir": [ -1, 0.4, 0.35 ], "margin": 1.1 },
+    "top": { "dir": [ 0.02, 1, 0.25 ], "margin": 1.05 }
+  }
+}

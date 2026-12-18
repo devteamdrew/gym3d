@@ -1,0 +1,53 @@
+{
+  "id": "air-bike",
+  "name": "Fan Air Bike",
+  "category": "cardio",
+  "description": "Dual-action fan air bike in the style of a commercial dual-action fan bike: 27 in steel fan (10 cambered blades) in a 29 in wire cage (concentric face rings, U spokes, drum rings), fixed fan posts on a front stabiliser with transport wheels, centre arc band and console mast, round drive housing with a neck shroud, 170 mm cranks with strapped platform pedals, and two rocker arm handles pivoting at fan-hub height whose lower levers are driven by a real four-bar (eccentric throw on the spindle + connecting link), 180 deg out of phase. Foot pegs on the arm levers. Brushed seat post (11 pop-pin holes) with a slide rail and saddle carriage (5 stops). 5 x 8 in console, blank glossy screen. Textured black powder coat. No logos, no text. Live controls: crank (loop, one crank turn; the fan turns 4 whole turns per crank turn), cadence (rpm, drives the loop rate), seatHeight, seatFore.",
+  "dims_m": { "width": 0.7493, "depth": 1.397, "height": 1.3272 },
+  "materials": [ "powder-coat", "uhmw", "zinc", "rubber", "upholstery", "steel" ],
+  "options": { "crank": 0.6, "cadence": 70, "seatHeight": 6, "seatFore": 3, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "crank", "label": "Crank (one turn)", "type": "range", "min": 0, "max": 1, "step": 0.001, "default": 0.6, "live": "setCrank", "animate": "loop", "rate": 0.016666666666666666, "rateKey": "cadence" },
+    { "key": "cadence", "label": "Cadence", "unit": "rpm", "type": "range", "min": 30, "max": 110, "step": 1, "default": 70, "live": "setCadence" },
+    { "key": "seatHeight", "label": "Seat height (hole)", "type": "int", "min": 1, "max": 11, "step": 1, "default": 7, "live": "setSeatHeight" },
+    { "key": "seatFore", "label": "Seat fore / aft (stop)", "type": "int", "min": 1, "max": 5, "step": 1, "default": 3, "live": "setSeatFore" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.66, 0 ], "dir": [ -0.62, 0.26, 0.74 ], "margin": 1.02 },
+    "side": { "target": [ 0, 0.66, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "side-left": { "target": [ 0, 0.66, 0 ], "dir": [ -1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.66, 0 ], "dir": [ 0, 0.06, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 0.64, 0 ], "dir": [ 0.76, 0.17, 0.62 ], "margin": 1.02 },
+    "rear-3q": { "target": [ 0, 0.66, 0 ], "dir": [ -0.6, 0.38, -0.75 ], "margin": 1.02 },
+    "drive": { "target": [ -0.06, 0.38, -0.12 ], "dir": [ -0.62, 0.12, 0.78 ], "distance": 1.15 },
+    "linkage": { "target": [ -0.08, 0.4, -0.12 ], "dir": [ -1, 0.08, 0.02 ], "distance": 0.95 },
+    "console": { "target": [ 0, 1.1, 0.12 ], "dir": [ -0.35, 0.35, -0.87 ], "distance": 0.95 },
+    "seat": { "target": [ 0, 0.86, -0.45 ], "dir": [ 0.95, 0.12, -0.25 ], "distance": 0.9 },
+    "fan": { "target": [ 0, 0.52, 0.33 ], "dir": [ -0.75, 0.22, 0.62 ], "distance": 1.25 },
+    "grips": { "target": [ 0, 1.08, -0.02 ], "dir": [ 0.42, 0.5, -0.76 ], "distance": 1.35 }
+  },
+  "finishSlots": {
+    "shroud": { "label": "Shrouds + console", "types": [ "uhmw", "powderCoat", "paint" ], "default": { "type": "uhmw", "color": "#17181a" }, "presetFrom": "plastic" },
+    "cage": { "label": "Fan cage wire", "types": [ "powderCoat", "paint", "zinc", "chrome", "blackZinc" ], "default": { "type": "powderCoat", "color": "#18191b" }, "presetLock": true },
+    "fan": { "label": "Fan blades", "types": [ "powderCoat", "paint", "zinc", "bareSteel" ], "default": { "type": "powderCoat", "color": "#1c1d1f" }, "presetLock": true },
+    "crank": { "label": "Cranks + seat clamp", "types": [ "blackZinc", "chrome", "zinc", "bareSteel", "ceramicCoat" ], "default": { "type": "blackZinc", "color": "#232427" }, "presetFrom": "metal" },
+    "peg": { "label": "Foot pegs", "types": [ "blackZinc", "chrome", "zinc", "bareSteel", "brass" ], "default": { "type": "blackZinc", "color": "#1f2023" }, "presetFrom": "hardware" },
+    "pedal": { "label": "Pedals", "types": [ "uhmw", "rubber" ], "default": { "type": "uhmw", "color": "#141414" }, "presetLock": true },
+    "screen": { "label": "Console screen", "types": [ "paint" ], "default": { "type": "paint", "color": "#0e1316", "roughness": 0.06 }, "presetLock": true },
+    "stitch": { "label": "Saddle stitching", "types": [ "vinyl", "paint" ], "default": { "type": "vinyl", "color": "#b0141c" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (seat post, slide rail, axles, link bushes)" },
+    "hardware": { "label": "Hardware (bolts, nuts, links)" },
+    "rubber": { "label": "Rubber (grips, feet, tyres, toe straps)", "presetLock": true },
+    "plastic": { "label": "Plastic (end caps, knobs, saddle base)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#1c1d1f" },
+    "shroud": { "type": "uhmw", "color": "#17181a" },
+    "upholstery": { "type": "vinyl", "color": "#151617" },
+    "metal": { "type": "chrome", "color": "#8e9296" },
+    "hardware": { "type": "blackZinc", "color": "#2a2b2e" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#141414" }
+  }
+}

@@ -1,0 +1,245 @@
+{
+	"id": "lat-pulldown",
+	"name": "Selectorized Lat Pulldown",
+	"category": "cable machines",
+	"description": "Selectorized lat pulldown in the style of a commercial selectorized lat pulldown: platinum powder-coated 2\"x4\" tower (front post, rear post bent into an open-bottom top beam), rear A-frame and front seat loop, 6 in front pulley P1 under the beam tip and 4.5 in tower pulley P2 in the header (sealed-bearing grooved sheaves on axle bolts with spacers), one continuous nylon-coated 7x19 cable, 1:1. 295 lb stack (10 lb head plate + 19 x 15 lb plates) on chrome guide rods with rubber bumpers, chrome selector stem, magnetic selector pin with coiled lanyard, stencil-numbered plate labels (lb or kg). Wide lat bar with angled ends, thermo-rubber grips and aluminium collars on a swivel snap hook. Seat on an adjustable post, thigh hold-down rollers on a pivot arm with a telescoping pop-pin adjuster. Cable system shared via src/assets/_shared/cable-system.js. Options: pull (0..1), selectedPlate (1..19), units ('lb'|'kg'), cutaway, thighPad (0..4), seatHeight (0..3), finish, wear. Live: root.userData.setPull(t), root.userData.setSelectedPlate(n).",
+	"dims_m": {
+		"width": 0.84,
+		"depth": 1.37,
+		"height": 2.26
+	},
+	"materials": [
+		"powder-coat",
+		"upholstery",
+		"cable",
+		"chrome",
+		"zinc",
+		"rubber",
+		"uhmw",
+		"paint"
+	],
+	"options": {
+		"pull": 0,
+		"selectedPlate": 10,
+		"units": "lb",
+		"cutaway": false,
+		"thighPad": 2,
+		"seatHeight": 0,
+		"wear": 0.1,
+		"finish": "(preset name or per-slot patch)"
+	},
+	"controls": [
+		{ "key": "pull", "label": "Pull", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setPull", "animate": "rep" },
+		{ "key": "selectedPlate", "label": "Pin (plates lifted)", "type": "int", "min": 1, "max": 19, "step": 1, "default": 10, "live": "setSelectedPlate" },
+		{ "key": "units", "label": "Plate numbers", "type": "select", "values": [ "lb", "kg" ], "labels": [ "lb", "kg" ], "default": "lb" },
+		{ "key": "cutaway", "label": "Cutaway (show pulleys)", "type": "bool", "default": false },
+		{ "key": "thighPad", "label": "Thigh pad hole", "type": "int", "min": 0, "max": 4, "step": 1, "default": 2 },
+		{ "key": "seatHeight", "label": "Seat hole", "type": "int", "min": 0, "max": 3, "step": 1, "default": 0 }
+	],
+	"licence": "MIT",
+	"views": {
+		"hero": {
+			"target": [
+				0,
+				1.1,
+				-0.02
+			],
+			"dir": [
+				0.8,
+				0.2,
+				0.62
+			],
+			"margin": 0.98
+		},
+		"side": {
+			"target": [
+				0,
+				1.13,
+				0
+			],
+			"dir": [
+				1,
+				0.03,
+				0.0
+			],
+			"margin": 1.04
+		},
+		"rear-3q": {
+			"target": [
+				0,
+				1.12,
+				-0.08
+			],
+			"dir": [
+				-0.62,
+				0.22,
+				-0.76
+			],
+			"distance": 3.5
+		},
+		"top-pulleys": {
+			"target": [
+				0,
+				2.1,
+				0.12
+			],
+			"dir": [
+				0.88,
+				-0.06,
+				0.48
+			],
+			"distance": 1.15
+		},
+		"weight-stack": {
+			"target": [
+				0,
+				0.66,
+				-0.26
+			],
+			"dir": [
+				0.82,
+				0.38,
+				0.42
+			],
+			"distance": 0.95
+		},
+		"seat-thigh": {
+			"target": [
+				0,
+				0.6,
+				0.28
+			],
+			"dir": [
+				0.7,
+				0.42,
+				0.62
+			],
+			"distance": 1.35
+		},
+		"cutaway-side": {
+			"target": [
+				0,
+				2.02,
+				0.06
+			],
+			"dir": [
+				1,
+				0.04,
+				0.0
+			],
+			"distance": 1.75
+		},
+		"cutaway-route": {
+			"target": [
+				0,
+				1.16,
+				-0.02
+			],
+			"dir": [
+				1,
+				0.03,
+				0
+			],
+			"distance": 4.6
+		}
+	},
+	"finishSlots": {
+		"metal": {
+			"label": "Metal (guide rods, stem, bar, pins)"
+		},
+		"accent": {
+			"label": "Accent (head-plate bushings)"
+		},
+		"plastic": {
+			"label": "Plastic (caps, knobs, rod blocks)"
+		},
+		"sheaves": {
+			"label": "Pulley sheaves",
+			"types": [
+				"uhmw",
+				"paint",
+				"powderCoat"
+			],
+			"default": {
+				"type": "uhmw",
+				"color": "#74787d"
+			}
+		},
+		"stack": {
+			"label": "Weight stack",
+			"types": [
+				"powderCoat",
+				"paint",
+				"ceramicCoat"
+			],
+			"default": {
+				"type": "powderCoat",
+				"color": "#1b1c1e"
+			}
+		},
+		"labels": {
+			"label": "Plate labels",
+			"types": [
+				"paint",
+				"powderCoat"
+			],
+			"default": {
+				"type": "paint",
+				"color": "#e9e9e4"
+			}
+		},
+		"cable": {
+			"label": "Cable",
+			"types": [
+				"cable"
+			],
+			"default": {
+				"type": "cable",
+				"color": "#1a1b1d"
+			}
+		},
+		"grips": {
+			"label": "Grips",
+			"types": [
+				"rubber",
+				"gripTape",
+				"vinyl"
+			],
+			"default": {
+				"type": "rubber",
+				"color": "#1c1d1f"
+			}
+		}
+	},
+	"defaultFinish": {
+		"frame": {
+			"type": "powderCoat",
+			"color": "#7d7c79",
+			"metalness": 0.35
+		},
+		"upholstery": {
+			"type": "vinyl",
+			"color": "#17181a"
+		},
+		"hardware": {
+			"type": "zinc",
+			"color": "#c9d0d6"
+		},
+		"metal": {
+			"type": "chrome",
+			"color": "#e4e6e8"
+		},
+		"rubber": {
+			"type": "rubber",
+			"color": "#141516"
+		},
+		"plastic": {
+			"type": "uhmw",
+			"color": "#161618"
+		},
+		"accent": {
+			"type": "paint",
+			"color": "#b3121c"
+		}
+	}
+}

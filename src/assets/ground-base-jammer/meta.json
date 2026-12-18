@@ -1,0 +1,46 @@
+{
+  "id": "ground-base-jammer",
+  "name": "Ground Base Jammer",
+  "category": "plate-loaded",
+  "description": "Plate-loaded standing jammer in the style of a commercial plate-loaded ground base jammer: two side frames yawed 25 degrees towards each other, each with a straight rear upright, an arched tube and a bent lower post on a base rail, joined by a front cross beam with grip treads and three V-bent cross beams. Two independent black press arms hang from pivots 2.04 m up: each arm, its 1 in shaft and its flat link turn together in two flange bearings, and a rubber block under the arm rests on the arch. The user stands between the side frames facing +Z and drives the bent foam grips forward and up; the yawed axes bring the grips together. Plate horn through each arm (4 x 45 lb), 6 storage horns, 2 band pegs. Live controls: armsBoth, armLeft, armRight; build options load (45 lb plates per arm, max 4) and storage. Plate anchors: userData.anchors.plateHorns (arm horns kind 'arm', live; storage horns kind 'storage'), userData.plateMounts().",
+  "dims_m": { "width": 2.0066, "depth": 1.6764, "height": 2.1082 },
+  "materials": [ "powder-coat", "chrome", "zinc", "rubber", "plastic" ],
+  "options": { "armLeft": 0, "armRight": 0, "armsBoth": 0, "load": 0, "storage": false, "wear": 0.1, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "armsBoth", "label": "Both arms", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmsBoth", "animate": "rep", "sets": [ "armLeft", "armRight" ] },
+    { "key": "armLeft", "label": "Left arm (-X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmLeft", "animate": "rep" },
+    { "key": "armRight", "label": "Right arm (+X)", "type": "range", "min": 0, "max": 1, "step": 0.005, "default": 0, "live": "setArmRight", "animate": "rep" },
+    { "key": "load", "label": "Plates per arm (45 lb)", "type": "int", "min": 0, "max": 4, "step": 1, "default": 0 },
+    { "key": "storage", "label": "Plates on storage horns", "type": "bool", "default": false }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.99, 0 ], "dir": [ 0.6, 0.12, 0.84 ], "margin": 0.95 },
+    "side": { "target": [ 0, 1.05, 0 ], "dir": [ 1, 0.03, 0 ], "margin": 1.04 },
+    "front": { "target": [ 0, 1.05, 0 ], "dir": [ 0, 0.04, 1 ], "margin": 1.04 },
+    "q3": { "target": [ 0, 1.03, 0 ], "dir": [ -0.7, 0.32, 0.72 ], "margin": 0.94 },
+    "loaded": { "target": [ 0, 0.99, 0 ], "dir": [ 0.6, 0.12, 0.84 ], "margin": 0.95 },
+    "side-midpress": { "target": [ 0, 1.15, 0 ], "dir": [ 1, 0.03, 0 ], "distance": 5.2 },
+    "mid-press": { "target": [ 0, 1.05, 0.05 ], "dir": [ -0.6, 0.12, 0.8 ], "distance": 4.9 },
+    "rear-3q": { "target": [ 0, 1.03, 0 ], "dir": [ -0.6, 0.3, -0.8 ], "margin": 0.94 },
+    "pivot": { "target": [ 0.55, 1.93, -0.3 ], "dir": [ -0.35, 0.28, 1 ], "distance": 1.45 },
+    "grips": { "target": [ -0.05, 1.24, 0.15 ], "dir": [ -0.45, 0.02, 0.9 ], "distance": 1.5 },
+    "base": { "target": [ 0.42, 0.1, 0.62 ], "dir": [ 0.45, 0.5, 0.75 ], "distance": 1.35 }
+  },
+  "finishSlots": {
+    "arm": { "label": "Press arms (arm, shaft, link, grip rod)", "types": [ "powderCoat", "paint", "ceramicCoat", "bareSteel", "zinc", "chrome" ], "default": { "type": "powderCoat", "color": "#151617" }, "presetFrom": "accent" },
+    "metal": { "label": "Metal (plate sleeves, storage horns)" },
+    "hardware": { "label": "Hardware (bolts, nuts, pins)" },
+    "rubber": { "label": "Rubber (rest blocks, treads, feet, ball ends)" },
+    "foam": { "label": "Foam grips", "types": [ "rubber", "vinyl" ], "default": { "type": "rubber", "color": "#2c2d2f" } },
+    "plastic": { "label": "Black fittings (bearings, ribbed sleeves, end caps, washers)" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "arm": { "type": "powderCoat", "color": "#151617" },
+    "metal": { "type": "chrome", "color": "#e4e6e8" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "rubber": { "type": "rubber", "color": "#141516" },
+    "plastic": { "type": "uhmw", "color": "#161618" }
+  }
+}

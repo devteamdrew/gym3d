@@ -1,0 +1,176 @@
+{
+  "id": "collars",
+  "name": "Barbell Collars (spring clip, lever clamp, competition)",
+  "category": "plates",
+  "description": "Olympic 50 mm barbell collars in three types: a chrome spring clip (4.8 mm wire, ~3-turn coil, crossing loop + hook handles), a lever cam-lock clamp in a commercial style (nylon-resin body 89 x 95 mm, 50 mm along the bar, red elastomer liner, hinge barrel, cam lever with thumb tab and latch, pin heads) and a 2.5 kg competition collar (knurled band with a rubber face seal, octagonal head, blank printed ring, side spanner lever with a knurled grip). No brand text. Loads onto every Olympic sleeve through plate-loading.js (addCollar / loadPlates option collar): it clamps on the sleeve outside the last plate.",
+  "dims_m": {
+    "width": 0.089,
+    "depth": 0.05,
+    "height": 0.095
+  },
+  "materials": [
+    "chrome steel wire",
+    "nylon resin + elastomer",
+    "machined steel + rubber"
+  ],
+  "options": {
+    "type": "leverClamp",
+    "set": "off",
+    "open": false,
+    "detail": "high"
+  },
+  "finishSlots": {
+    "wire": {
+      "label": "Spring wire",
+      "types": [ "chrome", "zinc", "blackZinc", "bareSteel", "ceramicCoat", "brass" ],
+      "default": { "type": "chrome", "color": "#e4e6e8" }
+    },
+    "body": {
+      "label": "Clamp body (nylon)",
+      "types": [ "uhmw", "rubber", "powderCoat" ],
+      "default": { "type": "uhmw", "color": "#151617", "roughness": 0.55 }
+    },
+    "liner": {
+      "label": "Clamp liner (elastomer)",
+      "types": [ "rubber" ],
+      "default": { "type": "rubber", "color": "#b3232a" }
+    },
+    "latch": {
+      "label": "Latch tab",
+      "types": [ "uhmw", "paint", "powderCoat" ],
+      "default": { "type": "uhmw", "color": "#c8202a" }
+    },
+    "hardware": {
+      "label": "Pins",
+      "types": [ "zinc", "blackZinc", "bareSteel", "chrome", "brass" ],
+      "default": { "type": "zinc", "color": "#c9d0d6" }
+    },
+    "metal": {
+      "label": "Collar body (steel)",
+      "types": [ "bareSteel", "chrome", "zinc", "blackZinc", "ceramicCoat", "powderCoat", "brass" ],
+      "default": { "type": "bareSteel", "color": "#c2c4c6" }
+    },
+    "ring": {
+      "label": "Face ring",
+      "types": [ "paint", "powderCoat", "ceramicCoat", "bareSteel" ],
+      "default": { "type": "paint", "color": "#1c2a47" }
+    },
+    "seal": {
+      "label": "Rubber seal",
+      "types": [ "rubber" ],
+      "default": { "type": "rubber", "color": "#161718" }
+    }
+  },
+  "presetFinish": {
+    "Stealth Black": {
+      "wire": { "type": "blackZinc", "color": "#2d2e31" },
+      "body": { "type": "uhmw", "color": "#141414" },
+      "liner": { "type": "rubber", "color": "#2a2b2d" },
+      "latch": { "type": "uhmw", "color": "#1b1c1e" },
+      "hardware": { "type": "blackZinc", "color": "#2d2e31" },
+      "metal": { "type": "blackZinc", "color": "#2d2e31" },
+      "ring": { "type": "paint", "color": "#17181a" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    },
+    "Platinum / Navy": {
+      "wire": { "type": "ceramicCoat", "color": "#1b3a73" },
+      "body": { "type": "uhmw", "color": "#1b3a73" },
+      "liner": { "type": "rubber", "color": "#6c6f73" },
+      "latch": { "type": "uhmw", "color": "#e8e8e4" },
+      "hardware": { "type": "chrome", "color": "#e4e6e8" },
+      "metal": { "type": "chrome", "color": "#e4e6e8" },
+      "ring": { "type": "paint", "color": "#1b3a73" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    },
+    "Platinum / Black": {
+      "wire": { "type": "zinc", "color": "#c9d0d6", "roughness": 0.4 },
+      "body": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+      "liner": { "type": "rubber", "color": "#161718" },
+      "latch": { "type": "uhmw", "color": "#141414" },
+      "hardware": { "type": "blackZinc", "color": "#2d2e31" },
+      "metal": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+      "ring": { "type": "paint", "color": "#17181a" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    },
+    "Red / Black": {
+      "wire": { "type": "ceramicCoat", "color": "#a8141b" },
+      "body": { "type": "uhmw", "color": "#141414" },
+      "liner": { "type": "rubber", "color": "#b3232a" },
+      "latch": { "type": "uhmw", "color": "#c8202a" },
+      "hardware": { "type": "blackZinc", "color": "#2d2e31" },
+      "metal": { "type": "blackZinc", "color": "#2d2e31" },
+      "ring": { "type": "paint", "color": "#a8141b" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    },
+    "White / Grey": {
+      "wire": { "type": "ceramicCoat", "color": "#8f939a" },
+      "body": { "type": "uhmw", "color": "#f2f0ea" },
+      "liner": { "type": "rubber", "color": "#6c6f73" },
+      "latch": { "type": "uhmw", "color": "#6c6f73" },
+      "hardware": { "type": "zinc", "color": "#c9d0d6" },
+      "metal": { "type": "ceramicCoat", "color": "#8f939a" },
+      "ring": { "type": "paint", "color": "#6c6f73" },
+      "seal": { "type": "rubber", "color": "#2a2b2d" }
+    },
+    "Raw Steel": {
+      "wire": { "type": "bareSteel", "color": "#a9abad" },
+      "body": { "type": "powderCoat", "color": "#3a3d41" },
+      "liner": { "type": "rubber", "color": "#6b4a30" },
+      "latch": { "type": "uhmw", "color": "#8f9195" },
+      "hardware": { "type": "bareSteel", "color": "#a9abad" },
+      "metal": { "type": "bareSteel", "color": "#a9abad" },
+      "ring": { "type": "bareSteel", "color": "#8f9195" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    },
+    "Competition": {
+      "wire": { "type": "chrome", "color": "#e4e6e8" },
+      "body": { "type": "uhmw", "color": "#141414" },
+      "liner": { "type": "rubber", "color": "#b3232a" },
+      "latch": { "type": "uhmw", "color": "#c8202a" },
+      "hardware": { "type": "chrome", "color": "#e4e6e8" },
+      "metal": { "type": "chrome", "color": "#e4e6e8" },
+      "ring": { "type": "paint", "color": "#1d4f9c" },
+      "seal": { "type": "rubber", "color": "#161718" }
+    }
+  },
+  "controls": [
+    {
+      "key": "type",
+      "label": "Type",
+      "type": "select",
+      "values": [ "leverClamp", "spring", "competition" ],
+      "labels": [ "Lever clamp", "Spring clip", "Competition 2.5 kg" ],
+      "default": "leverClamp"
+    },
+    {
+      "key": "set",
+      "label": "Set",
+      "type": "select",
+      "values": [ "off", "pair", "trio", "bar" ],
+      "labels": [ "Single", "Pair", "All three types", "On a loaded bar" ],
+      "default": "off"
+    },
+    {
+      "key": "open",
+      "label": "Lever open (clamp)",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "detail",
+      "label": "Detail",
+      "type": "select",
+      "values": [ "high", "low", "far" ],
+      "labels": [ "High", "Low", "Far (bulk)" ],
+      "default": "high"
+    }
+  ],
+  "licence": "MIT",
+  "views": {
+    "ref-3q": { "dir": [ -0.8, 0.35, 1 ], "margin": 1.15 },
+    "face-on": { "dir": [ 0, 0.05, 1 ], "margin": 1.15 },
+    "side": { "dir": [ 1, 0.15, 0.05 ], "margin": 1.15 },
+    "macro": { "dir": [ -0.6, 0.6, 1 ], "margin": 0.75 },
+    "bar-collar": { "target": [ 0.9, 0.23, 0 ], "dir": [ 0.75, 0.3, 1 ], "distance": 0.55 }
+  }
+}

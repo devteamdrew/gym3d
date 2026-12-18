@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+
+# stills, mechanism and render outputs written by tools/ (regenerate them locally)
+renders/
+
+*.log
+.DS_Store
+Thumbs.db
