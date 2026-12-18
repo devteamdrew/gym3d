@@ -335,7 +335,7 @@ The checks start their own server and headless Chromium where they need one.
 
 ```
 index.html, motion.html,
-scene.html, demo.html      viewer, motion viewer, warehouse scene, showreel page
+demo.html                  viewer, motion viewer, showreel page
 src/main.js                viewer UI, URL parameters, scripting API (window.__gym)
 src/core/                  viewer, environments, post chain, camera views, finish system, bar fitting
 src/materials/             material factories: powder coat, paint, chrome, zinc, rubber, knurl, gym floor
@@ -343,8 +343,7 @@ src/shaders/               shader injection helpers and GLSL library
 src/geometry/              tubes, plates, lathe parts, bolts, nuts, washers, weld beads
 src/assets/                registry (index.js) + one folder per piece (index.js, meta.json)
 src/assets/_shared/        kits shared by pieces: lever arms, weight stacks, cables, plate loading
-src/motion/, src/scene/,
-src/demo/                  motion rigs, warehouse scene, showreel timeline
+src/motion/, src/demo/     motion rigs, showreel timeline
 tools/                     stills, motion, demo and finish-matrix renderers, the check scripts
 concepts/                  AI-generated look references (not pictures of real products), see concepts/README.md
 docs/images/, docs/thumbs/   the gallery stills and their thumbnails

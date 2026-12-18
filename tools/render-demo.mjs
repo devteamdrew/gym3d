@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Render the GYM3D demo reel (demo.html + src/demo/**) frame by frame in headless Chromium and stream
-// the frames straight into ffmpeg (no PNG sequence on disk). Dev only, like scene.html.
+// the frames straight into ffmpeg (no PNG sequence on disk). Dev only.
 //
 //   node tools/render-demo.mjs --timeline test --out test_v1.mp4
 //   node tools/render-demo.mjs --timeline reel --beats <track>.beats.json --audio <track>.mp3 --out reel_v1.mp4
