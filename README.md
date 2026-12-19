@@ -2,11 +2,11 @@
 
 <p align="center"><img src="docs/images/banner.jpg" width="100%" alt="Racks, benches, machines and plates from the catalogue, loaded and ready to use"></p>
 
-<p align="center">A catalogue of 56 gym machines, racks, bars and weights, modelled in code with <a href="https://threejs.org">three.js</a> and GLSL.</p>
+<p align="center">A growing catalogue of gym machines, racks, bars and weights, modelled in code with <a href="https://threejs.org">three.js</a> and GLSL.</p>
 
-<p align="center"><b>56 pieces</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
+<p align="center"><b>56 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
 
-<p align="center"><a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All 56 pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
+<p align="center"><a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All the pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
 
 Every piece is a function that returns a `THREE.Group`. Its geometry is generated when you call it, in metres with Y up, so it drops into your own three.js scene at the right size. A viewer, a stills renderer and check scripts are included.
 
@@ -41,7 +41,7 @@ Seven presets come with the catalogue. You can also set the material type and co
 
 ## Gallery
 
-Click a picture for the full-size still. All stills are rendered with the code in this repository, in the same studio set and finish. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
+56 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
 
 **Jump to:** [Chest](#chest) · [Back](#back) · [Legs](#legs) · [Shoulders](#shoulders) · [Arms](#arms) · [Core](#core) · [Racks and cables](#racks-and-cables) · [Benches](#benches) · [Bars](#bars) · [Weights and storage](#weights-and-storage) · [Cardio](#cardio)
 

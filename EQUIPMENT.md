@@ -1,6 +1,6 @@
 # Equipment
 
-56 pieces, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
+56 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
 Size is the bounding box of the piece as it builds by default, in metres (width x depth x height, Y up, +Z front); pieces that
 open loaded with a bar, plates or weights are measured with that load. "Moves" lists the live controls
 (parts that move without a rebuild); "options" are build-time switches such as units, detail level or style.
