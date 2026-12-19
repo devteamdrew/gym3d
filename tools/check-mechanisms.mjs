@@ -24,7 +24,7 @@ const argOf = ( k ) => {
 
 };
 
-const ALL = [ 'leg-press-45', 'hack-squat', 'smith-machine', 'lat-pulldown', 'cable-crossover', 'adjustable-bench', 'olympic-incline-bench', 'olympic-decline-bench', 'preacher-curl-bench', 'power-rack', 'iso-row', 'iso-bench-press', 'iso-shoulder-press', 'iso-high-row', 'iso-decline-press', 'iso-incline-press', 'iso-front-pulldown', 'ground-base-jammer', 'treadmill', 'rower', 'stair-climber', 'air-bike', 'pendulum-squat', 'landmine', 'shoulder-press', 'biceps-curl', 'triceps-extension', 'ab-crunch', 'ab-bench', 'functional-trainer', 'cable-column', 'leg-extension', 'seated-leg-curl', 'lying-leg-curl' ];
+const ALL = [ 'leg-press-45', 'hack-squat', 'smith-machine', 'lat-pulldown', 'cable-crossover', 'adjustable-bench', 'olympic-incline-bench', 'olympic-decline-bench', 'preacher-curl-bench', 'power-rack', 'iso-row', 'iso-bench-press', 'iso-shoulder-press', 'iso-high-row', 'iso-decline-press', 'iso-incline-press', 'iso-front-pulldown', 'ground-base-jammer', 'treadmill', 'rower', 'stair-climber', 'air-bike', 'pendulum-squat', 'landmine', 'shoulder-press', 'biceps-curl', 'triceps-extension', 'ab-crunch', 'ab-bench', 'functional-trainer', 'cable-column', 'leg-extension', 'seated-leg-curl', 'lying-leg-curl', 'lockers', 'hvls-fan', 'cleaning-station', 'speakers' ];
 const ids =argOf( '--asset' ) ? argOf( '--asset' ).split( ',' ) : ALL;
 const stills = ! argv.includes( '--no-stills' );
 const outDir = join( root, 'renders', 'mechanisms' );
@@ -1741,6 +1741,42 @@ async function pageSuite( { id } ) {
 	// crank, pedals and fan (whole turns per crank turn) and swings both arms through their four-bar
 	// links; cadence only scales the loop rate (moves nothing, so its sweep stays at the default);
 	// seatHeight / seatFore move only the seat post + saddle carriage
+	// lockers: the key turns in the first tenth, then the chosen door swings to 90 deg; every other door stays shut
+	S[ 'lockers' ] = {
+		order: [ 'door', 'open' ],
+		allow: { door: [ /^door-[1-6]$/ ], open: [ /^door-1$/ ] },
+		pre: { door: () => drive( 'open', 0.6 ), open: () => drive( 'door', '1' ) },
+		expect: {
+			door: ( val ) => [ [ ud().parts.doors.every( ( d, i ) => near( d.rotation.y, val === 'all' || val === String( i + 1 ) ? Math.PI / 2 * ( 0.5 / 0.9 ) : 0, 1e-9 ) ), `door ${val}: only the chosen door is open` ] ],
+			open: ( val ) => [ [ near( ud().parts.doors[ 0 ].rotation.y, Math.PI / 2 * Math.max( 0, ( val - 0.1 ) / 0.9 ), 1e-9 ), `open ${val}: door at ${f3( ud().state.angle )} deg (limit 90)` ] ],
+		},
+	};
+
+	// cleaning station: the curved rear door on its piano hinge; nothing else moves
+	S[ 'cleaning-station' ] = {
+		order: [ 'door', 'contents', 'bottle', 'detail' ],
+		allow: { door: [ /^door$/ ], contents: [ /^station$/ ], bottle: [ /./ ], detail: [ /./ ] }, // wipes sit inside the station group; without the bottle the footprint, so the centre, moves
+		expect: { door: ( val ) => [ [ near( ud().parts.door.rotation.y, 115 * D2R * val, 1e-9 ) && near( ud().state.angle, 115 * val, 1e-9 ), `door ${val}: ${f3( ud().state.angle )} deg (limit 115)` ] ] },
+	};
+
+	// truss speaker: cabinet with its fittings turns on the bracket bolts; the cable is recomputed, bracket and clamp stay
+	S[ 'speakers' ] = {
+		order: [ 'tilt', 'truss', 'detail' ],
+		allow: { tilt: [ /^speaker$/, /^cable$/ ], truss: [ /./ ], detail: [ /./ ] },
+		expect: { tilt: ( val ) => [ [ near( ud().parts.speaker.rotation.x, val * D2R, 1e-9 ) && near( ud().state.tilt, val, 1e-9 ), `tilt ${val}: ${f3( ud().state.tilt )} deg` ] ] },
+	};
+
+	// ceiling fan: spin turns the rotor about the vertical axis (loop phase); rpm is the loop rate only
+	S[ 'hvls-fan' ] = {
+		order: [ 'spin', 'rpm' ],
+		values: { rpm: [ 24 ] },
+		allow: { spin: [ /^rotor$/ ], rpm: [] },
+		expect: {
+			spin: ( val ) => [ [ near( ud().parts.rotor.rotation.y, 2 * Math.PI * ( val - Math.floor( val ) ), 1e-9 ), `spin ${f4( val )}: rotor at ${f3( ud().parts.rotor.rotation.y / D2R )} deg` ] ],
+			rpm: ( val ) => [ [ ud().state.rpm === val, `rpm ${val} (rate only, nothing moves)` ] ],
+		},
+	};
+
 	S[ 'air-bike' ] = {
 		order: [ 'crank', 'cadence', 'seatHeight', 'seatFore' ],
 		values: { cadence: [ 70 ] },

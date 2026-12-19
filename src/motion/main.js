@@ -109,6 +109,41 @@ const MACHINES = {
 		poses: [ { pull: 0 }, { pull: 0.75 }, { pull: 0 } ],
 		dir: [ 0.86, 0.12, 0.5 ], orbit: 30, fill: 0.9,
 	},
+	// lockers: the tall door, one of the small doors, then all of them (door 0 = all)
+	'lockers': {
+		kind: 'script', seconds: 11.5, buildOpts: { open: 0, door: '1' }, direct: { pick: [ 'setDoor', 1 ] },
+		script: [
+			[ 'open', 0.4, 2.2, 1, 'smooth' ], [ 'open', 2.8, 4.2, 0, 'smooth' ],
+			[ 'pick', 4.25, 4.3, 4, 'smooth' ], [ 'open', 4.4, 5.6, 1, 'smooth' ], [ 'open', 6.0, 7.2, 0, 'smooth' ],
+			[ 'pick', 7.25, 7.3, 0, 'smooth' ], [ 'open', 7.4, 9.1, 1, 'smooth' ], [ 'open', 9.6, 11.2, 0, 'smooth' ],
+		],
+		keys: [ [ 0.2, 'closed' ], [ 1.2, 'key turned, tall door swinging' ], [ 2.5, 'tall door at 90 deg' ], [ 5.8, 'small door open' ], [ 8.2, 'all doors swinging' ], [ 9.3, 'all at 90 deg' ] ],
+		poses: [ { door: 'all', open: 0 }, { open: 0.5 }, { open: 1 }, { open: 0 }, { door: '1' } ],
+		dir: [ - 0.34, 0.16, 0.92 ], orbit: 22, fill: 0.88,
+	},
+	// cleaning station: the curved rear door, seen from behind; a slow full swing, then a half one
+	'cleaning-station': {
+		kind: 'script', seconds: 8.5, buildOpts: { door: 0 },
+		script: [ [ 'door', 0.5, 2.8, 1, 'smooth' ], [ 'door', 3.5, 5.5, 0, 'smooth' ], [ 'door', 5.9, 6.9, 0.45, 'smooth' ], [ 'door', 7.1, 8.1, 0, 'smooth' ] ],
+		keys: [ [ 0.2, 'shut' ], [ 1.3, 'door swinging' ], [ 1.8, 'half way' ], [ 3.1, 'open 115 deg' ], [ 4.6, 'closing' ], [ 7.0, 'ajar' ] ],
+		poses: [ { door: 0 }, { door: 0.5 }, { door: 1 }, { door: 0 } ],
+		dir: [ 0.42, 0.22, - 0.9 ], orbit: 24, fill: 0.86,
+	},
+	// truss speaker: tilts in its bracket from level to steep and back; the slack safety cable follows
+	'speakers': {
+		kind: 'script', seconds: 8.5, buildOpts: { tilt: 0, truss: true },
+		script: [ [ 'tilt', 0.5, 2.6, 45, 'smooth' ], [ 'tilt', 3.2, 5.6, - 15, 'smooth' ], [ 'tilt', 6.1, 7.6, 20, 'smooth' ] ],
+		keys: [ [ 0.2, 'level' ], [ 1.5, 'tilting down' ], [ 2.9, '45 deg down' ], [ 4.4, 'coming back' ], [ 5.8, '15 deg up' ], [ 8.0, '20 deg down' ] ],
+		poses: [ { tilt: 0 }, { tilt: 45 }, { tilt: - 15 } ],
+		dir: [ - 0.8, 0.08, 0.6 ], orbit: 26, fill: 0.8,
+	},
+	// ceiling fan: rotor phase = integral of (rpm / 60 rev/s): spins up from 10 to full speed (62 rpm), then eases to 20
+	'hvls-fan': {
+		kind: 'loop', phaseKey: 'spin', rateKey: 'rpm', cyclesPerSecPerUnit: 1 / 60, seconds: 12,
+		profile: [ [ 0, 4, 10, 62 ], [ 4, 7.5, 62, 62 ], [ 7.5, 11.6, 62, 20 ] ],
+		dir: [ 0.36, 0.34, 0.87 ], orbit: 24, fill: 0.9,
+		keys: [ [ 0.3, '10 rpm' ], [ 2.5, 'spinning up' ], [ 5, 'full speed, 62 rpm' ], [ 7, 'full speed' ], [ 9.5, 'slowing' ], [ 11.6, '20 rpm' ] ],
+	},
 	// kind 'loop': a cardio machine driven by a loop phase control (CONVENTIONS "Loop controls"): the rate control
 	// follows a smooth profile and the phase is the INTEGRAL of rate over time (no jumps), set as phase % 1.
 	'stair-climber': { kind: 'loop', phaseKey: 'stairPhase', rateKey: 'stepRate', cyclesPerSecPerUnit: 1 / 60, seconds: 10, profile: [ [ 0, 4, 40, 90 ], [ 4, 8, 90, 90 ], [ 8, 10, 90, 50 ] ] },

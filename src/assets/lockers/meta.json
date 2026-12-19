@@ -1,0 +1,40 @@
+{
+  "id": "lockers",
+  "name": "Lockers (3 columns, 6 doors)",
+  "category": "accessories",
+  "description": "Changing-room locker block: three 400 mm columns with one, two and three solid-laminate doors, aluminium bodies with rounded rear corners, vented moulded shelves, double coat hooks, a hat shelf and hanging rail in the tall locker, cam locks with keys on wrist straps, a blank number slot on each lock plate and a recessed plinth. Doors hang on real hinge lines and stop at 90 degrees. Live controls: which door, and how far it is open.",
+  "dims_m": { "width": 1.23, "depth": 0.54, "height": 1.93 },
+  "materials": [ "powder-coat", "steel", "zinc", "uhmw" ],
+  "options": { "open": 0, "door": "1", "keys": true, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "door", "label": "Door", "type": "select", "values": [ "1", "2", "3", "4", "5", "6", "all" ], "labels": [ "Tall", "Mid top", "Mid low", "Right top", "Right mid", "Right low", "All" ], "default": "1", "live": "setDoor" },
+    { "key": "open", "label": "Open", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setOpen", "animate": "rep" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.96, 0 ], "dir": [ 0.5, 0.2, 0.84 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.965, 0 ], "dir": [ 0, 0.02, 1 ], "margin": 1.06 },
+    "side": { "target": [ 0, 0.965, 0 ], "dir": [ 1, 0.05, 0.02 ], "margin": 1.06 },
+    "rear-3q": { "target": [ 0, 0.96, 0 ], "dir": [ -0.6, 0.3, -0.74 ], "margin": 1.04 },
+    "open-3q": { "target": [ -0.02, 0.95, 0.1 ], "dir": [ -0.3, 0.14, 0.94 ], "distance": 4.15 },
+    "interior": { "target": [ -0.36, 1.58, 0 ], "dir": [ -0.1, 0.02, 0.99 ], "distance": 1.35 },
+    "lock": { "target": [ 0.235, 1.1, 0.23 ], "dir": [ -0.55, 0.2, 0.8 ], "distance": 0.5 },
+    "hinge": { "target": [ 0.18, 1.02, 0.23 ], "dir": [ 0.3, 0.12, 0.95 ], "distance": 0.55 }
+  },
+  "finishSlots": {
+    "doors": { "label": "Doors + end panels", "types": [ "powderCoat", "paint", "bareSteel", "ceramicCoat" ], "default": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 }, "presetFrom": "frame" },
+    "doorsAlt": { "label": "Middle doors", "types": [ "powderCoat", "paint", "bareSteel", "ceramicCoat" ], "default": { "type": "powderCoat", "color": "#33363a" }, "presetFrom": "accent" },
+    "core": { "label": "Laminate core, door frames, plinth", "types": [ "powderCoat", "uhmw" ], "default": { "type": "powderCoat", "color": "#161719" } },
+    "bodies": { "label": "Aluminium bodies", "types": [ "bareSteel", "zinc", "powderCoat" ], "default": { "type": "bareSteel", "color": "#94989c", "roughness": 0.45 } },
+    "mouldings": { "label": "Shelves, base and top", "types": [ "uhmw", "powderCoat" ], "default": { "type": "uhmw", "color": "#6d7175" } },
+    "metal": { "label": "Locks, hinges, hooks, keys", "default": { "type": "zinc", "color": "#cdd0d2" } },
+    "strap": { "label": "Wrist straps, number slots", "types": [ "uhmw", "rubber" ], "default": { "type": "uhmw", "color": "#dedacd" }, "presetFrom": "accent" }
+  },
+  "presetFinish": {
+    "Stealth Black": { "doorsAlt": { "type": "powderCoat", "color": "#34363a" }, "strap": { "color": "#5a5d61" }, "bodies": { "color": "#6f7276" } },
+    "Platinum / Black": { "strap": { "color": "#dedacd" } },
+    "Red / Black": { "strap": { "color": "#dedacd" } },
+    "Raw Steel": { "doors": { "type": "bareSteel", "color": "#a9abad", "roughness": 0.4 }, "doorsAlt": { "type": "bareSteel", "color": "#6b6e72", "roughness": 0.42 }, "strap": { "color": "#6b4a30" } },
+    "White / Grey": { "mouldings": { "color": "#b9bcbe" } }
+  }
+}

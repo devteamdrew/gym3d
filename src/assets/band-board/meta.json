@@ -1,0 +1,36 @@
+{
+  "id": "band-board",
+  "name": "Resistance Band Board",
+  "category": "accessories",
+  "description": "Wall board for loop bands: two hangers folded from 11 gauge sheet, 597 mm long and 203 mm deep, with ten flat 25 mm prongs each and turned-up tips. 60 latex loop bands, 1041 mm flat length, hang over the prongs in eight sizes from 6 to 102 mm wide, colour-coded by width. Each loop keeps its real length, lies flat on its prong and opens into a round turn at the bottom. No lettering.",
+  "dims_m": { "width": 1.254, "depth": 0.203, "height": 1.12 },
+  "materials": [ "powder-coated steel", "layered latex", "zinc hardware" ],
+  "options": { "contents": true, "panel": false, "detail": "high" },
+  "finishSlots": {
+    "band-orange": { "label": "Bands 6 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#e58a45", "roughness": 0.5 }, "presetLock": true },
+    "band-red": { "label": "Bands 13 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#d93a6e", "roughness": 0.5 }, "presetLock": true },
+    "band-blue": { "label": "Bands 13 mm, thick", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#1f62a6", "roughness": 0.5 }, "presetLock": true },
+    "band-green": { "label": "Bands 29 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#2f9b50", "roughness": 0.5 }, "presetLock": true },
+    "band-black": { "label": "Bands 44 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#1d1e20", "roughness": 0.5 }, "presetLock": true },
+    "band-purple": { "label": "Bands 64 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#5b3f93", "roughness": 0.5 }, "presetLock": true },
+    "band-crimson": { "label": "Bands 83 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#7e1222", "roughness": 0.5 }, "presetLock": true },
+    "band-silver": { "label": "Bands 102 mm", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#9c9a94", "roughness": 0.5 }, "presetLock": true },
+    "panel": { "label": "Wall section", "types": [ "powderCoat" ], "default": { "type": "powderCoat", "color": "#8f9193", "roughness": 0.85 }, "presetLock": true }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 } },
+  "controls": [
+    { "key": "contents", "label": "Bands", "type": "bool", "default": true },
+    { "key": "panel", "label": "Wall section", "type": "bool", "default": false },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ -0.6, 0.3, 1 ], "margin": 1.06 },
+    "wall": { "target": [ 0, 1.36, 0 ], "dir": [ -0.6, 0.22, 1 ], "distance": 2.6 },
+    "front": { "dir": [ 0, 0.04, 1 ], "margin": 1.06 },
+    "side": { "dir": [ -1, 0.06, 0.05 ], "margin": 1.06 },
+    "closeup": { "target": [ -0.36, 0.99, 0.02 ], "dir": [ -0.55, 0.42, 1 ], "distance": 0.72 },
+    "wide": { "target": [ 0.36, 0.95, 0.02 ], "dir": [ 0.7, 0.3, 1 ], "distance": 0.85 },
+    "turn": { "target": [ -0.2, 0.08, 0.02 ], "dir": [ -0.4, 0.15, 1 ], "distance": 0.75 }
+  }
+}

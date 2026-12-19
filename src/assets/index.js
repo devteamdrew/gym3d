@@ -115,6 +115,26 @@ import * as functionalTrainer from './functional-trainer/index.js';
 import functionalTrainerMeta from './functional-trainer/meta.json';
 import * as cableColumn from './cable-column/index.js';
 import cableColumnMeta from './cable-column/meta.json';
+import * as lockers from './lockers/index.js';
+import lockersMeta from './lockers/meta.json';
+import * as receptionDesk from './reception-desk/index.js';
+import receptionDeskMeta from './reception-desk/meta.json';
+import * as hvlsFan from './hvls-fan/index.js';
+import hvlsFanMeta from './hvls-fan/meta.json';
+import * as waterFountain from './water-fountain/index.js';
+import waterFountainMeta from './water-fountain/meta.json';
+import * as foamRollers from './foam-rollers/index.js';
+import foamRollersMeta from './foam-rollers/meta.json';
+import * as mats from './mats/index.js';
+import matsMeta from './mats/meta.json';
+import * as bandBoard from './band-board/index.js';
+import bandBoardMeta from './band-board/meta.json';
+import * as chalkBowl from './chalk-bowl/index.js';
+import chalkBowlMeta from './chalk-bowl/meta.json';
+import * as cleaningStation from './cleaning-station/index.js';
+import cleaningStationMeta from './cleaning-station/meta.json';
+import * as speakers from './speakers/index.js';
+import speakersMeta from './speakers/meta.json';
 
 export const ASSETS = {
 	_calibration: { meta: calibrationMeta, build: calibration.build },
@@ -174,6 +194,16 @@ export const ASSETS = {
 	landmine: { meta: landmineMeta, build: landmine.build },
 	'functional-trainer': { meta: functionalTrainerMeta, build: functionalTrainer.build },
 	'cable-column': { meta: cableColumnMeta, build: cableColumn.build },
+	lockers: { meta: lockersMeta, build: lockers.build },
+	'reception-desk': { meta: receptionDeskMeta, build: receptionDesk.build },
+	'hvls-fan': { meta: hvlsFanMeta, build: hvlsFan.build },
+	'water-fountain': { meta: waterFountainMeta, build: waterFountain.build },
+	'foam-rollers': { meta: foamRollersMeta, build: foamRollers.build },
+	mats: { meta: matsMeta, build: mats.build },
+	'band-board': { meta: bandBoardMeta, build: bandBoard.build },
+	'chalk-bowl': { meta: chalkBowlMeta, build: chalkBowl.build },
+	'cleaning-station': { meta: cleaningStationMeta, build: cleaningStation.build },
+	speakers: { meta: speakersMeta, build: speakers.build },
 };
 
 export const ASSET_IDS = Object.keys( ASSETS );

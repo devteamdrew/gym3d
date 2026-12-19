@@ -1,0 +1,42 @@
+{
+  "id": "cleaning-station",
+  "name": "Wipes and Spray Station",
+  "category": "accessories",
+  "description": "Floor-standing cleaning station: a brushed steel cylinder, 914 mm high on a 356 mm rolled base, with a lift-off lid, a wipe pulled through the rubber nozzle from a roll in a bucket inside, a rounded waste opening in front, a 26 litre bin and a curved rear door on a piano hinge. A 950 ml spray bottle hangs in a wire holder on the side. Live control: the rear door, 0 to 115 degrees. No wording on any part.",
+  "dims_m": { "width": 0.445, "depth": 0.36, "height": 1.01 },
+  "materials": [ "brushed stainless steel", "rubber", "polyethylene", "nonwoven wipe", "steel wire" ],
+  "options": { "door": 0, "contents": true, "bottle": true, "detail": "high" },
+  "finishSlots": {
+    "bin": { "label": "Bin", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#18191a" }, "presetLock": true },
+    "bottle": { "label": "Bottle and bucket", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#d5dbda" }, "presetLock": true },
+    "inside": { "label": "Inside", "types": [ "bareSteel" ], "default": { "type": "bareSteel", "color": "#2b2c2e", "roughness": 0.7 }, "presetLock": true },
+    "trigger": { "label": "Trigger", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#1d4f9c" }, "presetFrom": "accent" },
+    "wipe": { "label": "Wipes", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#f1f1ee", "roughness": 0.95 }, "presetLock": true }
+  },
+  "defaultFinish": {
+    "frame": { "type": "bareSteel", "color": "#b4b6b7", "roughness": 0.34 },
+    "metal": { "type": "bareSteel", "color": "#c2c4c6" }
+  },
+  "presetFinish": {
+    "Stealth Black": { "trigger": { "color": "#3a3b3e" } },
+    "Platinum / Black": { "trigger": { "color": "#2a2b2d" } },
+    "White / Grey": { "trigger": { "color": "#6c6f73" } },
+    "Raw Steel": { "trigger": { "color": "#b08a5a" } }
+  },
+  "controls": [
+    { "key": "door", "label": "Rear door", "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "live": "setDoor", "animate": "rep" },
+    { "key": "contents", "label": "Wipes", "type": "bool", "default": true },
+    { "key": "bottle", "label": "Spray bottle", "type": "bool", "default": true },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ 0.38, 0.26, 1 ], "margin": 1.06 },
+    "front": { "dir": [ 0, 0.05, 1 ], "margin": 1.06 },
+    "side": { "dir": [ 1, 0.05, 0 ], "margin": 1.06 },
+    "rear": { "target": [ -0.1, 0.48, -0.1 ], "dir": [ 0.35, 0.22, -1 ], "distance": 2.3 },
+    "closeup": { "target": [ 0, 0.94, 0 ], "dir": [ 0.3, 0.5, 1 ], "distance": 0.7 },
+    "spray": { "target": [ 0.16, 0.77, 0 ], "dir": [ 0.8, 0.2, 0.75 ], "distance": 0.75 },
+    "waste": { "target": [ -0.04, 0.52, 0.05 ], "dir": [ 0.1, 0.35, 1 ], "distance": 0.7 }
+  }
+}

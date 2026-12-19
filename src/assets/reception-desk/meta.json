@@ -1,0 +1,38 @@
+{
+  "id": "reception-desk",
+  "name": "Reception Desk (3.6 m)",
+  "category": "accessories",
+  "description": "Gym front desk in steel and oak: a 40 mm box-section frame with bolted sheet panels, a raised laminated-oak counter with an oak front, and a lower accessible section with clear knee space. The staff side has a full worktop, open shelves under the counter, two pedestals with oak pulls, a parcel shelf, cable grommets in real holes and a cable tray. A plain screen, keyboard, mouse and card reader can be switched off.",
+  "dims_m": { "width": 3.6, "depth": 0.9, "height": 1.1 },
+  "materials": [ "wood", "powder-coat", "zinc", "uhmw" ],
+  "options": { "contents": true, "finish": "(preset name or per-slot patch)" },
+  "licence": "MIT",
+  "controls": [
+    { "key": "contents", "label": "Screen, keyboard, card reader", "type": "bool", "default": true, "live": "setContents" }
+  ],
+  "views": {
+    "hero": { "target": [ 0, 0.5, 0 ], "dir": [ 0.5, 0.36, 0.79 ], "margin": 1.04 },
+    "front": { "target": [ 0, 0.55, 0 ], "dir": [ 0, 0.04, 1 ], "margin": 1.05 },
+    "side": { "target": [ 0, 0.55, 0 ], "dir": [ 1, 0.1, 0.02 ], "margin": 1.1 },
+    "staff": { "target": [ 0, 0.5, 0 ], "dir": [ -0.42, 0.42, -0.8 ], "margin": 1.04 },
+    "timber": { "target": [ 0.72, 0.95, 0.32 ], "dir": [ 0.6, 0.45, 0.66 ], "distance": 1.15 },
+    "station": { "target": [ -0.45, 0.88, 0 ], "dir": [ -0.35, 0.45, -0.82 ], "distance": 1.7 },
+    "pedestal": { "target": [ 0.5, 0.5, -0.43 ], "dir": [ -0.4, 0.25, -0.88 ], "distance": 1.35 },
+    "reader": { "target": [ 0.42, 1.12, 0.28 ], "dir": [ 0.4, 0.55, 0.73 ], "distance": 0.55 }
+  },
+  "finishSlots": {
+    "wood": { "label": "Timber", "types": [ "wood" ], "default": { "type": "wood", "color": "#a06d3b" } },
+    "frame": { "label": "Steel frame", "default": { "type": "powderCoat", "color": "#1b1c1e" } },
+    "panels": { "label": "Sheet panels, pedestals", "types": [ "powderCoat", "paint", "bareSteel", "ceramicCoat" ], "default": { "type": "powderCoat", "color": "#232528" }, "presetFrom": "accent" },
+    "hardware": { "label": "Bolts, feet, locks", "default": { "type": "blackZinc", "color": "#2d2e31" } },
+    "plastic": { "label": "Grommets, screen, keyboard, reader", "default": { "type": "uhmw", "color": "#141414" }, "presetLock": true },
+    "keys": { "label": "Keys", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#3a3c3f" }, "presetLock": true },
+    "screen": { "label": "Screen glass", "types": [ "paint" ], "default": { "type": "paint", "color": "#07080a", "roughness": 0.12 }, "presetLock": true }
+  },
+  "presetFinish": {
+    "Stealth Black": { "wood": { "color": "#5e3f27" }, "panels": { "type": "powderCoat", "color": "#26282b" } },
+    "Platinum / Navy": { "wood": { "color": "#dcc29a" } },
+    "Platinum / Black": { "wood": { "color": "#8a6240" } },
+    "Raw Steel": { "wood": { "color": "#9e7444" } }
+  }
+}

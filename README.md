@@ -4,7 +4,7 @@
 
 <p align="center">A growing catalogue of gym machines, racks, bars and weights, modelled in code with <a href="https://threejs.org">three.js</a> and GLSL.</p>
 
-<p align="center"><b>56 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
+<p align="center"><b>66 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
 
 <p align="center"><a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All the pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
 
@@ -41,9 +41,9 @@ Seven presets come with the catalogue. You can also set the material type and co
 
 ## Gallery
 
-56 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
+66 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
 
-**Jump to:** [Chest](#chest) · [Back](#back) · [Legs](#legs) · [Shoulders](#shoulders) · [Arms](#arms) · [Core](#core) · [Racks and cables](#racks-and-cables) · [Benches](#benches) · [Bars](#bars) · [Weights and storage](#weights-and-storage) · [Cardio](#cardio)
+**Jump to:** [Chest](#chest) · [Back](#back) · [Legs](#legs) · [Shoulders](#shoulders) · [Arms](#arms) · [Core](#core) · [Racks and cables](#racks-and-cables) · [Benches](#benches) · [Bars](#bars) · [Weights and storage](#weights-and-storage) · [Cardio](#cardio) · [Gym fit-out](#gym-fit-out)
 
 ### Chest
 
@@ -217,6 +217,31 @@ Treadmill, rower, air bike and stair climber.
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="docs/images/stair-climber.jpg"><img src="docs/thumbs/stair-climber.jpg" width="250" alt="Stair Climber"></a><br><sub><b>Stair Climber</b></sub></td>
+</tr>
+</table>
+
+### Gym fit-out
+
+Lockers, reception, water, cleaning, air and sound, and the racks for small kit.
+
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><a href="docs/images/lockers.jpg"><img src="docs/thumbs/lockers.jpg" width="250" alt="Lockers"></a><br><sub><b>Lockers</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/reception-desk.jpg"><img src="docs/thumbs/reception-desk.jpg" width="250" alt="Reception Desk"></a><br><sub><b>Reception Desk</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/water-fountain.jpg"><img src="docs/thumbs/water-fountain.jpg" width="250" alt="Bottle-Filler Water Fountain"></a><br><sub><b>Bottle-Filler Water Fountain</b></sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="docs/images/cleaning-station.jpg"><img src="docs/thumbs/cleaning-station.jpg" width="250" alt="Wipes and Spray Station"></a><br><sub><b>Wipes and Spray Station</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/hvls-fan.jpg"><img src="docs/thumbs/hvls-fan.jpg" width="250" alt="Large Ceiling Fan"></a><br><sub><b>Large Ceiling Fan</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/speakers.jpg"><img src="docs/thumbs/speakers.jpg" width="250" alt="Truss-Hung Speaker"></a><br><sub><b>Truss-Hung Speaker</b></sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="docs/images/foam-rollers.jpg"><img src="docs/thumbs/foam-rollers.jpg" width="250" alt="Foam Rollers on a Wall Rack"></a><br><sub><b>Foam Rollers on a Wall Rack</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/mats.jpg"><img src="docs/thumbs/mats.jpg" width="250" alt="Stretch Mats on a Rack"></a><br><sub><b>Stretch Mats on a Rack</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/band-board.jpg"><img src="docs/thumbs/band-board.jpg" width="250" alt="Resistance Band Board"></a><br><sub><b>Resistance Band Board</b></sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="docs/images/chalk-bowl.jpg"><img src="docs/thumbs/chalk-bowl.jpg" width="250" alt="Chalk Bowl on a Stand"></a><br><sub><b>Chalk Bowl on a Stand</b></sub></td>
 </tr>
 </table>
 

@@ -1,6 +1,6 @@
 # Equipment
 
-56 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
+66 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
 Size is the bounding box of the piece as it builds by default, in metres (width x depth x height, Y up, +Z front); pieces that
 open loaded with a bar, plates or weights are measured with that load. "Moves" lists the live controls
 (parts that move without a rebuild); "options" are build-time switches such as units, detail level or style.
@@ -63,3 +63,13 @@ open loaded with a bar, plates or weights are measured with that load. "Moves" l
 | `rower` | Air Rower | Cardio | 0.607 x 2.447 x 1.154 | Stroke (one loop = one stroke), Stroke rate, Damper, Monitor tilt |
 | `air-bike` | Fan Air Bike | Cardio | 0.763 x 1.471 x 1.329 | Crank (one turn), Cadence, Seat height (hole), Seat fore / aft (stop) |
 | `stair-climber` | Stair Climber (revolving staircase) | Cardio | 0.863 x 1.542 x 2.001 | Step rate (steps/min), Staircase (one step) |
+| `lockers` | Lockers (3 columns, 6 doors) | Gym fit-out | 1.235 x 0.534 x 1.93 | Open (+1 option) |
+| `reception-desk` | Reception Desk (3.6 m) | Gym fit-out | 3.6 x 0.9 x 1.187 | Screen, keyboard, card reader |
+| `water-fountain` | Bottle-Filler Water Fountain | Gym fit-out | 0.467 x 0.483 x 0.992 | static |
+| `cleaning-station` | Wipes and Spray Station | Gym fit-out | 0.445 x 0.356 x 1.017 | Rear door (+3 options) |
+| `hvls-fan` | Large Ceiling Fan (7.3 m) | Gym fit-out | 7.304 x 7.304 x 1.49 | Rotation, Speed (rpm) |
+| `speakers` | Truss-Hung Speaker | Gym fit-out | 0.41 x 0.371 x 0.479 | Tilt (+2 options) |
+| `foam-rollers` | Foam Rollers on a Wall Rack | Gym fit-out | 1.152 x 0.241 x 1.375 | static (+3 options) |
+| `mats` | Stretch Mats on a Rack | Gym fit-out | 0.823 x 0.711 x 1.911 | static (+3 options) |
+| `band-board` | Resistance Band Board | Gym fit-out | 1.253 x 0.204 x 1.119 | static (+3 options) |
+| `chalk-bowl` | Chalk Bowl on a Stand | Gym fit-out | 0.507 x 0.487 x 0.978 | static (+2 options) |

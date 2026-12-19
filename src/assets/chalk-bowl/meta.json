@@ -1,0 +1,27 @@
+{
+  "id": "chalk-bowl",
+  "name": "Chalk Bowl on a Stand",
+  "category": "accessories",
+  "description": "Freestanding chalk stand, 978 mm high on a 508 mm footprint: 51 mm square 11 gauge upright with punched faces, two folded 9.5 mm base plates that spread into four legs, two bolted hook plates with turned-up ends and a polished stainless bowl, 346 mm across and 127 mm deep, with a rolled rim. Holds broken chalk blocks in loose powder, with crumbs and dust on the wall and rim. No lettering.",
+  "dims_m": { "width": 0.508, "depth": 0.487, "height": 0.978 },
+  "materials": [ "powder-coated steel", "stainless steel", "zinc hardware", "magnesium carbonate chalk" ],
+  "options": { "contents": true, "detail": "high" },
+  "finishSlots": {
+    "bowl": { "label": "Bowl", "types": [ "chrome", "bareSteel", "blackZinc" ], "default": { "type": "bareSteel", "color": "#c9ccce", "roughness": 0.16 }, "presetLock": true },
+    "chalk": { "label": "Chalk", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#cfccc5", "roughness": 0.96 }, "presetLock": true }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 } },
+  "controls": [
+    { "key": "contents", "label": "Chalk", "type": "bool", "default": true },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ 0.45, 0.62, 1 ], "margin": 1.06 },
+    "front": { "dir": [ 0, 0.06, 1 ], "margin": 1.06 },
+    "side": { "dir": [ 1, 0.06, 0 ], "margin": 1.06 },
+    "closeup": { "target": [ 0, 0.91, 0 ], "dir": [ 0.35, 0.85, 1 ], "distance": 0.62 },
+    "hooks": { "target": [ 0, 0.66, 0 ], "dir": [ 1, 0.25, 0.75 ], "distance": 0.7 },
+    "base": { "target": [ 0, 0.14, 0 ], "dir": [ 0.35, 0.3, 1 ], "distance": 0.95 }
+  }
+}

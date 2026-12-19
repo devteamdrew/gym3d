@@ -1,0 +1,40 @@
+{
+  "id": "speakers",
+  "name": "Truss-Hung Speaker",
+  "category": "accessories",
+  "description": "Two-way wall and ceiling speaker, 386 x 282 x 219 mm, hung on its long side from a truss tube: textured moulded cabinet tapered to the rear, curved grille punched with real hexagonal holes over a 200 mm woofer and a tweeter in a shallow waveguide, pressed-steel U bracket with friction washers, half coupler for 48 mm tube with hinged jaw and wing nut, and a steel safety cable from the rear bar over the tube. Live control: tilt, from 15 degrees up to 45 degrees down; the cable keeps its length and follows. No badge or lettering.",
+  "dims_m": { "width": 0.41, "depth": 0.365, "height": 0.477 },
+  "materials": [ "moulded polystyrene", "powder-coated steel", "zinc hardware", "steel cable", "rubber" ],
+  "options": { "tilt": 20, "truss": false, "detail": "high" },
+  "finishSlots": {
+    "cabinet": { "label": "Cabinet", "types": [ "vinyl" ], "default": { "type": "vinyl", "color": "#1d1e20" }, "presetFrom": "upholstery" },
+    "grille": { "label": "Grille", "types": [ "powderCoat", "paint" ], "default": { "type": "powderCoat", "color": "#3b3c40", "roughness": 0.5 } },
+    "cone": { "label": "Drivers", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#3a3b3e", "roughness": 0.6 }, "presetLock": true },
+    "clamp": { "label": "Clamp", "types": [ "powderCoat", "zinc", "blackZinc" ], "default": { "type": "powderCoat", "color": "#232427", "roughness": 0.45 } },
+    "cable": { "label": "Safety cable", "types": [ "zinc", "bareSteel", "blackZinc" ], "default": { "type": "zinc", "color": "#b9bcbf" }, "presetLock": true },
+    "truss": { "label": "Truss tube", "types": [ "bareSteel" ], "default": { "type": "bareSteel", "color": "#c3c6c8" }, "presetLock": true }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 } },
+  "presetFinish": {
+    "Platinum / Navy": { "cabinet": { "color": "#1c3460" }, "grille": { "color": "#1a2c4e" } },
+    "Red / Black": { "cabinet": { "color": "#1b1c1e" }, "grille": { "color": "#8f1219" } },
+    "White / Grey": { "cabinet": { "color": "#e4e4e0" }, "grille": { "color": "#d8d9d7" }, "clamp": { "color": "#d8d9d7" } },
+    "Raw Steel": { "cabinet": { "color": "#2c2d30" }, "grille": { "color": "#6f7275" } },
+    "Competition": { "cabinet": { "color": "#1b1c1e" }, "grille": { "color": "#1d4f9c" } }
+  },
+  "controls": [
+    { "key": "tilt", "label": "Tilt", "type": "range", "min": -15, "max": 45, "step": 1, "default": 20, "live": "setTilt", "animate": "rep" },
+    { "key": "truss", "label": "Truss tube", "type": "bool", "default": false },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ -0.55, 0.12, 1 ], "margin": 1.06 },
+    "front": { "dir": [ 0, 0, 1 ], "margin": 1.06 },
+    "side": { "dir": [ 1, 0.03, 0 ], "margin": 1.1 },
+    "rear": { "dir": [ 0.6, 0.15, -1 ], "margin": 1.06 },
+    "truss": { "target": [ 0, 0.48, 0 ], "dir": [ -0.55, 0.06, 1 ], "distance": 1.35 },
+    "clamp": { "target": [ 0.02, 0.665, 0 ], "dir": [ -0.7, 0.3, 1 ], "distance": 0.5 },
+    "closeup": { "target": [ -0.07, 0.17, 0.06 ], "dir": [ -0.5, 0.25, 1 ], "distance": 0.42 }
+  }
+}

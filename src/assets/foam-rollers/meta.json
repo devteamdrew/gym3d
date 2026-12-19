@@ -1,0 +1,37 @@
+{
+  "id": "foam-rollers",
+  "name": "Foam Rollers on a Wall Rack",
+  "category": "accessories",
+  "description": "Wall rack with 18 foam rollers: two pairs of folded 11 gauge steel brackets, 1333 mm high and 171 mm deep, whose back sheet kicks forward into an open lip at the bottom where the next roller is taken out. Hollow grid-pattern rollers (140 mm round, 330 and 660 mm long) with ribs, small blocks and wide panels moulded as real relief round a plastic core, and smooth solid rollers (152 mm round, 305 and 610 mm long). Every roller rests on the one below and leans on a flange. No lettering.",
+  "dims_m": { "width": 1.152, "depth": 0.2, "height": 1.348 },
+  "materials": [ "powder-coated steel", "EVA foam", "plastic core", "expanded polypropylene foam", "zinc hardware" ],
+  "options": { "contents": true, "panel": false, "detail": "high" },
+  "finishSlots": {
+    "foam": { "label": "Grid rollers", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#1b1c1e", "roughness": 0.62 }, "presetFrom": "upholstery" },
+    "core": { "label": "Roller cores", "types": [ "uhmw", "paint" ], "default": { "type": "uhmw", "color": "#9dbb1f" }, "presetFrom": "accent" },
+    "smooth": { "label": "Smooth rollers", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#202124", "roughness": 0.7 } },
+    "panel": { "label": "Wall section", "types": [ "powderCoat" ], "default": { "type": "powderCoat", "color": "#8f9193", "roughness": 0.85 }, "presetLock": true }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 } },
+  "presetFinish": {
+    "Stealth Black": { "foam": { "color": "#17181a" }, "core": { "color": "#2d2e31" } },
+    "Platinum / Black": { "core": { "color": "#2a2b2d" } },
+    "Red / Black": { "core": { "color": "#a8141b" } },
+    "White / Grey": { "smooth": { "color": "#3a3c3f" }, "core": { "color": "#e8e8e4" } },
+    "Raw Steel": { "foam": { "color": "#242528" }, "core": { "color": "#b08a5a" } }
+  },
+  "controls": [
+    { "key": "contents", "label": "Rollers", "type": "bool", "default": true },
+    { "key": "panel", "label": "Wall section", "type": "bool", "default": false },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ -0.62, 0.16, 1 ], "margin": 1.06 },
+    "wall": { "target": [ 0, 1.24, 0 ], "dir": [ -0.55, 0.1, 1 ], "distance": 3.0 },
+    "front": { "dir": [ 0, 0.04, 1 ], "margin": 1.06 },
+    "side": { "dir": [ -1, 0.06, 0.12 ], "margin": 1.06 },
+    "closeup": { "target": [ 0.27, 0.3, 0.02 ], "dir": [ -0.75, 0.22, 1 ], "distance": 0.95 },
+    "lip": { "target": [ -0.53, 0.13, 0.02 ], "dir": [ -0.95, 0.12, 0.8 ], "distance": 0.62 }
+  }
+}

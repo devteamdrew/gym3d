@@ -1,0 +1,38 @@
+{
+  "id": "mats",
+  "name": "Stretch Mats on a Rack",
+  "category": "accessories",
+  "description": "Mobile mat rack with twelve stretch mats hanging by their eyelets: 45 mm square upright with a bolted sleeve joint, short cross bar with two kicked-up pegs a side, H base with angled rail ends and bent foot plates, four 50 mm braked swivel casters. Mats are 584 x 1803 x 15 mm closed-cell foam with soft edges, 50 mm corners and plastic eyelet rings; they bow between the eyelets and swing out at the free end. A build option lays one mat on the floor instead.",
+  "dims_m": { "width": 0.813, "depth": 0.711, "height": 1.905 },
+  "materials": [ "powder-coated steel tube", "closed-cell foam", "plastic eyelets", "black zinc", "rubber" ],
+  "options": { "layout": "rack", "contents": true, "detail": "high" },
+  "finishSlots": {
+    "mat": { "label": "Mats", "types": [ "vinyl" ], "default": { "type": "vinyl", "color": "#3b3e43" }, "presetFrom": "upholstery" },
+    "eyelet": { "label": "Eyelet rings", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#d8562a" }, "presetFrom": "accent" },
+    "casters": { "label": "Caster forks", "types": [ "blackZinc", "zinc", "chrome" ], "default": { "type": "blackZinc", "color": "#2a2b2d" } },
+    "hubs": { "label": "Caster hubs", "types": [ "uhmw" ], "default": { "type": "uhmw", "color": "#c9cac8" } }
+  },
+  "defaultFinish": { "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 } },
+  "presetFinish": {
+    "Stealth Black": { "mat": { "color": "#1d1e20" }, "eyelet": { "color": "#3a3b3e" } },
+    "Platinum / Navy": { "mat": { "color": "#1c3460" }, "eyelet": { "color": "#e8e8e4" } },
+    "Platinum / Black": { "mat": { "color": "#26272a" }, "eyelet": { "color": "#d9d9d5" } },
+    "Red / Black": { "mat": { "color": "#222326" }, "eyelet": { "color": "#a8141b" } },
+    "White / Grey": { "mat": { "color": "#6c6f73" }, "eyelet": { "color": "#f0f0ec" } },
+    "Raw Steel": { "mat": { "color": "#34363a" }, "eyelet": { "color": "#b08a5a" } }
+  },
+  "controls": [
+    { "key": "layout", "label": "Layout", "type": "select", "values": [ "rack", "flat" ], "labels": [ "On the rack", "One mat on the floor" ], "default": "rack" },
+    { "key": "contents", "label": "Mats", "type": "bool", "default": true },
+    { "key": "detail", "label": "Detail", "type": "select", "values": [ "high", "low" ], "labels": [ "High", "Low" ], "default": "high" }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "dir": [ 0.62, 0.16, 1 ], "margin": 1.06 },
+    "front": { "dir": [ 0, 0.04, 1 ], "margin": 1.06 },
+    "side": { "dir": [ 1, 0.05, 0 ], "margin": 1.06 },
+    "closeup": { "target": [ 0.2, 1.8, 0.1 ], "dir": [ 0.75, 0.3, 1 ], "distance": 0.75 },
+    "caster": { "target": [ 0.36, 0.08, 0.3 ], "dir": [ 1, 0.35, 0.75 ], "distance": 0.55 },
+    "floor": { "dir": [ 0.55, 0.55, 1 ], "margin": 1.06 }
+  }
+}
