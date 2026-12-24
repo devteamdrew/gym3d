@@ -17,7 +17,9 @@ const flag = ( k, d ) => ( q.has( k ) ? q.get( k ) !== '0' && q.get( k ) !== 'fa
 const app = document.getElementById( 'app' );
 const viewer = new Viewer( app, { pixelRatio: q.has( 'pr' ) ? Number( q.get( 'pr' ) ) : undefined } );
 
-const initialAsset = ASSETS[ q.get( 'asset' ) ] ? q.get( 'asset' ) : ASSET_IDS[ 0 ];
+const wantedAsset = q.get( 'asset' ) ?? 'power-rack';
+if ( ! ASSETS[ wantedAsset ] ) console.warn( `No piece "${wantedAsset}" in the catalogue, showing the power rack. The ids are listed in EQUIPMENT.md.` );
+const initialAsset = ASSETS[ wantedAsset ] ? wantedAsset : 'power-rack';
 viewer.setEnv( q.get( 'env' ) ?? 'studio' );
 const urlControls = {};
 for ( const c of normalizeControls( ASSETS[ initialAsset ].meta, initialAsset ) ) if ( q.has( c.key ) ) urlControls[ c.key ] = q.get( c.key );

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYM3D warehouse gym</title>
+<link rel="icon" href="data:,">
+<style>
+	:root { color-scheme: dark; --ink: #e9e7e2; --dim: #a3a19b; --glass: rgba(18, 19, 21, 0.78); --line: rgba(255, 255, 255, 0.1); --red: #d4202c; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: #0b0c0d; overflow: hidden; }
+	#app { position: fixed; inset: 0; }
+	#app canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+	.bar {
+		position: fixed; display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+		border: 1px solid var(--line); border-radius: 10px; background: var(--glass);
+		backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+		font: 500 13px/1 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); user-select: none;
+	}
+	#ui { left: 16px; bottom: 16px; flex-wrap: wrap; max-width: calc(100vw - 32px); }
+	#ui .mark { font-weight: 700; letter-spacing: 0.12em; font-size: 12px; padding: 0 4px; }
+	#ui .sep { width: 1px; align-self: stretch; background: var(--line); }
+	button, select { font: inherit; color: var(--dim); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 7px 9px; cursor: pointer; }
+	select { border-color: var(--line); color: var(--ink); }
+	select option { background: #1a1b1d; }
+	button:hover, select:hover { color: var(--ink); border-color: var(--line); }
+	button:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+	button.on { color: var(--ink); background: rgba(255, 255, 255, 0.1); }
+	#mode-tour.on { background: var(--red); color: #fff; }
+	#help { left: 16px; top: 16px; color: var(--dim); }
+	#stats { right: 16px; top: 16px; font: 500 11px/1.5 ui-monospace, Consolas, monospace; color: var(--dim); white-space: pre; }
+	#loading {
+		position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
+		background: #0b0c0d; color: var(--ink); font: 500 16px/1.5 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif; transition: opacity 0.5s;
+	}
+	#loading b { font-size: 22px; letter-spacing: 0.12em; }
+	#loading span { color: var(--dim); max-width: 46ch; }
+	#loading.done { opacity: 0; pointer-events: none; }
+	[hidden], body.noui .bar, body.noui #loading { display: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ui" class="bar">
+	<span class="mark">GYM3D WAREHOUSE</span>
+	<span class="sep"></span>
+	<button id="mode-orbit" class="on" title="Drag to turn, scroll to zoom, right-drag to move">Orbit</button>
+	<button id="mode-fly" title="Drag to look, W A S D to move, Q and E for down and up, Shift for fast">Fly</button>
+	<button id="mode-tour" title="Play the 84 second flythrough">Tour</button>
+	<span class="sep"></span>
+	<select id="zone" title="Go to a zone" aria-label="Go to a zone"></select>
+	<select id="shot" title="Go to a named view" aria-label="Go to a named view"></select>
+	<span class="sep"></span>
+	<button id="roof" class="on" title="Show the roof, its steel and the lights">Roof</button>
+	<button id="anim" class="on" title="Machines run">Motion</button>
+</div>
+<div id="help" class="bar" hidden></div>
+<div id="stats" class="bar" hidden></div>
+<div id="loading" role="status"><b>GYM3D</b><div id="step">Loading the code</div><span>Compiling the shaders can take a minute or more on a small graphics card. The page may not respond while it works.</span></div>
+<script type="module" src="/src/scene/main.js"></script>
+</body>
+</html>

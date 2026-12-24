@@ -1,6 +1,6 @@
 # Equipment
 
-66 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
+68 pieces so far, generated from the asset registry (`src/assets/index.js`) and each piece's `meta.json`.
 Size is the bounding box of the piece as it builds by default, in metres (width x depth x height, Y up, +Z front); pieces that
 open loaded with a bar, plates or weights are measured with that load. "Moves" lists the live controls
 (parts that move without a rebuild); "options" are build-time switches such as units, detail level or style.
@@ -29,6 +29,7 @@ open loaded with a bar, plates or weights are measured with that load. "Moves" l
 | `ab-crunch` | Abdominal Crunch | Core | 0.901 x 1.569 x 1.398 | Crunch, Pin (plates lifted), Add-on weights (5 lb) (+2 options) |
 | `ab-bench` | Adjustable Ab / Decline Bench | Core | 0.711 x 1.633 x 0.94 | Back pad decline |
 | `power-rack` | Commercial Power Rack | Racks and cables | 1.67 x 1.422 x 2.438 | static (+2 options) |
+| `half-rack` | Half Rack | Racks and cables | 2.2 x 1.498 x 2.438 | static (+6 options) |
 | `smith-machine` | Smith Machine (7 deg angled, counterbalanced) | Racks and cables | 2.197 x 1.245 x 2.358 | Bar height, Bar stops (notch), Shroud covers (+1 option) |
 | `lifting-platform` | Deadlift / Lifting Platform | Racks and cables | 2.409 x 1.926 x 0.087 | static (+1 option) |
 | `cable-crossover` | Adjustable Cable Crossover | Racks and cables | 3.815 x 0.716 x 2.391 | Crossover fly (both handles), Left pull, Right pull, Left carriage hole (1 = 7 in, 24 = 76 in), Right carriage hole (1 = 7 in, 24 = 76 in), Left line of pull (swivel), Right line of pull (swivel), Left pull pitch, Right pull pitch, Left pin (plates lifted), Right pin (plates lifted) (+3 options) |
@@ -38,6 +39,7 @@ open loaded with a bar, plates or weights are measured with that load. "Moves" l
 | `olympic-incline-bench` | Olympic Incline Bench | Benches | 1.32 x 1.499 x 1.499 | Seat hole |
 | `olympic-decline-bench` | Olympic Decline Bench | Benches | 1.321 x 1.778 x 1.295 | Leg hold hole |
 | `adjustable-bench` | Multi-Adjustable Bench | Benches | 0.629 x 1.303 x 0.98 | Back angle, Seat angle (+1 option) |
+| `flat-utility-bench` | Flat Utility Bench | Benches | 0.481 x 1.269 x 0.406 | static |
 | `military-bench` | Olympic Military Bench | Benches | 1.321 x 1.601 x 1.651 | static |
 | `olympic-barbell` | Olympic Barbell (IWF 20 kg men / 15 kg women) | Bars | 2.2 x 0.068 x 0.068 | static |
 | `ez-curl-bar` | EZ Curl Bar (W camber, Olympic sleeves) | Bars | 1.384 x 0.087 x 0.075 | static (+3 options) |

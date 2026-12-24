@@ -1,0 +1,31 @@
+{
+  "id": "flat-utility-bench",
+  "name": "Flat Utility Bench",
+  "category": "benches",
+  "description": "Fixed flat bench: a 48.5 x 11 in stitched pad with rounded corners on a tube spine and two crossmembers with plastic end blocks, four splayed 2 x 3 in legs, fillet-welded all round to turned 6 x 4 in foot plates with floor-bolt holes.",
+  "dims_m": { "width": 0.4826, "depth": 1.27, "height": 0.4064 },
+  "materials": [ "powder-coat", "zinc", "upholstery", "uhmw" ],
+  "controls": [],
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 0.2, 0 ], "dir": [ -1, 0.42, 0.85 ], "distance": 2.15 },
+    "front": { "target": [ 0, 0.21, 0 ], "dir": [ 0, 0.12, 1 ], "distance": 2.3 },
+    "side": { "target": [ 0, 0.2, 0 ], "dir": [ 1, 0.06, 0 ], "distance": 2.3 },
+    "rear-3q": { "target": [ 0, 0.2, 0 ], "dir": [ 0.9, 0.3, -0.8 ], "distance": 2.7 },
+    "closeup-pad": { "target": [ -0.06, 0.37, 0.52 ], "dir": [ -0.6, 0.5, 1 ], "distance": 0.72 },
+    "closeup-foot": { "target": [ -0.15, 0.09, 0.53 ], "dir": [ -0.7, 0.5, 1 ], "distance": 0.8 },
+    "closeup-weld": { "target": [ -0.155, 0.02, 0.55 ], "dir": [ -0.55, 0.75, 1 ], "distance": 0.36 },
+    "closeup-under": { "target": [ 0, 0.26, 0.45 ], "dir": [ 0.5, -0.12, 1 ], "distance": 0.95 }
+  },
+  "finishSlots": {
+    "board": { "label": "Pad board", "types": [ "rubber", "uhmw" ], "default": { "type": "rubber", "color": "#141416" }, "presetLock": true },
+    "hardware": { "label": "Pad bolts" },
+    "plastic": { "label": "Crossmember end blocks" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "upholstery": { "type": "vinyl", "color": "#1a1b1d" },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "plastic": { "type": "uhmw", "color": "#141414" }
+  }
+}

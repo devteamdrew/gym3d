@@ -4,11 +4,93 @@
 
 <p align="center">A growing catalogue of gym machines, racks, bars and weights, modelled in code with <a href="https://threejs.org">three.js</a> and GLSL.</p>
 
-<p align="center"><b>66 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
+<p align="center"><b>68 pieces so far</b>&nbsp;· real-world sizes in metres&nbsp;· moving parts&nbsp;· recolour live&nbsp;· no model files to download&nbsp;· <a href="LICENSE">MIT licence</a></p>
 
-<p align="center"><a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All the pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
+<p align="center"><a href="#the-warehouse-gym">The warehouse gym</a>&nbsp;· <a href="#build-your-own-gym">Build your own gym</a>&nbsp;· <a href="#in-motion">In motion</a>&nbsp;· <a href="#colour-presets">Colour presets</a>&nbsp;· <a href="#gallery">All the pieces</a>&nbsp;· <a href="#quick-start">Quick start</a>&nbsp;· <a href="#use-one-piece-in-your-own-threejs-scene">Use a piece in your scene</a></p>
 
-Every piece is a function that returns a `THREE.Group`. Its geometry is generated when you call it, in metres with Y up, so it drops into your own three.js scene at the right size. A viewer, a stills renderer and check scripts are included.
+Every piece is a function that returns a `THREE.Group`. Its geometry is generated when you call it, in metres with Y up, so it drops into your own three.js scene at the right size. A viewer, a complete warehouse gym, a gym builder, a stills renderer and check scripts are included.
+
+## The warehouse gym
+
+<p align="center"><a href="docs/images/warehouse-reverse.jpg"><img src="docs/images/warehouse-reverse.jpg" width="100%" alt="The whole warehouse gym from the cardio deck: a red turf lane, rows of machines, racks with loaded bars and the GYM3D sign"></a></p>
+
+A finished gym, 42 x 26 m, built only from this repository: 155 placed pieces with their bars and plates on, machines that run, a cardio deck, a mirror wall, a turf lane and a reception. The building, its materials and its light are code too.
+
+<p align="center"><a href="https://github.com/devteamdrew/gym3d/releases/download/warehouse-v1/gym3d-warehouse-flythrough.mp4"><img src="docs/motion/warehouse.webp" width="100%" alt="The camera moves down the machine aisle while the press machines run and change colour from black and red to platinum and navy, and back"></a><br>
+<a href="https://github.com/devteamdrew/gym3d/releases/download/warehouse-v1/gym3d-warehouse-flythrough.mp4"><b>Watch the full 84 second flythrough</b></a> (1080p, 60 fps)<br>
+<sub>Music: "No Warning" by Michael Ramir C. (Mixkit Free License), not covered by this repository's MIT licence.</sub></p>
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="docs/images/warehouse-rack-row.jpg"><img src="docs/images/warehouse-rack-row.jpg" width="400" alt="A row of power racks with loaded bars on wooden platforms"></a><br><sub><b>Rack row</b></sub></td>
+<td align="center" width="50%"><a href="docs/images/warehouse-free-weights.jpg"><img src="docs/images/warehouse-free-weights.jpg" width="400" alt="Dumbbell racks and benches in front of the mirror wall"></a><br><sub><b>Free weights</b></sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="docs/images/warehouse-legs.jpg"><img src="docs/images/warehouse-legs.jpg" width="400" alt="Leg machines on both sides of the cross aisle"></a><br><sub><b>Leg machines</b></sub></td>
+<td align="center" width="50%"><a href="docs/images/warehouse-turf.jpg"><img src="docs/images/warehouse-turf.jpg" width="400" alt="The red turf lane with distance marks"></a><br><sub><b>Turf lane</b></sub></td>
+</tr>
+</table>
+
+**Open it.** Run `npm ci` and `npm run dev`, then open `http://localhost:5173/scene.html`. You can orbit, fly with W A S D, jump to a zone or a named view, take the roof off, stop the machines, or press **Tour** for the 84 second flythrough.
+
+**Render it.**
+
+```bash
+npx playwright install chromium      # once
+npm run warehouse:stills             # every named view -> renders/warehouse/stills/
+npm run tour -- --label quick        # the flythrough at 960 x 540 (needs ffmpeg; about an hour on a small GPU)
+npm run tour -- --label full --preset final --freeze     # 1080p, 60 frames a second
+```
+
+**What it needs.** This is a heavy scene. It draws up to 135 million triangles a frame. On a laptop-class integrated GPU the page needs one to two minutes to start, while it compiles its shaders, and then runs at 2 to 4 frames a second at 1280 x 720. Use a dedicated graphics card if you want to walk around smoothly. The full 1080p video takes hours on a small GPU; you can stop it and run the same command again to carry on.
+
+## Build your own gym
+
+A gym is one small text file: the size of the room, the floor, the colours, and a list of pieces with their positions. The page turns it into a furnished room with loaded bars, moving machines, daylight and soft shadows.
+
+| ![A 6 x 6 m garage with a loaded power rack, a bench, plates and kettlebells](docs/images/gym-garage-gym.jpg) | ![A 14 x 10 m strength studio with four half racks, machines and a turf lane](docs/images/gym-strength-studio.jpg) |
+| --- | --- |
+| `garage-gym`, 6 x 6 m | `strength-studio`, 14 x 10 m |
+
+**1. Start.** This writes `src/gyms/my-gym.js`, a working gym with every field explained:
+
+```bash
+npm install
+npm run new-gym -- my-gym --size 8x6
+```
+
+**2. Look and change.** Run `npm run dev` and open `http://localhost:5173/gym.html?gym=my-gym`. Add pieces from [EQUIPMENT.md](EQUIPMENT.md) to the file and reload. Or press **Edit** in the page, click a piece, move it with the arrow keys, turn it with R, and copy the new layout back into the file.
+
+**3. Check and take pictures.** The check finds pieces that stand in a wall or in each other, machines without weights, and ways that are too narrow. The second command renders every camera shot and a plan from above:
+
+```bash
+npm run check:gym -- my-gym
+npm run gym:stills -- my-gym
+```
+
+A whole gym can be this short:
+
+```js
+export default {
+	name: 'My gym',
+	room: {
+		length: 6, width: 5, height: 2.8,
+		walls: { look: 'brick', color: '#6a5448' }, floor: 'rubber', ceiling: 'joists',
+		doors: [ { wall: 'south', at: 0, width: 1, height: 2.1, kind: 'glass' } ],
+	},
+	theme: 'Platinum / Navy',
+	mood: 'day',
+	equipment: [
+		{ asset: 'power-rack', pos: [ - 0.8, - 1.7 ], rot: 0, load: 'ready' },
+		{ asset: 'dumbbell-rack', pos: [ 2.65, 0.4 ], rot: - 90 },
+		{ asset: 'rower', pos: [ - 2.4, 0.9 ], rot: 0, anim: true },
+	],
+};
+```
+
+`pos` is `[ x, z ]` in metres from the middle of the floor, `rot` is the direction the piece faces: 0 south, 90 east, 180 north, -90 west. `load: 'ready'` puts the usual weights on and `anim: true` lets a machine run.
+
+**With a coding agent.** Open the repo in Claude Code, or any agent that reads `AGENTS.md`, and ask for the gym in your own words: "Build me a 10 x 8 m hotel gym in navy." The skill in [.claude/skills/build-a-gym](.claude/skills/build-a-gym/SKILL.md) takes it from the request to a checked room with pictures. To model a machine that is missing, there is [.claude/skills/add-a-piece](.claude/skills/add-a-piece/SKILL.md).
 
 ## In motion
 
@@ -41,13 +123,13 @@ Seven presets come with the catalogue. You can also set the material type and co
 
 ## Gallery
 
-66 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
+68 pieces so far, with more on the way. Click a picture for the full-size still. All stills are rendered with the code in this repository, in a mix of the colour presets above; any piece can wear any of them. [EQUIPMENT.md](EQUIPMENT.md) lists every piece with its size and what moves.
 
 **Jump to:** [Chest](#chest) · [Back](#back) · [Legs](#legs) · [Shoulders](#shoulders) · [Arms](#arms) · [Core](#core) · [Racks and cables](#racks-and-cables) · [Benches](#benches) · [Bars](#bars) · [Weights and storage](#weights-and-storage) · [Cardio](#cardio) · [Gym fit-out](#gym-fit-out)
 
 ### Chest
 
-Plate-loaded chest presses.
+Chest machines.
 
 <table>
 <tr>
@@ -131,12 +213,15 @@ Racks, the Smith machine, platform and cable stations.
 <table>
 <tr>
 <td align="center" valign="top" width="33%"><a href="docs/images/power-rack.jpg"><img src="docs/thumbs/power-rack.jpg" width="250" alt="Commercial Power Rack"></a><br><sub><b>Commercial Power Rack</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/half-rack.jpg"><img src="docs/thumbs/half-rack.jpg" width="250" alt="Half Rack"></a><br><sub><b>Half Rack</b></sub></td>
 <td align="center" valign="top" width="33%"><a href="docs/images/smith-machine.jpg"><img src="docs/thumbs/smith-machine.jpg" width="250" alt="Smith Machine"></a><br><sub><b>Smith Machine</b></sub></td>
-<td align="center" valign="top" width="33%"><a href="docs/images/lifting-platform.jpg"><img src="docs/thumbs/lifting-platform.jpg" width="250" alt="Deadlift / Lifting Platform"></a><br><sub><b>Deadlift / Lifting Platform</b></sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="docs/images/lifting-platform.jpg"><img src="docs/thumbs/lifting-platform.jpg" width="250" alt="Deadlift / Lifting Platform"></a><br><sub><b>Deadlift / Lifting Platform</b></sub></td>
 <td align="center" valign="top" width="33%"><a href="docs/images/cable-crossover.jpg"><img src="docs/thumbs/cable-crossover.jpg" width="250" alt="Adjustable Cable Crossover"></a><br><sub><b>Adjustable Cable Crossover</b></sub></td>
 <td align="center" valign="top" width="33%"><a href="docs/images/functional-trainer.jpg"><img src="docs/thumbs/functional-trainer.jpg" width="250" alt="Functional Trainer"></a><br><sub><b>Functional Trainer</b></sub></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="docs/images/cable-column.jpg"><img src="docs/thumbs/cable-column.jpg" width="250" alt="Cable Column"></a><br><sub><b>Cable Column</b></sub></td>
 </tr>
 </table>
@@ -153,6 +238,7 @@ Flat, incline, decline, adjustable and military benches.
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="docs/images/adjustable-bench.jpg"><img src="docs/thumbs/adjustable-bench.jpg" width="250" alt="Multi-Adjustable Bench"></a><br><sub><b>Multi-Adjustable Bench</b></sub></td>
+<td align="center" valign="top" width="33%"><a href="docs/images/flat-utility-bench.jpg"><img src="docs/thumbs/flat-utility-bench.jpg" width="250" alt="Flat Utility Bench"></a><br><sub><b>Flat Utility Bench</b></sub></td>
 <td align="center" valign="top" width="33%"><a href="docs/images/military-bench.jpg"><img src="docs/thumbs/military-bench.jpg" width="250" alt="Olympic Military Bench"></a><br><sub><b>Olympic Military Bench</b></sub></td>
 </tr>
 </table>
@@ -207,7 +293,7 @@ Dumbbells, kettlebells, plates, collars and the racks that hold them.
 
 ### Cardio
 
-Treadmill, rower, air bike and stair climber.
+Machines for running, rowing, cycling and climbing.
 
 <table>
 <tr>
@@ -343,7 +429,7 @@ npm run stills -- --asset power-rack --label demo
 npm run stills -- --asset lat-pulldown --label pulled --opt pull=1 --views side
 ```
 
-`tools/render-stills.mjs` starts its own Vite server, opens headless Chromium and writes `renders/<asset>/<label>/<env>-<view>.png`. It fails on a blank or black frame. `--opt key=value` sets build options and control values. `tools/render-motion.mjs` renders short clips of the moving parts and `tools/render-demo.mjs` renders the showreel frame by frame (both need `ffmpeg`). Their pages, `motion.html` and `demo.html`, and `scene.html` (a warehouse gym with the pieces placed in it) are development pages: open them through `npm run dev`, they are not part of the single-file build.
+`tools/render-stills.mjs` starts its own Vite server, opens headless Chromium and writes `renders/<asset>/<label>/<env>-<view>.png`. It fails on a blank or black frame. `--opt key=value` sets build options and control values. `tools/render-motion.mjs` renders short clips of the moving parts and `tools/render-demo.mjs` renders the showreel frame by frame (both need `ffmpeg`). Their pages, `motion.html` and `demo.html`, are drawn frame by frame by these tools and stay black when you open them yourself; `demo.html?frame=120` shows one frame. Only the viewer is part of the single-file build.
 
 ## Checks
 
@@ -352,6 +438,8 @@ npm run check:geometry      # watertight, winding, volume of the geometry kit
 npm run check:finish        # finish slots, types and live changes on every piece
 npm run check:mechanisms    # every control of every moving machine moves the right parts; arms, stacks and cables sweep clear
 npm run check:fit           # bars on rests, plates on sleeves, collars, racks
+npm run check:warehouse     # the warehouse gym: nothing overlaps, walkways clear, moving parts hit no neighbour
+npm run check:gym -- <name> # your own gym: ids, options, overlaps, walkways
 ```
 
 The checks start their own server and headless Chromium where they need one.
@@ -359,8 +447,10 @@ The checks start their own server and headless Chromium where they need one.
 ## Project layout
 
 ```
-index.html, motion.html,
-demo.html                  viewer, motion viewer, showreel page
+index.html                 viewer
+scene.html, tour.html      the warehouse gym, and the page its flythrough video is rendered from
+gym.html                   your own gym: gym.html?gym=<name>
+motion.html, demo.html     pages the motion clips and the showreel are rendered from
 src/main.js                viewer UI, URL parameters, scripting API (window.__gym)
 src/core/                  viewer, environments, post chain, camera views, finish system, bar fitting
 src/materials/             material factories: powder coat, paint, chrome, zinc, rubber, knurl, gym floor
@@ -368,11 +458,17 @@ src/shaders/               shader injection helpers and GLSL library
 src/geometry/              tubes, plates, lathe parts, bolts, nuts, washers, weld beads
 src/assets/                registry (index.js) + one folder per piece (index.js, meta.json)
 src/assets/_shared/        kits shared by pieces: lever arms, weight stacks, cables, plate loading
+src/scene/                 the warehouse gym: page, layout, building, materials, baked light
+src/tour/                  its flythrough: camera, frame engine, titles
+src/gym/                   gym builder engine
+src/gyms/                  one data file per gym
 src/motion/, src/demo/     motion rigs, showreel timeline
-tools/                     stills, motion, demo and finish-matrix renderers, the check scripts
+tools/                     renderers (stills, motion, tour, demo, finishes, gyms), check scripts, new-gym
+tools/warehouse/           stills, layout check and collision check of the warehouse gym
 concepts/                  AI-generated look references (not pictures of real products), see concepts/README.md
 docs/images/, docs/thumbs/   the gallery stills and their thumbnails
 CONVENTIONS.md             units, axes, piece layout, controls, finishes
+AGENTS.md, .claude/skills/   guides for AI coding tools: build a gym, add a piece
 EQUIPMENT.md               every piece, its size and what moves
 ```
 

@@ -13,7 +13,13 @@
 		"check:geometry": "node tools/check-geometry.mjs",
 		"check:finish": "node tools/check-finish.mjs",
 		"check:mechanisms": "node tools/check-mechanisms.mjs",
-		"check:fit": "node tools/check-fit.mjs"
+		"check:fit": "node tools/check-fit.mjs",
+		"warehouse:stills": "node tools/warehouse/render-warehouse.mjs",
+		"tour": "node tools/render-tour.mjs",
+		"check:warehouse": "node tools/warehouse/check-layout.mjs && node tools/warehouse/check-collisions.mjs",
+		"new-gym": "node tools/new-gym.mjs",
+		"check:gym": "node tools/check-gym.mjs",
+		"gym:stills": "node tools/render-gym.mjs"
 	},
 	"dependencies": {
 		"three": "^0.187.0"

@@ -1,0 +1,21 @@
+// Named camera views of the gym, for the scene page and tools/warehouse/render-warehouse.mjs. The tour's route is in route.js.
+export const SHOTS = {
+	hero: { pos: [ - 17.2, 3.6, 11.6 ], look: [ 2.5, 0.8, - 4.5 ], fov: 58, label: 'Wide hero from the door' },
+	entry: { pos: [ 15.0, 1.65, 4.9 ], look: [ - 3, 1.2, 1.0 ], fov: 56, label: 'In from reception' },
+	'rack-row': { pos: [ 5.6, 1.6, - 8.1 ], look: [ - 9, 1.0, - 10.9 ], fov: 50, label: 'Rack row' },
+	benches: { pos: [ - 14.6, 1.7, - 8.6 ], look: [ - 6.5, 0.8, - 6.0 ], fov: 52, label: 'Olympic bench row' },
+	'plate-loaded': { pos: [ - 14.4, 1.7, - 1.5 ], look: [ - 7, 0.9, - 3.6 ], fov: 54, label: 'Plate-loaded row' },
+	selectorized: { pos: [ - 14.4, 1.7, - 2.3 ], look: [ - 7, 0.9, 0.1 ], fov: 54, label: 'Selectorized row' },
+	legs: { pos: [ - 14.6, 1.7, 3.2 ], look: [ - 7, 0.8, 5.9 ], fov: 54, label: 'Plate-loaded legs' },
+	platforms: { pos: [ - 14.9, 2.0, 4.8 ], look: [ - 19.2, 0.6, - 3.4 ], fov: 56, label: 'Platforms under the sign wall' },
+	cable: { pos: [ 4.2, 1.6, - 8.0 ], look: [ 9.2, 1.2, - 11.8 ], fov: 58, label: 'Cable + smith' },
+	'free-weights': { pos: [ 8.9, 1.65, 0.9 ], look: [ 12.6, 0.8, - 4.4 ], fov: 58, label: 'Dumbbells and the mirror' },
+	stretch: { pos: [ 8.4, 1.8, 6.0 ], look: [ 12.2, 0.6, 10.4 ], fov: 58, label: 'Stretch and abs' },
+	turf: { pos: [ - 13.4, 1.25, 11.5 ], look: [ 2, 0.9, 8.4 ], fov: 56, label: 'Turf lane' },
+	cardio: { pos: [ 16.8, 5.3, 4.4 ], look: [ 15.4, 4.4, - 8 ], fov: 58, label: 'Cardio deck' },
+	reception: { pos: [ 19.9, 1.7, 3.6 ], look: [ 14.2, 1.1, 8.2 ], fov: 62, label: 'Reception' },
+	sign: { pos: [ - 9.0, 3.3, 1.8 ], look: [ - 20.5, 3.3, - 0.3 ], fov: 62, label: 'Sign wall' },
+	reverse: { pos: [ 13.8, 5.5, 7.4 ], look: [ - 9, 0.9, - 2.2 ], fov: 56, label: 'Reverse hero from the deck' },
+	exterior: { pos: [ - 29, 1.9, 30 ], look: [ - 13.5, 3.2, 12 ], fov: 46, label: 'Yard and open door' },
+	plan: { ortho: true, label: 'Floor plan' },
+};

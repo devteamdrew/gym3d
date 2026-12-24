@@ -1148,6 +1148,64 @@ async function pageSuite( { id } ) {
 		pads: {}, load: ( n ) => ( n <= 5 ? 10 * n : 50 + 15 * ( n - 5 ) ), shroudScrews: [ /^machine>frame \((cap|zinc)\)$/ ],
 	} );
 
+	// Selectorized machines with one stroke control over the shared weight stack, adjusters that move one body.
+	// o: { control, rom (deg), arms() -> [ groups that turn by rom * u ], movers (regexp), maxLift, load( n ) in lb,
+	//      adjust { key: { allow: [ regexp ], test( val, prev, cx ) -> [ [ ok, text ] ] } }, rebuilt (regexp of meshes a rebuild may touch) }
+	const stackMachine = ( o ) => {
+
+		const turned = ( g ) => 2 * Math.acos( Math.min( 1, Math.abs( g.quaternion.w ) ) ) / D2R;
+		return {
+			order: [ o.control, 'selectedPlate', ...Object.keys( o.adjust ), 'addOn', 'units', 'shroud' ],
+			allow: {
+				[ o.control ]: [ o.movers ], selectedPlate: [ /^machine>weight stack/ ], addOn: [ /^machine>weight stack/ ], units: [ /^machine>weight stack/ ], shroud: [ /^machine>stack shroud/ ],
+				...Object.fromEntries( Object.entries( o.adjust ).map( ( [ k, a ] ) => [ k, a.allow ] ) ),
+			},
+			pre: { selectedPlate: () => drive( o.control, 0.5 ), ...Object.fromEntries( Object.keys( o.adjust ).map( ( k ) => [ k, () => drive( o.control, 0 ) ] ) ) },
+			expect: {
+				[ o.control ]: ( val, prev, cx ) => {
+
+					const st = ud().state, rise = ud().stack.lifted.getWorldPosition( new THREE_V() ).y - cx.liftY;
+					return [
+						[ near( st[ o.control ], val, 1e-9 ) && o.arms().every( ( g ) => near( turned( g ), o.angle ? o.angle( val ) : o.rom * val, 1e-4 ) ), `${o.control} ${val}: arm turned ${o.arms().map( ( g ) => f3( turned( g ) ) ).join( ' / ' )} deg about its shaft` ],
+						[ val === 0 ? near( st.lift, 0, 1e-9 ) : st.lift > 0.5 * o.maxLift * val && st.lift < o.maxLift, `stack lift ${f4( st.lift )} m, solved from the cable` ],
+						[ near( rise, st.lift - cx.lift0, 1e-6 ), `lifted plates moved ${f4( rise )} m = change in cable travel` ],
+					];
+
+				},
+				selectedPlate: ( val, prev, cx ) => {
+
+					const y = ud().stack.pin.getWorldPosition( new THREE_V() ).y;
+					return [
+						[ ud().selectedPlate === val && ud().load.value === o.load( val ), `pin in plate ${val}: ${ud().load.value} ${ud().load.units} (expected ${o.load( val )})` ],
+						[ prev === undefined || near( cx.pinY - y, ( val - prev ) * 0.0254, 1e-6 ), `pin moved ${f4( y - cx.pinY )} m (1 in per plate)` ],
+						[ near( ud().lift, cx.lift0, 1e-9 ), `stack lift unchanged by the pin (${f4( ud().lift )})` ],
+					];
+
+				},
+				...Object.fromEntries( Object.entries( o.adjust ).map( ( [ k, a ] ) => [ k, a.test ] ) ),
+				addOn: ( val, prev, cx ) => [ [ ud().state.addOn === val && near( ud().load.value - cx.load0, 5 * ( val - cx.addOn0 ), 1e-9 ), `${val} add-on weight(s) on the stack: ${ud().load.value} ${ud().load.units}` ] ],
+				units: ( val ) => [ [ ud().options.units === val && ud().load.units === val, `units ${val} rebuilt (plate numbers, load ${ud().load.value} ${val})` ] ],
+				shroud: ( val ) => [ [ ud().options.shroud === val && !! v.asset.getObjectByName( 'stack shroud' ) === val, `rear shroud ${val ? 'fitted' : 'removed'}` ] ],
+			},
+			ctx: () => {
+
+				v.pivot.updateMatrixWorld( true );
+				return {
+					lift0: ud().lift, liftY: ud().stack.lifted.getWorldPosition( new THREE_V() ).y, pinY: ud().stack.pin.getWorldPosition( new THREE_V() ).y, load0: ud().load.value, addOn0: ud().state.addOn,
+					pos: Object.fromEntries( Object.entries( ud().parts ).filter( ( [ , g ] ) => g?.position ).map( ( [ k, g ] ) => [ k, g.position.clone() ] ) ),
+				};
+
+			},
+			keep: [ o.control, 'selectedPlate' ],
+		};
+
+	};
+	const slid = ( key, part, pitch, text ) => ( val, prev, cx ) => {
+
+		const d = ud().parts[ part ].position.distanceTo( cx.pos[ part ] );
+		return [ [ ud().state[ key ] === val && ( prev === undefined || near( d, Math.abs( val - prev ) * pitch, 1e-6 ) ) && near( ud().lift, cx.lift0, 1e-9 ), `${key} ${val}: ${text} moved ${f4( d )} m (${f4( pitch )} m per position), stack stays` ] ];
+
+	};
 	// ab-crunch (selectorized): main arm with an off-centre cam, pad carriage on its second pivot steered by a fixed C
 	// slot (51 deg of arm = 82.5 deg of pads), shared weight stack, no adjustments
 	S[ 'ab-crunch' ] = {

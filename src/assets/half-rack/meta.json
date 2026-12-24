@@ -1,0 +1,50 @@
+{
+  "id": "half-rack",
+  "name": "Half Rack",
+  "category": "racks",
+  "description": "Half rack with rear plate storage: two 3 x 3 in uprights with 17 numbered J slots round the inner corner, forward J-cups with a plastic-faced V cradle, spotter arms, a knurled pull-up bar, anvil plates and a braced base, ten plate horns on bent storage uprights, tread-plate corners. Shown with a loaded barbell in the cups and plates on the horns, all removable.",
+  "dims_m": { "width": 1.8542, "depth": 1.4224, "height": 2.4384 },
+  "materials": [ "powder-coat", "zinc", "chrome", "rubber", "uhmw", "knurl", "paint" ],
+  "options": { "jcupHole": 8, "safetyHole": 13, "arms": true, "barbell": "mens20", "barLoad": "45", "plates": true, "hooks": true },
+  "controls": [
+    { "key": "jcupHole", "label": "J-cup slot (1 = top)", "type": "int", "min": 1, "max": 13, "step": 1, "default": 8 },
+    { "key": "safetyHole", "label": "Spotter arm slot", "type": "int", "min": 4, "max": 17, "step": 1, "default": 13 },
+    { "key": "arms", "label": "Spotter arms", "type": "bool", "default": true },
+    { "key": "barbell", "label": "Barbell", "type": "select", "values": [ "none", "mens20", "womens15" ], "labels": [ "none", "20 kg", "15 kg" ], "default": "mens20" },
+    { "key": "barLoad", "label": "On the bar, a side", "type": "select", "values": [ "none", "45", "2x45" ], "labels": [ "empty", "45 lb", "2 x 45 lb" ], "default": "45" },
+    { "key": "plates", "label": "Stored plates", "type": "bool", "default": true }
+  ],
+  "licence": "MIT",
+  "views": {
+    "hero": { "target": [ 0, 1.18, 0 ], "dir": [ -0.72, 0.2, 0.92 ], "distance": 6 },
+    "front": { "target": [ 0, 1.2, 0 ], "dir": [ 0, 0.04, 1 ], "distance": 6.2 },
+    "side": { "target": [ 0, 1.2, 0 ], "dir": [ 1, 0.04, 0 ], "distance": 6 },
+    "rear-3q": { "target": [ 0, 1.14, 0 ], "dir": [ 0.7, 0.26, -0.92 ], "distance": 6.4 },
+    "closeup-jcup": { "target": [ -0.57, 1.33, 0.04 ], "dir": [ 0.75, 0.3, 0.75 ], "distance": 0.95 },
+    "closeup-numbers": { "target": [ -0.55, 1.6, -0.03 ], "dir": [ 0.8, 0.05, 0.6 ], "distance": 0.7 },
+    "closeup-top": { "target": [ -0.6, 2.25, -0.12 ], "dir": [ -0.85, 0.18, 0.7 ], "distance": 1.25 },
+    "closeup-base": { "target": [ -0.6, 0.2, 0.12 ], "dir": [ -0.85, 0.45, 0.8 ], "distance": 1.5 },
+    "closeup-deck": { "target": [ 0.3, 0.18, -0.42 ], "dir": [ -0.35, 0.8, 0.9 ], "distance": 1.35 },
+    "closeup-arm": { "target": [ -0.57, 1.02, 0.28 ], "dir": [ -0.8, 0.3, 0.75 ], "distance": 1.35 },
+    "closeup-horns": { "target": [ -0.72, 0.9, -0.48 ], "dir": [ -1, 0.18, -0.35 ], "distance": 1.9 }
+  },
+  "finishSlots": {
+    "frame": { "label": "Base, storage, anvil plates" },
+    "uprights": { "label": "Uprights, J-cups, arms", "types": [ "powderCoat", "paint", "ceramicCoat" ], "default": { "type": "powderCoat", "color": "#1b1c1e" } },
+    "cavity": { "label": "Tube interior", "types": [ "rubber" ], "default": { "type": "rubber", "color": "#060607" }, "presetLock": true },
+    "pullup": { "label": "Pull-up bar", "types": [ "zinc", "chrome", "blackZinc", "bareSteel", "ceramicCoat" ], "default": { "type": "bareSteel", "color": "#a9aba9" } },
+    "hardware": { "label": "Bolts, nuts, screws" },
+    "metal": { "label": "Plate horns, pegs, hooks" },
+    "rubber": { "label": "Horn bumpers, feet" },
+    "plastic": { "label": "Cup faces, caps, levers" },
+    "accent": { "label": "Blank badge" }
+  },
+  "defaultFinish": {
+    "frame": { "type": "powderCoat", "color": "#7d7c79", "metalness": 0.35 },
+    "hardware": { "type": "zinc", "color": "#c9d0d6" },
+    "metal": { "type": "chrome", "color": "#dcdfe2" },
+    "plastic": { "type": "uhmw", "color": "#141414" },
+    "rubber": { "type": "rubber", "color": "#161718" },
+    "accent": { "type": "paint", "color": "#1a1b1d" }
+  }
+}

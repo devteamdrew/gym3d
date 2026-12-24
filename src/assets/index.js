@@ -135,6 +135,10 @@ import * as cleaningStation from './cleaning-station/index.js';
 import cleaningStationMeta from './cleaning-station/meta.json';
 import * as speakers from './speakers/index.js';
 import speakersMeta from './speakers/meta.json';
+import * as halfRack from './half-rack/index.js';
+import halfRackMeta from './half-rack/meta.json';
+import * as flatUtilityBench from './flat-utility-bench/index.js';
+import flatUtilityBenchMeta from './flat-utility-bench/meta.json';
 
 export const ASSETS = {
 	_calibration: { meta: calibrationMeta, build: calibration.build },
@@ -204,6 +208,8 @@ export const ASSETS = {
 	'chalk-bowl': { meta: chalkBowlMeta, build: chalkBowl.build },
 	'cleaning-station': { meta: cleaningStationMeta, build: cleaningStation.build },
 	speakers: { meta: speakersMeta, build: speakers.build },
+	'half-rack': { meta: halfRackMeta, build: halfRack.build },
+	'flat-utility-bench': { meta: flatUtilityBenchMeta, build: flatUtilityBench.build },
 };
 
 export const ASSET_IDS = Object.keys( ASSETS );
